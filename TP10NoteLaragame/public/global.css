@@ -1,0 +1,162 @@
+@import url(https://fonts.googleapis.com/css?family=Roboto:300);
+
+/* MENU GENERAL DU HAUT DE PAGE */
+.menu{
+  background: #2769c0;
+  width: 100%;
+  height: 66px;
+  line-height: 66px;
+}
+
+.m-left{
+  float: left;
+}
+
+
+.logo{
+  margin: 0;padding: 0;
+  color: #fff;
+  text-transform: uppercase;
+  font-family: 'Roboto';
+  font-weight: 900;
+  font-size: 35px;
+  letter-spacing: 1px;
+}
+
+.m-right{
+  float: right;
+}
+
+.m-link{
+  text-decoration: none;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 700;
+  padding: 0;margin: 0 20px;
+  transition: all 0.5s ease-in-out;
+}
+
+.m-link:hover{
+  font-weight: bold;
+  color: #FFEB3B;
+
+}
+
+.m-link i{
+  margin-right: 5px;
+}
+
+.m-nav-toggle{
+  width: 40px;
+  height: 66px;
+
+  display: none;
+  align-items: center;
+  float: right;
+  cursor: pointer;
+}
+
+span.m-toggle-icon, span.m-toggle-icon:before, span.m-toggle-icon:after{
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+span.m-toggle-icon:before{top: 12px;}
+span.m-toggle-icon:after{top: -14px;}
+
+.m-right.is-open{
+  transform: translateX(0);
+}
+.m-nav-toggle.is-open span.m-toggle-icon{
+  background: transparent;
+
+}
+.m-nav-toggle.is-open span.m-toggle-icon:before, .m-nav-toggle.is-open span.m-toggle-icon:after{
+  transform-origin: center;
+  transform: rotate(45deg);
+  top:0;
+}
+.m-nav-toggle.is-open span.m-toggle-icon:before{
+  transform: rotate(-45deg);
+}
+
+@media only screen and (max-width: 1037px){
+  .m-right{
+     position: absolute;
+     top: 66px;right:0;
+     width: 200px;
+     height: 100%;
+     background:#FF9800;
+     transform: translateX(100%);
+     transition: all 0.3s ease-in-out;
+  }
+
+  .m-link{
+    display: block;
+    text-align: center;
+    padding: 0;margin:0 20px;
+    height: 55px;
+  }
+  .m-nav-toggle{
+    display: flex;
+  }
+}
+
+.login-page {
+  width: 360px;
+  padding: 8% 0 0;
+  margin: auto;
+}
+.form {
+  position: relative;
+  z-index: 1;
+  background: #FFFFFF;
+  max-width: 360px;
+  margin: 0 auto 100px;
+  padding: 45px;
+  text-align: center;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+}
+.form input {
+  font-family: "Roboto", sans-serif;
+  outline: 0;
+  background: #f2f2f2;
+  width: 100%;
+  border: 0;
+  margin: 0 0 15px;
+  padding: 15px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+.form input[type=submit] {
+  font-family: "Roboto", sans-serif;
+  text-transform: uppercase;
+  outline: 0;
+  background: #4CAF50;
+  width: 100%;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.form input[type=submit]:hover,.form input[type=submit]:active,.form input[type=submit]:focus {
+  background: #43A047;
+}
+body {
+  background: #76b852; /* fallback for old browsers */
+  background: -webkit-linear-gradient(right, #76b852, #8DC26F);
+  background: -moz-linear-gradient(right, #76b852, #8DC26F);
+  background: -o-linear-gradient(right, #76b852, #8DC26F);
+  background: linear-gradient(to left, #76b852, #8DC26F);
+  font-family: "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
