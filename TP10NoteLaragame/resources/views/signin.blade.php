@@ -6,7 +6,7 @@
   @parent
     <form class="login-form" action="authenticate" method="post">
       @csrf
-      <h1>Skyman's login :</h1>
+      <h3>Skyman's login :</h3>
       <label for="name"><input id="name" value="{{ old('name') }}" type="text" name="name" placeholder="name"></label>
       <label for="password"><input id="password" value="{{ old('password') }}" type="password" name="password" placeholder="password"></label>
       <input value="Login" type="submit">

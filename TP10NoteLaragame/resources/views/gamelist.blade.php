@@ -7,7 +7,7 @@
     <p>Want to go back ? <a href="welcome">It's here !</a></p>
     <p>Add a new game ? <a href="formgame">It's here !</a></p>
     @foreach ( $games as $game )
-        <h2>{{ $game->nom }}</h2>
+        <h4>{{ $game->nom }}</h4>
         <figure>
           <img src="{{ $game->url }}" alt="Image du jeu {{ $game->nom }}">
         </figure>

@@ -1,4 +1,5 @@
 @import url(https://fonts.googleapis.com/css?family=Roboto:300);
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
 
 /* MENU GENERAL DU HAUT DE PAGE */
 .menu{
@@ -38,7 +39,7 @@
 
 .m-link:hover{
   font-weight: bold;
-  color: #FFEB3B;
+  color: #fff;
 
 }
 
@@ -107,6 +108,11 @@ span.m-toggle-icon:after{top: -14px;}
   }
 }
 
+
+
+
+/* LOGIN */
+
 .login-page {
   width: 360px;
   padding: 8% 0 0;
@@ -150,13 +156,34 @@ span.m-toggle-icon:after{top: -14px;}
 .form input[type=submit]:hover,.form input[type=submit]:active,.form input[type=submit]:focus {
   background: #43A047;
 }
+
+
+
+/* LE COEUR DE PAGE */
+
+h1 { 
+  font-family: 'Lato', sans-serif;
+  text-align: center;
+  font-size: 60px;
+  font-weight: 400;
+  margin-bottom: 0px;
+  margin-top: 30px;
+}
+
+h2 {
+  font-family: 'Lato', sans-serif;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 400;
+  margin-top: 0px;
+  margin-bottom: 30px;
+}
+
+a {
+  text-decoration: none; 
+}
+
 body {
-  background: #76b852; /* fallback for old browsers */
-  background: -webkit-linear-gradient(right, #76b852, #8DC26F);
-  background: -moz-linear-gradient(right, #76b852, #8DC26F);
-  background: -o-linear-gradient(right, #76b852, #8DC26F);
-  background: linear-gradient(to left, #76b852, #8DC26F);
+  background: #fff; /* fallback for old browsers */
   font-family: "Roboto", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }

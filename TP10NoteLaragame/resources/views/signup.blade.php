@@ -6,7 +6,7 @@
   @parent
     <form class="login-form" action="adduser" method="post">
       @csrf
-      <h1>Signup into Skyman :</h1>
+      <h3>Signup into Skyman :</h3>
       <label for="name"><input id="name" type="text" name="name" placeholder="name"></label>
       <label for="age"><input id="age" type="number" name="age" placeholder="age"></label>
       <label for="password"><input id="password" type="password" name="password" placeholder="password"></label>

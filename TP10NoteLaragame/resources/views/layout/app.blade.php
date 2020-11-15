@@ -10,12 +10,17 @@
   </head>
   <body>
     <header role="header">
+	  
+	  <div class="title">
+		<h1><a href="signin">Licence professionnelle</a></h1>
+      	<h2>Gestion du risque infectieux associé aux soins (GRIAS)</h2>
+      </div>
+	  
       <nav class="menu" role="navigation">
         <div class="inner">
 
           <div class="m-left">
-            <h1 class="logo"><a href="signin">Licence professionnelle</h1>
-            <h2 class="logo">Gestion du risque infectieux associé aux soins (GRIAS)</h2>
+			
           </div>
 
           <div class="m-right">
