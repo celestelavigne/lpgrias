@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="stylesheet" href="../global.css">
     <link rel="stylesheet" href="global.css">
-    <title>@yield('titre')</title>
+    <title>@yield('title-page')</title>
   </head>
   <body>
     <header role="header">
@@ -17,7 +17,7 @@
       <nav role="navigation">
         <div>
 
-          <div>
+          <div class="main-menu">
             <ul>
               @section('main-menu')
               @show
@@ -29,6 +29,10 @@
     </header>
 
     <main>
+      <div class="title">
+		    <h3>@yield('title-content')</h3>
+      </div>
+
       @section('main-content')
       @show
       @include('shared.message')
