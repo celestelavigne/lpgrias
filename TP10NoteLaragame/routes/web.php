@@ -30,6 +30,7 @@
 
   Route::post('adduser','UserController@adduser');
   Route::post('authenticate','UserController@authenticate');
-  Route::get('/','UserController@signin');
+  Route::get('/','UserController@home');
+  Route::get('home','UserController@home');
   Route::get('signin','UserController@signin');
   Route::get('signup','UserController@signup');

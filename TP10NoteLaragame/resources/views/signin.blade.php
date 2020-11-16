@@ -1,15 +1,32 @@
 @extends('layout.app')
 
-@section('titre','Login')
+@section('titre','Cours et Annales')
+
+@section('main-menu')
+  @parent
+    <li><a href="home">Accueil</a></li>
+    <li><a href="signin">Informations pratiques</a></li>
+    <li><a href="signup">Description générale de la licence pro. GRIAS</a></li>
+    <li><a href="signin">Dispositif d'accompagnement des étudiants</a></li>
+    <li><a href="signin">Dispositif d'aménagements pédagogiques</a></li>
+    <li><a href="signup">Unités d'enseignements</a></li>
+    <li><a href="signin">Equipe enseignante</a></li>
+    <li class="actual-page"><a href="signin">Cours et annales</a></li>
+    <li><a href="signup">Contact</a></li>
+@endsection
 
 @section('main-content')
   @parent
-    <form class="login-form" action="authenticate" method="post">
-      @csrf
-      <h3>Skyman's login :</h3>
-      <label for="name"><input id="name" value="{{ old('name') }}" type="text" name="name" placeholder="name"></label>
-      <label for="password"><input id="password" value="{{ old('password') }}" type="password" name="password" placeholder="password"></label>
-      <input value="Login" type="submit">
-      <p>You don't have an account ? <a href="signup">Signup here !</a></p>
-    </form>
+    <div class="login-page">
+      <div class="form">
+        <form class="login-form" action="authenticate" method="post">
+          @csrf
+          <h3>Accès réservé seuls aux enseignants et aux étudiants :</h3>
+          <label for="name"><input id="name" value="{{ old('name') }}" type="text" name="name" placeholder="Identifiant"></label>
+          <label for="password"><input id="password" value="{{ old('password') }}" type="password" name="password" placeholder="Mot de passe"></label>
+          <input value="Connexion" type="submit">
+          <p>Vous n'avez pas de compte ? <a href="signup">Inscrivez-vous !</a></p>
+        </form>
+      </div>
+    </div>
 @endsection

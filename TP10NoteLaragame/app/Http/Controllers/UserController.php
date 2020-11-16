@@ -9,6 +9,15 @@ use App\VideoGames;
 class UserController extends Controller
 {
   /**
+  * Show the home page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function home( Request $request ){
+    return view('home');
+  }
+  /**
   * Show the signin page
   *
   * @param  \Illuminate\Http\Request  $request
