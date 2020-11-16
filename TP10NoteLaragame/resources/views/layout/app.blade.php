@@ -10,23 +10,27 @@
   </head>
   <body>
     <header role="header">
-	  
-	  <div class="title">
-		<h1><a href="signin">Licence professionnelle</a></h1>
+
+	    <div class="title">
+		    <h1><a href="signin">Licence professionnelle</a></h1>
       	<h2>Gestion du risque infectieux associé aux soins (GRIAS)</h2>
       </div>
-	  
-      <nav class="menu" role="navigation">
-        <div class="inner">
 
-          <div class="m-left">
-			
-          </div>
+      <nav role="navigation">
+        <div>
 
-          <div class="m-right">
-             <a href="signin" class="m-link">Accueil</a>
-             <a href="signin" class="m-link">Se Connecter</a>
-             <a href="signup" class="m-link">S'inscrire</a>
+          <div>
+            <ul>
+    					<li><a href="signin">Accueil</a></li>
+              <li><a href="signin">Informations pratiques</a></li>
+              <li><a href="signup">Description générale de la licence pro. GRIAS</a></li>
+              <li><a href="signin">Dispositif d'accompagnement des étudiants</a></li>
+              <li><a href="signin">Dispositif d'aménagements pédagogiques</a></li>
+              <li><a href="signup">Unités d'enseignements</a></li>
+              <li><a href="signin">Equipe enseignante</a></li>
+              <li><a href="signin">Cours et annales</a></li>
+              <li><a href="signup">Contact</a></li>
+            </ul>
           </div>
 
            <div class="m-nav-toggle">

@@ -1,51 +1,7 @@
-@import url(https://fonts.googleapis.com/css?family=Roboto:300);
+@import url('https://fonts.googleapis.com/css?family=Roboto:300');
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
 
 /* MENU GENERAL DU HAUT DE PAGE */
-.menu{
-  background: #2769c0;
-  width: 100%;
-  height: 66px;
-  line-height: 66px;
-}
-
-.m-left{
-  float: left;
-}
-
-
-.logo{
-  margin: 0;padding: 0;
-  color: #fff;
-  text-transform: uppercase;
-  font-family: 'Roboto';
-  font-weight: 900;
-  font-size: 35px;
-  letter-spacing: 1px;
-}
-
-.m-right{
-  float: right;
-}
-
-.m-link{
-  text-decoration: none;
-  color: #fff;
-  text-transform: uppercase;
-  font-size: 700;
-  padding: 0;margin: 0 20px;
-  transition: all 0.5s ease-in-out;
-}
-
-.m-link:hover{
-  font-weight: bold;
-  color: #fff;
-
-}
-
-.m-link i{
-  margin-right: 5px;
-}
 
 .m-nav-toggle{
   width: 40px;
@@ -97,12 +53,6 @@ span.m-toggle-icon:after{top: -14px;}
      transition: all 0.3s ease-in-out;
   }
 
-  .m-link{
-    display: block;
-    text-align: center;
-    padding: 0;margin:0 20px;
-    height: 55px;
-  }
   .m-nav-toggle{
     display: flex;
   }
@@ -161,13 +111,14 @@ span.m-toggle-icon:after{top: -14px;}
 
 /* LE COEUR DE PAGE */
 
-h1 { 
+h1 {
   font-family: 'Lato', sans-serif;
   text-align: center;
+  text-decoration: none;
   font-size: 60px;
   font-weight: 400;
-  margin-bottom: 0px;
-  margin-top: 30px;
+  margin: 0px;
+  padding-top: 30px;
 }
 
 h2 {
@@ -175,15 +126,54 @@ h2 {
   text-align: center;
   font-size: 25px;
   font-weight: 400;
-  margin-top: 0px;
-  margin-bottom: 30px;
+  margin: 0px;
+  padding-bottom: 30px;
 }
 
 a {
-  text-decoration: none; 
+  text-decoration: none;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #2769c0;
+}
+
+li {
+  float: left;
+}
+
+li a {
+  display: block;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  padding-left: 10px;
+  padding-right: 10px;
+  height: 66px;
+  line-height: 66px;
+  text-decoration: none;
+}
+
+li a:hover {
+  font-weight: bold;
+  background-color: #1e5194;
 }
 
 body {
-  background: #fff; /* fallback for old browsers */
+  background: #f2f2f2;
+  margin-left: 80px;
+  margin-right: 80px;
   font-family: "Roboto", sans-serif;
+}
+
+header {
+  background: #ffffff;
+}
+
+main {
+  background: #f2f2f2;
 }
