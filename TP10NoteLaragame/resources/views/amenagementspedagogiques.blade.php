@@ -132,7 +132,7 @@
       <li>le test de niveau est satisfaisant,</li>
       <li>si l’étudiant dispose d’une attestation de 30 heures d’enseignement d’anglais datant de moins de 5 ans.</li>
     </ul>
-    <p><font color="red">La dispense de cours ne dispense ni de la séance de TD, ni de l’épreuve.</fonts></p>
+    <p><font color="red">La dispense de cours ne dispense ni de la séance de TD, ni de l’épreuve.</font></p>
 
 
 
