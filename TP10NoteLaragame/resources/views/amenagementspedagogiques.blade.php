@@ -47,7 +47,8 @@
 
 
 
-    <h4>Un étudiant pourra être dispensé <b>totalement</b> du stage d’insertion professionnelle. Les critères de dispense totale sont :</h4>
+    <h4>Dispense de stage</h4>
+    <p>Un étudiant pourra être dispensé <b>totalement</b> du stage d’insertion professionnelle. Les critères de dispense totale sont :</p>
     <ul>
       <li>Au moins 12 semaines de fonction en EOH (à temps plein),</li>
       <li>Celle-ci comprenant au moins 1 équivalent temps plein de praticien senior hygiéniste et au moins un équivalent temps plein de personnel paramédical hygiéniste,</li>
@@ -55,109 +56,63 @@
     </ul>
     <p>Un étudiant pourra être dispensé <b>partiellement</b> du stage d’insertion professionnelle s’il répond aux critères listés dans le tableau ci-dessous.</p>
     <p>La demande de dispense doit être formulée au moment de l’inscription à la licence. Les dispenses sont accordées par le jury de validation de la VES.</p>
-    <section class="greyboxfortable">
-      <div class="table">
-        <p><b>Professionnel</b></p>
-      </div>
-      <div class="table">
-        <p><b>Critères universitaires</b></p>
-      </div>
-      <div class="table">
-        <p><b>Critères professionnels</b></p>
-      </div>
-      <div class="table">
-        <p><b>Durée de stage réduite à</b></p>
-      </div>
-    </section>
-    <section class="whiteboxfortable">
-      <div class="table">
-        <ul>
+    <table>
+      <tr class="greyboxfortable">
+        <td><p><b>Professionnel</b></p></td>
+        <td><p><b>Critères universitaires</b></p></td>
+        <td><p><b>Critères professionnels</b></p></td>
+        <td><p><b>Durée de stage réduite à</b></p></td>
+      </tr>
+      <tr>
+        <td><ul>
           <li>Médecin biologiste</li>
           <li>Pharmacien biologiste</li>
-        </ul>
-      </div>
-      <div class="table">
-        <p>Spécialisation en microbiologie.</p>
-      </div>
-      <div class="table">
-        <p>Exercice en laboratoire d’analyse médicale.</p>
-      </div>
-      <div class="table">
-        <p><b>4 semaines</b></p>
-      </div>
-    </section>
-    <section class="greyboxfortable">
-      <div class="table">
-        <ul>
+        </ul></td>
+        <td><p>Spécialisation en microbiologie.</p></td>
+        <td><p>Exercice en laboratoire d’analyse médicale.</p></td>
+        <td><p><b>4 semaines</b></p></td>
+      </tr>
+      <tr class="greyboxfortable">
+        <td><ul>
           <li>Médecin</li>
-        </ul>
-      </div>
-      <div class="table">
-        <p>Spécialisé en infectiologie.</p>
-      </div>
-      <div class="table">
-        <p>Exercice en service de soins.</p>
-      </div>
-      <div class="table">
-        <p><b>4 semaines</b></p>
-      </div>
-    </section>
-    <section class="whiteboxfortable">
-      <div class="table">
-        <ul>
+        </ul></td>
+        <td><p>Spécialisé en infectiologie.</p></td>
+        <td><p>Exercice en service de soins.</p></td>
+        <td><p><b>4 semaines</b></p></td>
+      </tr>
+      <tr>
+        <td><ul>
           <li>Infirmière spécialisée</li>
-        </ul>
-      </div>
-      <div class="table">
-        <ul>
+        </ul></td>
+        <td><ul>
           <li>IBODE,</li>
           <li>IADE.</li>
-        </ul>
-      </div>
-      <div class="table">
-        <p>Au moins 3 ans d’exercice dans la spécialité.</p>
-      </div>
-      <div class="table">
-        <p><b>4 semaines</b></p>
-      </div>
-    </section>
-    <section class="greyboxfortable">
-      <div class="table">
-        <ul>
+        </ul></td>
+        <td><p>Au moins 3 ans d’exercice dans la spécialité.</p></td>
+        <td><p><b>4 semaines</b></p></td>
+      </tr>
+      <tr class="greyboxfortable">
+        <td><ul>
           <li>Technicien de laboratoire</li>
-        </ul>
-      </div>
-      <div class="table">
-        <p>Spécialisation en microbiologie.</p>
-      </div>
-      <div class="table">
-        <p>Au moins 3 ans d’exercice dans la spécialité.</p>
-      </div>
-      <div class="table">
-        <p><b>8 semaines</b></p>
-      </div>
-    </section>
-    <section class="whiteboxfortable">
-      <div class="table">
-        <ul>
+        </ul></td>
+        <td><p>Spécialisation en microbiologie.</p></td>
+        <td><p>Au moins 3 ans d’exercice dans la spécialité.</p></td>
+        <td><p><b>8 semaines</b></p></td>
+      </tr>
+      <tr>
+        <td><ul>
           <li>Professionnel de santé, correspondant en hygiène d’un service de soins.</li>
-        </ul>
-      </div>
-      <div class="table">
-        <ul>
+        </ul></td>
+        <td><ul>
           <li>Niveau L2.</li>
           <li>Participation à des formations non diplômante en hygiène hospitalière.</li>
-        </ul>
-      </div>
-      <div class="table">
-        <ul>
+        </ul></td>
+        <td><ul>
           <li>5 ans d’exercice professionnel dans le soin direct aux patients.</li>
           <li>2 ans d’ancienneté dans la fonction de correspondant en hygiène.</li>
           <li>activité documentée dans le domaine de l’hygiène hospitalière.</li>
-        </ul>
-      </div>
-      <div class="table">
-        <p><b>8 semaines</b></p>
-      </div>
-    </section>
+        </ul></td>
+        <td><p><b>8 semaines</b></p></td>
+      </tr>
+    </table>
 @endsection

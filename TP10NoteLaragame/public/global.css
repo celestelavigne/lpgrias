@@ -210,20 +210,9 @@ ol {
 }
 
 .greyboxfortable {
-  margin-top: 10px;
   border-top: 2px solid #999999;
   border-bottom: 2px solid #999999;
   background: #e6e6e6;
-  display: flex;
-  flex-basis: 100px;
-  justify-content: center;
-}
-
-.whiteboxfortable {
-  margin-top: 10px;
-  display: flex;
-  flex-basis: 100px;
-  justify-content: center;
 }
 
 .people {
