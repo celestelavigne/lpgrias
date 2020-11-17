@@ -12,7 +12,7 @@
       <li><a href="unitesenseignements">Unités d'enseignements</a></li>
       <li><a href="enseignants">Equipe enseignante</a></li>
       <li><a href="signin">Cours et annales</a></li>
-      <li><a href="signup">Contact</a></li>
+      <li><a href="contact">Contact</a></li>
 @endsection
 
 @section('title-content',"Dispositif d'aménagements pédagogiques")

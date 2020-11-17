@@ -17,5 +17,6 @@
       <p>{{ $name }}, write your new age :</p><br>
       <label for="age"><input id="age" type="number" name="age" placeholder="{{ $age }}"></label>
       <input value="change" type="submit">
+      <p>@include('shared.message')<p>
     </form>
 @endsection

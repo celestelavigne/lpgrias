@@ -32,7 +32,6 @@
 
       @section('main-content')
       @show
-      @include('shared.message')
 
       <a href="#top"><img class="toparrow" src="https://w31.skyoblique.fr/image/toparrow.png" alt="Back to top arrow"></a>
     </main>

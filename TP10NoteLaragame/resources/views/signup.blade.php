@@ -12,7 +12,7 @@
     <li><a href="unitesenseignements">Unités d'enseignements</a></li>
     <li><a href="enseignants">Equipe enseignante</a></li>
     <li class="actual-page"><a href="signin">Cours et annales</a></li>
-    <li><a href="signup">Contact</a></li>
+    <li><a href="contact">Contact</a></li>
 @endsection
 
 @section('main-content')
@@ -28,6 +28,7 @@
           <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="password again"></label>
           <input value="create" type="submit">
           <p>You have an account ? <a href="signin">Signin here !</a></p>
+          <p>@include('shared.message')<p>
         </form>
       </div>
     </div>
