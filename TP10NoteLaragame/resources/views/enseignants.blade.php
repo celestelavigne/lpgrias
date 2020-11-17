@@ -19,8 +19,7 @@
 
 @section('main-content')
   @parent
-    <table>
-      <tbody>
+    <table class="greyboxfortable">
         <tr>
           <td style="width: 50%;">
             <p>Pr D’Ambra (PU, Droit, Strasbourg)</p>
@@ -53,6 +52,5 @@
             <p>Mme Turcan (CSS, EOH, HUS)</p>
           </td>
         </tr>
-      </tbody>
     </table>
 @endsection
