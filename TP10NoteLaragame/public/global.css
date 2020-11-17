@@ -175,6 +175,16 @@ ul {
   padding-bottom: 5px;
 }
 
+ol {
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  line-height: 30px;
+  white-space: normal;
+  margin: 0px;
+  padding-top: 0px;
+  padding-bottom: 5px;
+}
+
 .little-logo {
   height: 60px;
   padding-bottom: 30px;
