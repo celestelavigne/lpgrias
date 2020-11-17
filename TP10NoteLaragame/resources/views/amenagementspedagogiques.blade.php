@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('title','LP GRIAS')
+@section('title',"Dispositif d'aménagements pédagogiques")
 
 @section('main-menu')
   @parent
@@ -15,7 +15,7 @@
       <li><a href="signup">Contact</a></li>
 @endsection
 
-@section('title-content','Dispositif d'aménagements pédagogiques')
+@section('title-content',"Dispositif d'aménagements pédagogiques")
 
 @section('main-content')
   @parent

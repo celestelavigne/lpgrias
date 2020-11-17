@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('title','LP GRIAS')
+@section('title','Description générale de la licence pro. GRIAS')
 
 @section('main-menu')
   @parent

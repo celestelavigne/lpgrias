@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('title','LP GRIAS')
+@section('title','Informations pratiques')
 
 @section('main-menu')
   @parent
