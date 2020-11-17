@@ -138,4 +138,207 @@
       <li><b>Parcours complet de la formation</b></li>
     </ul>
     <p>Bien que chaque UE soit capitalisable pendant une durée légale de 5 ans, il n’est pas recommandé de réaliser sa formation sur une telle étendue. Le format idéal est l’année, et peut être porté à 3 ans sans trop de préjudice. Au delà l’étudiant devra veiller lui-même à la mise à jour de ses connaissances quant aux UE acquises antérieurement.</p>
+
+
+
+    <h3>Descriptif des différentes Unités d’Enseignement</h3>
+    <p><i>Une séance d’introduction est organisée en début d’UE 1 (3h)</i></p>
+
+    <h4>Unité d’enseignement 1 : Microbiologie des infections associées aux soins</h4>
+    <p>Semestre : 1</p>
+    <p>Crédits : 3</p>
+    <h5>Responsable de l’UE :</h5>
+    <p>Dr Céline MENARD</p>
+    <p>Praticien hospitalier, pharmacien biologiste hygiéniste</p>
+    <p>Laboratoire de Microbiologie Environnementale</p>
+    <p>Hôpitaux Universitaires de Strasbourg</p>
+    <p>Tél. : 03.69.55.14.29</p>
+    <p><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@<span class="oe_displaynone">null</span>chru-strasbourg.fr</a></p>
+    <h5>Objectifs pédagogiques de l’UE :</h5>
+    <ul>
+      <li>Connaître l’écologie microbienne des principaux micro-organismes responsables d’infections associées aux soins.</li>
+      <li>Comprendre la genèse des infections associées aux soins.</li>
+    </ul>
+    <h5>Contenu :</h5>
+    <p>Infectiologie – relations hôte/pathogène – microbiologie – prélèvements – bactéries multi-résistantes aux antibiotiques – mycobactéries – parasitologie orientée vers les IAS – virologie orientée vers les IAS – Antibiologie</p>
+    <h5>Modalités pédagogiques :</h5>
+    <p>15h de cours, 3h de TD, visite d’un laboratoire.</p>
+    <p>Epreuve rédactionnelle le lundi matin de l’UE3.</p>
+
+    <h4>Unité d’enseignement 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque</h4>
+    <p>Semestre : 1</p>
+    <p>Crédits : 3</p>
+    <h5>Responsable de l’UE :</h5>
+    <p>Dr Céline HERNANDEZ</p>
+    <p>Praticien hospitalier, médecin biologiste hygiéniste</p>
+    <p>Equipe Opérationnelle d’Hygiène</p>
+    <p>Hôpitaux Universitaires de Strasbourg</p>
+    <p>Tél. : 03.69.55.15.11</p>
+    <p><u><a href="mailto:celine.hernandez@chru-strasbourg.fr">celine.hernandez@chru-strasbourg.fr</a></u></p>
+    <h5>Objectif pédagogique de l’UE :</h5>
+    <ul>
+      <li>Connaître et comprendre la genèse des infections associées aux soins.</li>
+      <li>Savoir proposer un plan de lutte contre l’émergence et la diffusion de BMR en milieu hospitalier.</li>
+    </ul>
+    <h5>Contenu :</h5>
+    <p>Définitions – organisation française de la lutte contre les IAS – surveillance des infections – plan de lutte contre les BMR.</p>
+    <h5>Modalités pédagogiques :</h5>
+    <p>2h de cours et 4h30 de TD.</p>
+    <p>Epreuve rédactionnelle le lundi matin de l’UE3.</p>
+    <p><b><u>ATTENTION :</u> prérequis :</b></p>
+    <ul>
+      <li>Surveiller, Prévenir. SF2H 2010</li>
+      <li>Rapport HCSP PROPIN 2009-2013</li>
+    </ul>
+
+    <h4>Unité d’enseignement 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</h4>
+    <p>Semestre : 1</p>
+    <p>Crédits : 3</p>
+    <h5>Responsable de l’UE :</h5>
+    <p>Dr Jacinthe FOEGLE</p>
+    <p>Praticien hospitalier, médecin épidémiologiste hygiéniste</p>
+    <p>Equipe Opérationnelle d’Hygiène</p>
+    <p>Hôpitaux Universitaires de Strasbourg</p>
+    <p>Tél. : 03.69.55.15.12</p>
+    <p><u><a href="mailto:jacinthe.foegle@chru-strasbourg.fr">jacinthe.foegle@chru-strasbourg.fr</a></u></p>
+    <h5>Objectif pédagogique de l’UE :</h5>
+    <ul>
+      <li>Maîtriser la mise en place d’enquêtes épidémiologiques et l’exploitation des données obtenues.</li>
+      <li>Savoir élaborer un audit clinique et le mettre en pratique.</li>
+    </ul>
+    <h5>Contenu :</h5>
+    <p>Interprétation des différents type d’enquêtes – construction d’enquête – recherche bibliographique – lecture critique d’articles – Audit (théorie et mise en application)</p>
+    <h5>Modalités pédagogiques :</h5>
+    <p>4,5 jours de cours lors de la deuxième semaine de regroupement dont 1 journée en application sur le terrain (audit aux HUS).</p>
+    <p></p>
+
+    <h4>Unité d’enseignement 4 : Prévention des infections associées aux soins</h4>
+    <p>Semestre : 1</p>
+    <p>Crédits : 6</p>
+    <h5>Responsable de l’UE :</h5>
+    <p>Béatrice TURCAN</p>
+    <p>Cadre supérieur de santé hygiéniste</p>
+    <p>Equipe Opérationnelle d’Hygiène</p>
+    <p>Hôpitaux Universitaires de Strasbourg</p>
+    <p>Tél. : 03.69.55.15.14</p>
+    <p><a href="mailto:beatrice.turcan@chru-strasbourg.fr">beatrice.turcan@<span class="oe_displaynone">null</span>chru-strasbourg.fr</a></p>
+    <h5>Objectif pédagogique de l’UE :</h5>
+    <ul>
+      <li>Maîtriser les principes et les outils de prévention des infections associées aux soins.</li>
+    </ul>
+    <h5>Contenu :</h5>
+    <p>Hygiène des mains – tenue – équipements de protection individuelle – infections du site opératoire – architecture et circuits du bloc opératoire – antiseptiques – linge – déchets – précautions standard – précautions complémentaires – infections nosocomiales en pédiatrie – soins corporels – infections nosocomiales en maternité – surveillances des infections acquises en réanimation – infections liées aux cathéters – infections urinaires – hémodialyse – pneumopathies acquises sous ventilateurs – personnes âgées – escarres – EHPAD – gale – onco-hématologie – alimentation stérile – épidémie – nettoyage des surfaces – kinésithérapie – imagerie – chirurgie dentaire</p>
+    <h5>Modalités pédagogiques :</h5>
+    <p>11 jours de cours répartis sur 3 semaines de regroupement.</p>
+    <p>Epreuve rédactionnelle le lundi matin de l’UE5 et devoir à rédiger à domicile.</p>
+
+    <h4>Unité d’enseignement 5 : Gestion des dispositifs médicaux et des locaux hospitaliers</h4>
+    <p>Semestre : 1</p>
+    <p>Crédits : 3</p>
+    <h5>Responsable de l’UE :</h5>
+    <p>Dr Julie SCHOLLER</p>
+    <p>Praticien hospitalier, pharmacien responsable de l’unité de stérilisation</p>
+    <p>Pharmacie – Stérilisation</p>
+    <p>Hôpitaux Universitaires de Strasbourg</p>
+    <p>Tél. : 03.69.55.11.49</p>
+    <p><u><a href="mailto:julie.scholler@chru-strasbourg.fr">julie.scholler@chru-strasbourg.fr </a></u></p>
+    <h5>Objectif pédagogique de l’UE :</h5>
+    <ul>
+      <li>Maîtriser la gestion des dispositifs médicaux et l’entretien des locaux.</li>
+      <li>Maîtriser les principes et les outils de prévention des infections associées aux soins.</li>
+    </ul>
+    <h5>Contenu :</h5>
+    <p>Eaux en établissement de santé – risque légionelles – prévention aspergillaire – prélèvements microbiologiques – air – produits détergents ou désinfectants – normalisation – directive Reach – ATNC – traitement des dispositifs médicaux – traitement des endoscopes – stérilisation</p>
+    <h5>Modalités pédagogiques :</h5>
+    <p>4,5 jours de cours lors de la cinquième semaine de regroupement.</p>
+    <p>Epreuve rédactionnelle le lundi matin de l’UE8.</p>
+
+    <h4>Unité d’enseignement 6 : Communication et management de projets</h4>
+    <p>Semestre : 2</p>
+    <p>Crédits : 3</p>
+    <p>Responsable de l’UE :</p>
+    <p>Mme Martine KAJOCH</p>
+    <p><u><a href="mailto:mkajoch@yahoo.fr">mkajoch@yahoo.fr</a></u></p>
+    <h5>Objectif pédagogique de l’UE :</h5>
+    <ul>
+      <li>Acquérir une stratégie de communication professionnelle, maîtriser des outils de communication permettant d’améliorer l’impact du message transmis.</li>
+      <li>Acquérir une stratégie professionnelle de gestion de projet et savoir en assurer le management.</li>
+    </ul>
+    <h5>Contenu :</h5>
+    <p>Communication verbale et non verbale – Théorie – Outils – Perception, interprétation et décodage.<br>
+    Théorie du projet – Etapes – Management – Outils de mise en œuvre – Etude de cas.</p>
+    <h5>Modalités pédagogiques :</h5>
+    <p>4,5 jours de cours lors de la semaine de regroupement.</p>
+    <p>Epreuve rédactionnelle de validation de l’UE6 en fin de module</p>
+
+    <h4>Unité d’enseignement 7 : Responsabilité médicale en matière d’infection associée aux soins</h4>
+    <p>Semestre : 2</p>
+    <p>Crédits : 6</p>
+    <h5>Responsable de l’UE :</h5>
+    <p>Pr Dominique d’Ambra</p>
+    <p>Professeur des Universités</p>
+    <p>Faculté de droit, de sciences politiques et de gestion</p>
+    <p>Avocat à la Cour d’appel de Colmar</p>
+    <p>Tél. : 03.89.41.25.22</p>
+    <p><u><a href="mailto:dominique.dambra@unistra.fr">dominique.dambra@unistra.fr</a></u></p>
+    <h5>Objectif pédagogique de l’UE :</h5>
+    <ul>
+      <li>Connaître les règles de la responsabilité professionnelle en matière d’infections associées aux soins et les recours à l’encontre des professionnels et de l’administration.</li>
+    </ul>
+    <h5>Contenu :</h5>
+    <p>Présentation de l’appareil judiciaire français et des régles générales régissant la responsabilité. Exposé des régles de droit relatives à la protection des personnes en matière de santé (droits de la personne, prévention, réparation des conséquences des risques, sanctions)</p>
+    <p><b>Modalités pédagogiques :</b></p>
+    <p>5 jours de cours lors de la septième semaine de regroupement.</p>
+    <p>Epreuve rédactionnelle sous forme de «&nbsp;devoir à la maison&nbsp;» .</p>
+
+    <h4>Unité d’enseignement 8 : Qualité et gestion des risques dans les établissements de santé</h4>
+    <p>Semestre : 2</p>
+    <p>Crédits : 6</p>
+    <h5>Responsables de l’UE :</h5>
+    <p>Dr Michèle WOLF</p>
+    <p>Maître de Conférences des Universités – Praticien hospitalier, pharmacologie<br>
+    Directeur</p>
+    <p>DRUACQ</p>
+    <p>Hôpitaux Universitaires de Strasbourg</p>
+    <p>Tél. : 03.88.11.68.80</p>
+    <p><u><a href="mailto:michele.wolf@chru-strasbourg.fr">michele.wolf@chru-strasbourg.fr</a></u></p>
+    <h5>Objectif pédagogique de l’UE :</h5>
+    <ul>
+      <li>Maîtriser les principaux outils de management et de gestion des risques dans les établissements de santé.</li>
+      <li>Maîtriser les procédures de management de la qualité et de gestion documentaire.</li>
+    </ul>
+    <h5>Contenu :</h5>
+    <p>Qualité, principes de la gestion des risques, événements indésirables, méthodes utilisées en établissements de santé (ALARM, REMED, APR, GGR, AMDEC, CREX, …).</p>
+    <h5>Modalités pédagogiques :</h5>
+    <p>6,5 jours de cours répartis en 2 semaines de regroupement.</p>
+    <p>Epreuve rédactionnelle en début de l’UE7 ou en fin d’enseignement.</p>
+
+    <h4>Unité d’enseignement 9 : Pédagogie, informatique et anglais médical</h4>
+    <p>Semestre : 2</p>
+    <p>Crédits : 3</p>
+    <h5>Responsable de l’UE :</h5>
+    <p>Béatrice TURCAN</p>
+    <p>Cadre supérieur de santé hygiéniste</p>
+    <p>Equipe Opérationnelle d’Hygiène</p>
+    <p>Hôpitaux Universitaires de Strasbourg</p>
+    <p>Tél. : 03.69.55.15.14</p>
+    <p><u><a href="mailto:beatrice.turcan@chru-strasbourg.fr">beatrice.turcan@chru-strasbourg.fr</a></u></p>
+    <h5>Objectif pédagogique de l’UE :</h5>
+    <p>Maîtrise élémentaire de l’outil informatique.</p>
+    <p>Savoir lire un article en anglais médical.</p>
+    <h5>Contenu :</h5>
+    <p>Pédagogie, gestion du stress lors de la prise de parole.</p>
+    <p>Anglais médical – informatique</p>
+    <h5>Modalités pédagogiques :</h5>
+    <p>3 jours de cours lors de la semaine de regroupement.</p>
+    <p>Epreuves rédactionnelles et travail en groupe.</p>
+    <p>Deux heures d’enseignement dirigé d’anglais auront lieu le mercredi de 17h15 à 19h15 de chaque semaine de regroupement (de chaque UE). L’enseignement se terminera par une séance de 7h de lecture critique d’articles médicaux en langue anglaise. L’épreuve de validation comporte des questions rédactionnelles courtes en français sur un article en anglais.</p>
+    <p>Deux heures d’enseignement dirigé d’informatique auront lieu le mardi de 18h15 à 20h15 de chaque semaine de regroupement (de chaque UE). Les cours auront lieu en salle de TD informatique de la Faculté de médecine (Forum, Parking de la faculté, 4 rue Kirschleger). L’épreuve de validation est un devoir sur table en fin de module.</p>
+
+    <h4>Projet tuteuré</h4>
+    <p>Explications lors de la séance d’ouverture de la licence (1h, UE 1&amp;2). Guide du mémoire est remis aux étudiants.<br>
+    Première discussion sur le choix d’un sujet et d’un directeur de mémoire (1h, UE 3)<br>
+    Présentation des sujets de mémoire (présentation orale de 5 min par chaque étudiant) en début de l’UE 4c (2h30). La présentation powerpoint est à confier au responsable pédagogique.<br>
+    Envoi par les étudiants au responsable pédagogique d’un plan détaillé prévisionnel du mémoire pour la fin de l’UE 5.</p>
+
 @endsection
