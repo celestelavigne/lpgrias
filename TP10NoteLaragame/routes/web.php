@@ -36,5 +36,6 @@
   Route::get('descriptiongrias','UserController@descriptiongrias');
   Route::get('accompagnementetudiants','UserController@accompagnementetudiants');
   Route::get('amenagementspedagogiques','UserController@amenagementspedagogiques');
+  Route::get('unitesenseignements','UserController@unitesenseignements');
   Route::get('signin','UserController@signin');
   Route::get('signup','UserController@signup');
