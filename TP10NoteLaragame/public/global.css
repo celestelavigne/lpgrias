@@ -73,11 +73,33 @@ h2 {
 h3 {
   font-family: 'Roboto', sans-serif;
   text-align: center;
-  font-size: 35px;
+  font-size: 45px;
   font-weight: bold;
   margin: 0px;
   padding-top: 50px;
   padding-bottom: 50px;
+}
+
+h4 {
+  font-family: 'Roboto', sans-serif;
+  text-align: left;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0px;
+  padding-top: 30px;
+  padding-bottom: 5px;
+}
+
+h5 {
+  font-family: 'Roboto', sans-serif;
+  border-bottom: 2px solid #999999;
+  color: #999999;
+  text-align: left;
+  font-size: 27px;
+  font-weight: bold;
+  margin: 0px;
+  padding-top: 10px;
+  margin-bottom: 0px;
 }
 
 a {
@@ -95,9 +117,15 @@ p {
   padding-bottom: 10px;
 }
 
-ul {
+nav > div > ul {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  white-space: normal;
   list-style-type: none;
-  margin: 0;
+  margin: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
   padding-left: 40px;
   padding-right: 40px;
   overflow: hidden;
@@ -105,14 +133,14 @@ ul {
   background-color: #2769c0;
 }
 
-li {
+nav > div > ul > li {
   display: inline-block;
   margin: 0;
   padding: 0;
   text-align: left;
 }
 
-li a {
+nav > div > ul > li a {
   display: block;
   color: white;
   text-align: center;
@@ -124,7 +152,7 @@ li a {
   text-decoration: none;
 }
 
-li a:hover {
+nav > div > ul > li a:hover {
   background-color: #1e5194;
 }
 
@@ -137,12 +165,42 @@ li.actual-page {
   justify-content: center;
 }
 
+ul {
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  line-height: 30px;
+  white-space: normal;
+  margin: 0px;
+  padding-top: 0px;
+  padding-bottom: 5px;
+}
+
 .little-logo {
   height: 60px;
   padding-bottom: 30px;
 }
 
 .toparrow {
+  justify-content: center;
+  height: 50px;
+  padding-top: 30px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.greybox {
+  margin-top: 10px;
+  border-top: 2px solid #999999;
+  border-bottom: 2px solid #999999;
+  background: #e6e6e6;
+  display: flex;
+  flex-basis: 200px;
+  justify-content: center;
+}
+
+.people {
+  flex: 1 1 0px;
   text-align: center;
 }
 

@@ -32,5 +32,7 @@
   Route::post('authenticate','UserController@authenticate');
   Route::get('/','UserController@home');
   Route::get('home','UserController@home');
+  Route::get('infospratiques','UserController@infospratiques');
+  Route::get('descriptiongrias','UserController@descriptiongrias');
   Route::get('signin','UserController@signin');
   Route::get('signup','UserController@signup');

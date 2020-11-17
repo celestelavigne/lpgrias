@@ -18,6 +18,24 @@ class UserController extends Controller
     return view('home');
   }
   /**
+  * Show the infospratiques page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function infospratiques( Request $request ){
+    return view('infospratiques');
+  }
+  /**
+  * Show the infospratiques page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function descriptiongrias( Request $request ){
+    return view('descriptiongrias');
+  }
+  /**
   * Show the signin page
   *
   * @param  \Illuminate\Http\Request  $request

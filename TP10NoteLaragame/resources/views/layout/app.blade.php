@@ -9,23 +9,19 @@
   <body>
     <header role="header">
 
-	    <div class="title">
+	    <div>
         <a name="top"></a>
 		    <h1><a href="home">Licence professionnelle</a></h1>
       	<h2>Gestion du risque infectieux associé aux soins (GRIAS)</h2>
       </div>
 
       <nav role="navigation">
-        <div>
-
           <div class="main-menu">
             <ul>
               @section('main-menu')
               @show
             </ul>
           </div>
-
-         </div>
        </nav>
     </header>
 
@@ -37,7 +33,8 @@
       @section('main-content')
       @show
       @include('shared.message')
-      <a href="#top" class="toparrow"><img src="https://w31.skyoblique.fr/image/toparrow.png" alt="Back to top arrow"></a>
+
+      <a href="#top"><img class="toparrow" src="https://w31.skyoblique.fr/image/toparrow.png" alt="Back to top arrow"></a>
     </main>
 
     <footer>
