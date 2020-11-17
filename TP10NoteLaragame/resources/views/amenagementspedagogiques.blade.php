@@ -139,7 +139,7 @@
     <h4>Dispense de cours d’informatique</h4>
     <p>Le test de niveau est obligatoire. Il est réalisé au moment de la procédure d’inscription.</p>
     <p>L’épreuve d’informatique est obligatoire, même en cas de dispense de cours.</p>
-    <p>L’étudiant est <b><u>dispensé des cours d’informatique</u> si<b> :</p>
+    <p>L’étudiant est <b><u>dispensé des cours d’informatique</u> si</b> :</p>
     <ul>
       <li>le test de niveau est satisfaisant,</li>
       <li>si l’étudiant dispose d’un certificat informatique et internet (C2I), niveau 1 ou plus, datant de moins de 5 ans.</li>
