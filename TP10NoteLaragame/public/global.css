@@ -109,8 +109,8 @@ a {
 
 p {
   font-family: 'Roboto', sans-serif;
-  font-size: 10px;
-  line-height: 15px;
+  font-size: 15px;
+  line-height: 20px;
   white-space: normal;
   margin: 0px;
   padding-top: 10px;
@@ -167,8 +167,8 @@ li.actual-page {
 
 ul {
   font-family: 'Roboto', sans-serif;
-  font-size: 10px;
-  line-height: 15px;
+  font-size: 15px;
+  line-height: 20px;
   white-space: normal;
   margin: 0px;
   padding-top: 0px;
@@ -177,8 +177,8 @@ ul {
 
 ol {
   font-family: 'Roboto', sans-serif;
-  font-size: 10px;
-  line-height: 15px;
+  font-size: 15px;
+  line-height: 20px;
   white-space: normal;
   margin: 0px;
   padding-top: 0px;
