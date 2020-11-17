@@ -36,6 +36,15 @@ class UserController extends Controller
     return view('descriptiongrias');
   }
   /**
+  * Show the infospratiques page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function accompagnementetudiants( Request $request ){
+    return view('accompagnementetudiants');
+  }
+  /**
   * Show the signin page
   *
   * @param  \Illuminate\Http\Request  $request

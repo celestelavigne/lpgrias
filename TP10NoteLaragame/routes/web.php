@@ -34,5 +34,6 @@
   Route::get('home','UserController@home');
   Route::get('infospratiques','UserController@infospratiques');
   Route::get('descriptiongrias','UserController@descriptiongrias');
+  Route::get('accompagnementetudiants','UserController@accompagnementetudiants');
   Route::get('signin','UserController@signin');
   Route::get('signup','UserController@signup');

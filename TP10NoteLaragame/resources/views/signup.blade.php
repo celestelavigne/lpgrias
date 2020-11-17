@@ -7,7 +7,7 @@
     <li><a href="home">Accueil</a></li>
     <li><a href="infospratiques">Informations pratiques</a></li>
     <li><a href="descriptiongrias">Description générale de la licence pro. GRIAS</a></li>
-    <li><a href="signin">Dispositif d'accompagnement des étudiants</a></li>
+    <li><a href="accompagnementetudiants">Dispositif d'accompagnement des étudiants</a></li>
     <li><a href="signin">Dispositif d'aménagements pédagogiques</a></li>
     <li><a href="signup">Unités d'enseignements</a></li>
     <li><a href="signin">Equipe enseignante</a></li>
