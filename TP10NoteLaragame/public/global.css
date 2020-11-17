@@ -137,6 +137,15 @@ li.actual-page {
   justify-content: center;
 }
 
+.little-logo {
+  height: 60px;
+  padding-bottom: 30px;
+}
+
+.toparrow {
+  text-align: center;
+}
+
 body {
   background: #f2f2f2;
   margin-left: 0px;
