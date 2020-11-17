@@ -20,60 +20,35 @@
 @section('main-content')
   @parent
     <h5>Une formation professionnalisante, pour des professionnels et des étudiants en formation initiale</h5>
-    <p>Le détenteur de la licence GRIAS pourra exercer des fonctions d’expertise, de conseil et d’enseignement pratique dans le domaine de l’hygiène hospitalière et de la prévention des infections associées aux soins (IAS).</p>
-    <p>Cette formation apportera des compétences en management de projets et en animation de groupes de travail dans les domaines touchés par la prévention des IAS. Elle permettra de mettre en œuvre les connaissances et compétences acquises pour la gestion d’épidémies hospitalières.</p>
-
-    <p>La finalité de la formation est l’acquisition par les participants de savoir-faire méthodologiques en hygiène hospitalière et en prévention des infections associées aux soins.
-
-    <p> apprentissages s’appuient sur un ensemble de ressources toutes complémentaires qui ont un point commun : celui de permettre à l’étudiant de rencontrer une expertise de référence à l’Université ou dans un milieu professionnel par :
-
-        l’appel à des enseignants chercheurs dans le domaine de la microbiologie, des maladies infectieuses, de l’immunologie, en épidémiologie et en hygiène hospitalière ;
-        l’appel à des praticiens intervenants professionnels ayant une activité de recherche ou de formalisation de leur pratique ;
-        la mise à disposition d’un réseau d’experts pouvant être sollicité par courrier électronique par les participants pour répondre à des problèmes pédagogiques spécifiques ;
-        l’organisation de sessions de regroupement permettant des échanges entre enseignants-chercheurs, professionnels et la mise en commun d’expériences ;
-        une formation minimale en informatique et en anglais,
-        un apprentissage de la recherche documentaire,
-        la réalisation d’un stage qualifiant au cours duquel les participants sont amenés à réaliser différents travaux sous la guidance d’intervenants diplômés,
-        l’appel à un réseau d’anciens du diplôme.
-
-    Les intervenants professionnels dans le diplôme ont la double caractéristique d’être des praticiens de la formation dans divers secteurs intervenants dans la prévention ou la lutte contre les infections associées aux soins et d’avoir eux-mêmes une expérience pratique dans le domaine.
-
-    Des tutorats individuels et collectifs sont proposés afin d’articuler le projet de recherche.
-
-    <h4>Conditions d’admission</h4>
-    <p>Pour les <b>étudiants en médecine ou en pharmacie ou en maïeutique, en formation initiale :</b> accès de droit.</p>
-    <p>Pour les <b>docteurs en médecine ou en pharmacie, les sages-femmes :</b> accès de droit.</p>
-    <p>Pour les <b>cadres de santé ou infirmières spécialisées (IBODE, IADE, puéricultrices) :</b> accès de droit.</p>
-    <p>Pour les <b>étudiants déjà titulaires d’une licence :</b> accès de droit si professionnels de santé en activité.</p>
-    <p><b>Pour les étudiants non-titulaires d’une licence :</b></p>
+    <p>La finalité de la formation est l’acquisition par les participants de savoir-faire méthodologiques en hygiène hospitalière et en prévention des infections associées aux soins.</p>
+    <p>Ces apprentissages s’appuient sur un ensemble de ressources toutes complémentaires qui ont un point commun : celui de permettre à l’étudiant de rencontrer une expertise de référence à l’Université ou dans un milieu professionnel par :</p>
     <ul>
-      <li>Les étudiants doivent être titulaires d’au moins 120 crédits ECTS (niveau L2).</li>
-      <li>Les crédits peuvent être acquis sur le principe de la VAE de 1985 et 2002.</li>
-      <li>Les étudiants issus d’une autre filière de santé que celles énoncées précédemment, doivent être des professionnels ayant au moins trois années d’expérience professionnelle* dans le domaine de la santé et des soins.</li>
-      <li>Sur dossier d’admissibilité et entretien d’admission avec le responsable du diplôme.</li>
+      <li>l’appel à des enseignants chercheurs dans le domaine de la microbiologie, des maladies infectieuses, de l’immunologie, en épidémiologie et en hygiène hospitalière ;</li>
+      <li>l’appel à des praticiens intervenants professionnels ayant une activité de recherche ou de formalisation de leur pratique ;</li>
+      <li>la mise à disposition d’un réseau d’experts pouvant être sollicité par courrier électronique par les participants pour répondre à des problèmes pédagogiques spécifiques ;</li>
+      <li>l’organisation de sessions de regroupement permettant des échanges entre enseignants-chercheurs, professionnels et la mise en commun d’expériences ;</li>
+      <li>une formation minimale en informatique et en anglais,</li>
+      <li>un apprentissage de la recherche documentaire,</li>
+      <li>la réalisation d’un stage qualifiant au cours duquel les participants sont amenés à réaliser différents travaux sous la guidance d’intervenants diplômés,</li>
+      <li>l’appel à un réseau d’anciens du diplôme.</li>
     </ul>
-    <p><b>Publics visés par cette formation :</b></p>
+    <p>Les intervenants professionnels dans le diplôme ont la double caractéristique d’être des praticiens de la formation dans divers secteurs intervenants dans la prévention ou la lutte contre les infections associées aux soins et d’avoir eux-mêmes une expérience pratique dans le domaine.</p>
+    <p>Des tutorats individuels et collectifs sont proposés afin d’articuler le projet de recherche.</p>
+
+
+
+    <h5>Une formation basée sur l’alternance</h5>
+    <p>Elle revêt tout d’abord un caractère organisationnel en facilitant la venue à l’Université de professionnels ou d’étudiants en formation initiale.</p>
+    <p>Ces sessions de regroupement durent cinq jours.</p>
+
+
+
+    <h5>Ressources pédagogiques</h5>
+    <p>Le dispositif pédagogique de la licence professionnelle intégrera une plateforme internet : <u><a href="https://w31.skyoblique.fr">w31.skyoblique.fr<a><u></p>
+    <p>Cette plateforme contribuera à :</p>
     <ul>
-      <li>Infirmiers ayant au moins 3 années d’exercice professionnel,</li>
-      <li>Infirmiers spécialisés,</li>
-      <li>Manipulateurs d’électro-radiologie ayant au moins 3 années d’exercice professionnel,</li>
-      <li>Masseurs-kinésithérapeutes ayant au moins 3 années d’exercice professionnel,</li>
-      <li>Techniciens de laboratoire ayant au moins 3 années d’exercice professionnel,</li>
-      <li>Cadres de santé,</li>
-      <li>Sages-femmes,</li>
-      <li>Internes de spécialité, en médecine et en pharmacie,</li>
-      <li>Docteurs en médecine ou en pharmacie.</li>
+      <li>diffuser toutes les informations concernant le programme de formation, le planning des interventions et des examens. Elle permettra d’informer rapidement les étudiants sur des changements éventuels dans l’organisation des enseignements.</li>
+      <li>mettre à disposition des étudiants l’ensemble des documentations de chaque UE. Les textes, les articles mis en ligne sont téléchargeables par les étudiants, constituant ainsi leur portefeuille de lecture. Chaque intervenant pourra mettre en ligne avant ou après son enseignement les supports de cours ainsi que les consignes pour l’examen de son UE.</li>
+      <li>permettre aux étudiants de la licence d’être inscrits sur un forum de discussion, leur facilitant ainsi l’obtention d’informations sur les regroupements, les stages et des conseils sur leur travail de recherche.</li>
     </ul>
-
-
-
-    <h4>Poursuite des études possibles en Master</h4>
-    <p>Bien que la finalité d’une licence professionnelle est l’insertion dans le milieu professionnel, les étudiants ayant obtenu la licence peuvent poursuivre leurs études par un master au sein de l’Université de Strasbourg ou ailleurs.</p>
-
-
-
-    <h4>Principaux débouchés professionnels</h4>
-    <h5>Débouchées professionnelles :</h5>
-    <p>Cette licence professionnelle répond à un véritable besoin de connaissances, de perfectionnement et d’acquisition méthodologique dans le domaine de l’hygiène hospitalière et de la prévention des infections associées aux soins.</p>
-    <p>Les débouchées offertes sont principalement dans la prise de fonction au sein d’une équipe opérationnelle d’hygiène d’un établissement de santé.</p>
 @endsection
