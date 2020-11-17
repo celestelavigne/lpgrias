@@ -109,8 +109,8 @@ a {
 
 p {
   font-family: 'Roboto', sans-serif;
-  font-size: 20px;
-  line-height: 30px;
+  font-size: 10px;
+  line-height: 15px;
   white-space: normal;
   margin: 0px;
   padding-top: 10px;
@@ -167,8 +167,8 @@ li.actual-page {
 
 ul {
   font-family: 'Roboto', sans-serif;
-  font-size: 20px;
-  line-height: 30px;
+  font-size: 10px;
+  line-height: 15px;
   white-space: normal;
   margin: 0px;
   padding-top: 0px;
@@ -177,8 +177,8 @@ ul {
 
 ol {
   font-family: 'Roboto', sans-serif;
-  font-size: 20px;
-  line-height: 30px;
+  font-size: 10px;
+  line-height: 15px;
   white-space: normal;
   margin: 0px;
   padding-top: 0px;
@@ -234,7 +234,7 @@ header {
 
 main {
   background: #f2f2f2;
-  width: 900px;
+  width: 700px;
   margin:auto;
 }
 
@@ -242,7 +242,8 @@ footer {
   border-top: 3px solid #999999;
   color: #999999;
   font-family: 'Lato', sans-serif;
-  font-weight: 700;
+  font-weight: 500;
+  font-size: 15px;
   text-align: center;
   margin-top: 50px;
   padding-bottom: 30px;
