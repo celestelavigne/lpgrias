@@ -210,9 +210,11 @@ ol {
 }
 
 .greyboxfortable {
-  border-top: 2px solid #999999;
-  border-bottom: 2px solid #999999;
   background: #e6e6e6;
+}
+
+td {
+  padding: 5px;
 }
 
 .people {
