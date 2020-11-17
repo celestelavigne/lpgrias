@@ -63,6 +63,15 @@ class UserController extends Controller
     return view('unitesenseignements');
   }
   /**
+  * Show the infospratiques page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function enseignants( Request $request ){
+    return view('enseignants');
+  }
+  /**
   * Show the signin page
   *
   * @param  \Illuminate\Http\Request  $request

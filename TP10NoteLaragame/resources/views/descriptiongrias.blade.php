@@ -9,8 +9,8 @@
       <li class="actual-page"><a href="descriptiongrias">Description générale de la licence pro. GRIAS</a></li>
       <li><a href="accompagnementetudiants">Dispositif d'accompagnement des étudiants</a></li>
       <li><a href="amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
-      <li><a href="signup">Unités d'enseignements</a></li>
-      <li><a href="signin">Equipe enseignante</a></li>
+      <li><a href="unitesenseignements">Unités d'enseignements</a></li>
+      <li><a href="enseignants">Equipe enseignante</a></li>
       <li><a href="signin">Cours et annales</a></li>
       <li><a href="signup">Contact</a></li>
 @endsection
