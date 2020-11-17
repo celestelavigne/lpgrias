@@ -115,4 +115,34 @@
         <td><p><b>8 semaines</b></p></td>
       </tr>
     </table>
+
+
+
+    <h4>Dispense de Mémoire</h4>
+    <p>Un étudiant peut être dispensé de la réalisation du mémoire s’il a réalisé un travail de recherche qui a fait l’objet de la rédaction d’un mémoire, dans le cadre d’un précédent diplôme. Le sujet du travail a dû porter sur une thématique ayant trait à la lutte contre les infections associées aux soins ou leur prévention.</p>
+    <p>Le mémoire a été sanctionné par une note supérieure ou égale à la moyenne.</p>
+
+
+
+    <h4>Dispense de cours d’anglais</h4>
+    <p>Le test de niveau est obligatoire. Il est réalisé au moment de la procédure d’inscription.</p>
+    <p>L’épreuve d’anglais est obligatoire, même en cas de dispense de cours. La séance de travaux dirigés de la semaine de regroupement de l’UE9 est obligatoire.</p>
+    <p>L’étudiant est <b><u>dispensé des cours d’anglais</u> si</b> :</p>
+    <ul>
+      <li>le test de niveau est satisfaisant,</li>
+      <li>si l’étudiant dispose d’une attestation de 30 heures d’enseignement d’anglais datant de moins de 5 ans.</li>
+    </ul>
+    <p><font color="red">La dispense de cours ne dispense ni de la séance de TD, ni de l’épreuve.</fonts></p>
+
+
+
+    <h4>Dispense de cours d’informatique</h4>
+    <p>Le test de niveau est obligatoire. Il est réalisé au moment de la procédure d’inscription.</p>
+    <p>L’épreuve d’informatique est obligatoire, même en cas de dispense de cours.</p>
+    <p>L’étudiant est <b><u>dispensé des cours d’informatique</u> si<b> :</p>
+    <ul>
+      <li>le test de niveau est satisfaisant,</li>
+      <li>si l’étudiant dispose d’un certificat informatique et internet (C2I), niveau 1 ou plus, datant de moins de 5 ans.</li>
+    </ul>
+
 @endsection
