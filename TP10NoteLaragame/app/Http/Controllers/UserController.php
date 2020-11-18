@@ -262,6 +262,7 @@ class UserController extends Controller
        */
        public function contactservice( Request $request ){
          if (!$request->has(['nomprenom', 'email', 'sujet', 'content'])) {
+           console.log('ON EST DEDANS');
            session(['message' => 'Veuillez remplir toutes les cases !']);
            return redirect('contact');
          }
@@ -270,6 +271,7 @@ class UserController extends Controller
          $email=$request->input('email');
          $sujet=$request->input('sujet');
          $content=$request->input('content');
+         console.log($request->input('nomprenom'));
          $headers = array(
            'From' => $email,
            'Reply-To' => $email,
