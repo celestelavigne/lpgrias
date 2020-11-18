@@ -271,7 +271,7 @@ class UserController extends Controller
          $sujet=$request->input('sujet');
          $content=$request->input('content');
 
-         if(isset($nomprenom, $email, $sujet, $content)){
+         if(!isset($nomprenom, $email, $sujet, $content)){
            session(['message' => 'Veuillez remplir toutes les cases !']);
            return redirect('contact');
          }
