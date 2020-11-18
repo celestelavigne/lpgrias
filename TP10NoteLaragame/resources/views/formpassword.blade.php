@@ -11,12 +11,5 @@
       <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="password again"></label>
       <input value="change" type="submit">
       <p>Want to go back ? <a href="welcome">It's here !</a></p>
-    </form>
-    <form class="login-form" action="changeage" method="post">
-      @csrf
-      <p>{{ $name }}, write your new age :</p><br>
-      <label for="age"><input id="age" type="number" name="age" placeholder="{{ $age }}"></label>
-      <input value="change" type="submit">
       @include('shared.message')
-    </form>
 @endsection

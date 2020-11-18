@@ -21,7 +21,6 @@
     Route::get('formpassword','UserController@formpassword');
     Route::get('welcome','UserController@welcome');
     Route::post('signout','UserController@signout');
-    Route::post('changeage','UserController@changeage');
     Route::get('gamelist','VideoGameController@gamelist');
     Route::get('formgame','VideoGameController@formgame');
     Route::post('addgame','VideoGameController@addgame');

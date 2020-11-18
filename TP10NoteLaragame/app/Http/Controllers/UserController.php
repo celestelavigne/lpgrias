@@ -109,8 +109,7 @@ class UserController extends Controller
   public function welcome( Request $request ){
     return view('welcome')
       ->with('message', session('message') ?? null)
-      ->with('name', session('name'))
-      ->with('age', session('age'));
+      ->with('name', session('name'));
   }
 
   /**
@@ -133,8 +132,7 @@ class UserController extends Controller
   public function formpassword( Request $request ){
     return view('formpassword')
       ->with('message', session('message') ?? null)
-      ->with('name', session('name'))
-      ->with('age', session('age'));
+      ->with('name', session('name'));
   }
 
   /**htmlspecialchars
@@ -167,7 +165,6 @@ class UserController extends Controller
 
     $request->session()->forget('message');
     session(['name' => $name]);
-    session(['age' => $login->age]);
     return redirect('admin/welcome');
   }
 
@@ -178,13 +175,12 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function adduser( Request $request ){
-    if (!$request->has(['name', 'age', 'password', 'passwordConfirm'])) {
+    if (!$request->has(['name', 'password', 'passwordConfirm'])) {
       session(['message' => 'SET all the input !']);
       return redirect('signup');
     }
 
     $name=$request->input('name');
-    $age=$request->input('age');
     $password=$request->input('password');
     $passwordConfirm=$request->input('passwordConfirm');
 
@@ -196,7 +192,6 @@ class UserController extends Controller
     //On crée l'utilisateur
     $user = new UserEloquent;
     $user->name = $name;
-    $user->age = $age;
     $user->password = password_hash($password,PASSWORD_DEFAULT);
 
     try {
@@ -264,37 +259,6 @@ class UserController extends Controller
         $request->session()->flush();
         return redirect('signin')->with('message',"Account successfully deleted.");
      }
-
-     /**
-      * Execute the changeage function
-      *
-      * @param  \Illuminate\Http\Request  $request
-      * @return \Illuminate\Http\Response
-      */
-      public function changeage( Request $request ){
-         //Vérifie l'utilisation des variables password :
-         if (!$request->has(['age'])) {
-           session(['message' => 'SET the input !']);
-           return redirect('admin/formpassword');
-         }
-         $name=session('name');
-         $age=$request->input('age');
-
-         //On crée l'utilisateur
-         $user = UserEloquent::where('name',$request->session()->get('name'))->first();
-         $user->age = $age;
-
-         try{
-           $user->save();
-         }
-         catch (\Illuminate\Database\QueryException $e) {
-             return redirect('signup')->with('message','Could not update age !');
-         }
-         // Si tout est ok, on retourne sur welcome
-         return redirect('admin/welcome')
-              ->with('message',"Age successfully updated.")
-              ->with('age',$age);
-       }
 
        /**htmlspecialchars
        * Execute the contactservice function
