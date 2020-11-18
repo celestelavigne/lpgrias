@@ -120,7 +120,7 @@ class UserController extends Controller
   */
   public function signout( Request $request ){
     $request->session()->flush();
-    return redirect('signin');
+    return redirect('signin')->with('message', 'Déconnecté avec succès.');
   }
 
   /**
