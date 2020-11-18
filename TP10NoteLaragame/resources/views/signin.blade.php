@@ -28,7 +28,7 @@
           <label for="password"><input id="password" value="{{ old('password') }}" type="password" name="password" placeholder="Mot de passe"></label>
           <input value="Connexion" type="submit">
           <p>Vous n'avez pas de compte ? <u><a href="signup">Inscrivez-vous !</a></u></p>
-          <p class="alertinfo">@include('shared.message')<p>
+          @include('shared.message')
         </form>
       </div>
     </div>

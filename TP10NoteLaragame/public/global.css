@@ -82,6 +82,18 @@ p {
   border: 1px solid #008ae6;
   font-weight: bold;
   padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+.warninginfo {
+  background: #ffddcc;
+  border: 1px solid #ff7733;
+  font-weight: bold;
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
   border-radius: 5px;
 }
 

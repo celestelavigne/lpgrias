@@ -13,6 +13,6 @@
         </figure>
         <p>{{ $game->description }}</p>
         <a href="deletegame/{{ $game->id }}">Delete game</a>
-        <p class="alertinfo">@include('shared.message')<p>
+        @include('shared.message')
     @endforeach
 @endsection

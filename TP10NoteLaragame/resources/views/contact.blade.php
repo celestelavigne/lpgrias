@@ -34,7 +34,9 @@
     <label for="content"><b>Message *</b></label>
     <textarea id="content" name="content" style="height:200px"></textarea>
 
-    <input value="Envoi" type="submit">
     <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
+
+    <input value="Envoi" type="submit">
+    @include('shared.message')
   </form>
 @endsection

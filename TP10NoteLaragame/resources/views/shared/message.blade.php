@@ -1,3 +1,3 @@
 @isset($message)
-{{ $message }}
+<p class="warninginfo">{{ $message }}</p>
 @endisset

@@ -78,7 +78,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function contact( Request $request ){
-    return view('contact');
+    return view('contact')->with('message', session('message') ?? null);
   }
   /**
   * Show the signin page
@@ -323,9 +323,9 @@ class UserController extends Controller
            mail($to, $sujet, $content, $headers);
          }
          catch ( Exception $e ) {
-             return redirect('contact')->with('message','Message non envoyé !');
+             return redirect('contact')->with('message',"Votre mail n'a pas pu être envoyé !");
          }
 
-         return redirect('contact')->with('message','Message envoyé.');
+         return redirect('contact')->with('message','Votre mail a bien été envoyé.');
        }
 }

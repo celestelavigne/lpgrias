@@ -28,7 +28,7 @@
           <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="password again"></label>
           <input value="create" type="submit">
           <p>You have an account ? <a href="signin">Signin here !</a></p>
-          <p class="alertinfo">@include('shared.message')<p>
+          @include('shared.message')
         </form>
       </div>
     </div>
