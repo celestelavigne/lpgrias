@@ -78,8 +78,8 @@ p {
 }
 
 .link:hover {
-  text-decoration: underline;
-  font-weight: bold;
+  text-decoration: underline !important;
+  font-weight: bold !important;
 }
 
 .alertinfo {
