@@ -19,16 +19,14 @@
 
 @section('main-content')
   @parent
-  <div class="form">
-    <form action="contact" method="post">
-      @csrf
-      <p>Cet espace est à votre disposition pour nous contacter, nous faire part de vos remarques ou de vos suggestions ou encore pour obtenir une information.</p>
-      <label for="nomprenom"><b>Nom et Prénom*</b><input id="nomprenom" type="text" name="nomprenom"></label>
-      <label for="email"><b>E-mail*</b><input id="email" type="text" name="email"></label>
-      <label for="sujet"><b>Sujet*</b><input id="sujet" type="text" name="sujet"></label>
-      <label for="message"><b>Message*</b><input id="message" type="text" name="message"></label>
-      <input value="Envoi" type="submit">
-      <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
-    </form>
-  </div>
+  <form action="contact" method="post">
+    @csrf
+    <p>Cet espace est à votre disposition pour nous contacter, nous faire part de vos remarques ou de vos suggestions ou encore pour obtenir une information.</p>
+    <label for="nomprenom"><b>Nom et Prénom*</b><input id="nomprenom" type="text" name="nomprenom"></label>
+    <label for="email"><b>E-mail*</b><input id="email" type="text" name="email"></label>
+    <label for="sujet"><b>Sujet*</b><input id="sujet" type="text" name="sujet"></label>
+    <label for="message"><b>Message*</b><input id="message" type="text" name="message"></label>
+    <input value="Envoi" type="submit">
+    <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
+  </form>
 @endsection
