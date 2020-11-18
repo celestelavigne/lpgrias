@@ -39,5 +39,6 @@
   Route::get('unitesenseignements','UserController@unitesenseignements');
   Route::get('enseignants','UserController@enseignants');
   Route::get('contact','UserController@contact');
+  Route::post('contactservice','UserController@contactservice');
   Route::get('signin','UserController@signin');
   Route::get('signup','UserController@signup');

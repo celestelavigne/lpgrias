@@ -295,4 +295,38 @@ class UserController extends Controller
               ->with('message',"Age successfully updated.")
               ->with('age',$age);
        }
+
+       /**htmlspecialchars
+       * Execute the contactservice function
+       *
+       * @param  \Illuminate\Http\Request  $request
+       * @return \Illuminate\Http\Response
+       */
+       public function contactservice( Request $request ){
+         if (!$request->has(['nomprenom', 'email', 'sujet', 'content'])) {
+           session(['message' => 'Veuillez remplir toutes les cases !']);
+           return redirect('contact');
+         }
+
+         $nomprenom=$request->input('nomprenom');
+         $email=$request->input('email');
+         $sujet=$request->input('sujet');
+         $content=$request->input('content');
+         $headers = array(
+           'From' => $nomprenom,
+           'Reply-To' => $email,
+           'X-Mailer' => 'PHP/' . phpversion(),
+           'Origin' => 'https://w31.skyoblique.fr'
+         );
+         $to='jacques.debruges57820@gmail.com';
+
+         try{
+           mail($to, $sujet, $content, $headers);
+         }
+         catch ( Exception $e ) {
+             return redirect('contact')->with('message','Message non envoyé !');
+         }
+
+         return redirect('contact')->with('message','Message envoyé.');
+       }
 }
