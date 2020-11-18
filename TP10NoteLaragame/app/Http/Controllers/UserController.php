@@ -313,10 +313,9 @@ class UserController extends Controller
          $sujet=$request->input('sujet');
          $content=$request->input('content');
          $headers = array(
-           'From' => $nomprenom,
+           'From' => $email,
            'Reply-To' => $email,
-           'X-Mailer' => 'PHP/' . phpversion(),
-           'Origin' => 'https://w31.skyoblique.fr'
+           'X-Mailer' => 'PHP/' . phpversion()
          );
          $to='jacques.debruges57820@gmail.com';
 
