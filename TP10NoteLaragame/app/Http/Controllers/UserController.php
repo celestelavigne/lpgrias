@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\UserEloquent;
-use App\VideoGames;
 
 class UserController extends Controller
 {
@@ -247,11 +246,6 @@ class UserController extends Controller
      * @return \Illuminate\Http\Response
      */
      public function deleteuser( Request $request ){
-       $all = VideoGames::where('proprietaire',$request->session()->get('name'))->get();
-       foreach($all as $game){
-         $game->delete();
-       }
-
        // On détruit l'utilisateur de la BDD
         UserEloquent::destroy($request->session()->get('name'));
 

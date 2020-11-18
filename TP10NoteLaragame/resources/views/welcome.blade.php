@@ -25,7 +25,6 @@
       <p>Change your password ? <a href="formpassword">It's here !</a></p>
       <p>Delete your session ? It's right <a href="deleteuser">HERE</a> !</p>
       <input value="disconect" type="submit">
-      <p>Wanna see your game list ? It's right <a href="gamelist">here</a> !</p>
       @include('shared.message')
     </form>
 @endsection
