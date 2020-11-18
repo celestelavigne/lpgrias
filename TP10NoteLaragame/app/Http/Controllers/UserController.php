@@ -270,7 +270,12 @@ class UserController extends Controller
          $email=$request->input('email');
          $sujet=$request->input('sujet');
          $content=$request->input('content');
-         vardump($request->input('nomprenom'));
+
+         isset($nomprenom, $email, $sujet, $content) {
+           session(['message' => 'Veuillez remplir toutes les cases !']);
+           return redirect('contact');
+         }
+
          $headers = array(
            'From' => $email,
            'Reply-To' => $email,
