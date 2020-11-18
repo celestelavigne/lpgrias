@@ -19,7 +19,7 @@
 
 @section('main-content')
   @parent
-  <p>Cet espace est à votre disposition pour nous contacter, nous faire part de vos remarques ou de vos suggestions ou encore pour obtenir une information.</p>
+  <p class="alertinfo">Cet espace est à votre disposition pour nous contacter, nous faire part de vos remarques ou de vos suggestions ou encore pour obtenir une information.</p>
   <form class="formcontact" action="contactservice" method="post">
     @csrf
     <label for="nomprenom"><b>Nom et Prénom *</b></label>

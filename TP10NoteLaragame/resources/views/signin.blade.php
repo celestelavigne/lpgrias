@@ -23,11 +23,12 @@
       <div class="form">
         <form class="login-form" action="authenticate" method="post">
           @csrf
-          <p><b>Accès réservé seuls aux enseignants et aux étudiants :</b></p>
+          <p class="alertinfo"><b>Accès réservé seuls aux enseignants et aux étudiants :</b></p>
           <label for="name"><input id="name" value="{{ old('name') }}" type="text" name="name" placeholder="Identifiant"></label>
           <label for="password"><input id="password" value="{{ old('password') }}" type="password" name="password" placeholder="Mot de passe"></label>
           <input value="Connexion" type="submit">
           <p>Vous n'avez pas de compte ? <u><a href="signup">Inscrivez-vous !</a></u></p>
+          <p class="alertinfo">@include('shared.message')<p>
         </form>
       </div>
     </div>

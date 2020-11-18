@@ -77,6 +77,14 @@ p {
   padding-bottom: 10px;
 }
 
+.alertinfo {
+  background: #ccebff;
+  border: 1px solid #008ae6;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 5px;
+}
+
 nav > div > ul {
   font-family: 'Roboto', sans-serif;
   font-size: 15px;

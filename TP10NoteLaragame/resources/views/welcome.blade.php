@@ -27,6 +27,6 @@
       <p>Delete your session ? It's right <a href="deleteuser">HERE</a> !</p>
       <input value="disconect" type="submit">
       <p>Wanna see your game list ? It's right <a href="gamelist">here</a> !</p>
-      <p>@include('shared.message')<p>
+      <p class="alertinfo">@include('shared.message')<p>
     </form>
 @endsection

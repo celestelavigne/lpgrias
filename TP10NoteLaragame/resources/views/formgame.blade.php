@@ -12,6 +12,6 @@
       <label for="description"><input id="description" type="text" name="description" placeholder="description"></label>
       <input value="add" type="submit">
       <p>Want to go back ? <a href="gamelist">It's here !</a></p>
-      <p>@include('shared.message')<p>
+      <p class="alertinfo">@include('shared.message')<p>
     </form>
 @endsection
