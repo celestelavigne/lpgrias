@@ -79,7 +79,6 @@ p {
 
 .backbox {
   background: #bfbfbf;
-  padding-left: 15px;
 }
 .linkback:hover {
   text-decoration: underline !important;
@@ -195,7 +194,9 @@ ol {
 }
 .leftarrow {
   vertical-align: middle;
-  height: 25px;
+  height: 50px;
+  padding-left: 15px;
+  padding-right: 15px;
 }
 
 .greybox {
