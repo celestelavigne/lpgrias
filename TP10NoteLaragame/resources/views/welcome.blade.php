@@ -29,7 +29,7 @@
         <td><p><a href="ue7" class="link" class="link">UE 7 : Responsabilité médicale en matière d’infection associée aux soins</a></p></td>
       </tr>
       <tr>
-        <td><p><a href="ue8" class="link">UE 8 : Qualité et gestion des risques dans les établissements de santéUE 9 : Pédagogie, informatique et anglais médical</a></p></td>
+        <td><p><a href="ue8" class="link">UE 8 : Qualité et gestion des risques dans les établissements de santé</a></p></td>
       </tr>
       <tr class="greyboxfortable">
         <td><p><a href="ue9" class="link">UE 9 : Pédagogie, informatique et anglais médical</a></p></td>
