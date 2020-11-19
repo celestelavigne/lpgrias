@@ -25,7 +25,7 @@
               <li><a href="../amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
               <li><a href="../unitesenseignements">Unités d'enseignements</a></li>
               <li><a href="../enseignants">Equipe enseignante</a></li>
-              <li class="actual-page"><a href="../signin">Cours et annales</a></li>
+              <li class="actual-page"><a href="welcome">Cours et annales</a></li>
               <li><a href="../contact">Contact</a></li>
             </ul>
           </div>

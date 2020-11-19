@@ -11,7 +11,7 @@
       <li><a href="amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
       <li class="actual-page"><a href="unitesenseignements">Unités d'enseignements</a></li>
       <li><a href="enseignants">Equipe enseignante</a></li>
-      <li><a href="signin">Cours et annales</a></li>
+      <li><a href="admin/welcome">Cours et annales</a></li>
       <li><a href="contact">Contact</a></li>
 @endsection
 
@@ -26,7 +26,7 @@
         <td><p><b>Libellé</b></p></td>
         <td><p><b>Date</b></p></td>
         <td><p><b>Crédits ECTS</b></p></td>
-        <td><p><b>Responsable de l'UE</b></p></td>
+        <td><p><b>Responsable de l'UE</b></p></td>admin/welcome
       </tr>
       <tr>
         <td><p>1</p></td>
