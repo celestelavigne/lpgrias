@@ -86,9 +86,6 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function signin( Request $request ){
-    if($request->has(session(['name']))){
-      return redirect('admin/welcome');
-    }
     return view('signin')->with('message', session('message') ?? null);
   }
 
