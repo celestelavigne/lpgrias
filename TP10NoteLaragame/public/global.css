@@ -80,9 +80,9 @@ p {
 .backbox {
   background: #bfbfbf;
   padding-left: 15px;
+  vertical-align: middle;
 }
 .linkback {
-  color: white !important;
   padding-top: auto;
   padding-bottom: auto;
 }
