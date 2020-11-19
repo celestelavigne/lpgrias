@@ -21,7 +21,6 @@ h2 {
 }
 
 h3 {
-  font-family: 'Roboto', sans-serif;
   text-align: center;
   font-size: 45px;
   font-weight: bold;
@@ -31,7 +30,6 @@ h3 {
 }
 
 h4 {
-  font-family: 'Roboto', sans-serif;
   text-align: left;
   font-size: 30px;
   font-weight: bold;
@@ -41,7 +39,6 @@ h4 {
 }
 
 h5 {
-  font-family: 'Roboto', sans-serif;
   border-bottom: 2px solid #999999;
   color: #999999;
   text-align: left;
@@ -53,7 +50,6 @@ h5 {
 }
 
 h6 {
-  font-family: 'Roboto', sans-serif;
   text-align: left;
   font-size: 25px;
   font-weight: bold;
@@ -68,7 +64,6 @@ a {
 }
 
 p {
-  font-family: 'Roboto', sans-serif;
   font-size: 15px;
   line-height: 20px;
   white-space: normal;
@@ -83,6 +78,21 @@ p {
 .linkback:hover {
   text-decoration: underline !important;
   font-weight: bold !important;
+}
+.backbox input[type=submit] {
+  text-transform: uppercase;
+  outline: 0;
+  background: #2769c0;
+  border: 0;
+  color: #FFFFFF;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.backbox input[type=submit]:hover,.backbox input[type=submit]:active,.backbox input[type=submit]:focus {
+  text-decoration: underline;
+  font-weight: bold;
 }
 
 .link:hover {
@@ -111,7 +121,6 @@ p {
 }
 
 nav > div > ul {
-  font-family: 'Roboto', sans-serif;
   font-size: 15px;
   line-height: 20px;
   white-space: normal;
@@ -162,7 +171,6 @@ li.actual-page {
 }
 
 ul {
-  font-family: 'Roboto', sans-serif;
   font-size: 15px;
   line-height: 20px;
   white-space: normal;
@@ -172,7 +180,6 @@ ul {
 }
 
 ol {
-  font-family: 'Roboto', sans-serif;
   font-size: 15px;
   line-height: 20px;
   white-space: normal;
@@ -267,7 +274,6 @@ footer {
   box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
 }
 .form input {
-  font-family: "Roboto", sans-serif;
   outline: 0;
   background: #f2f2f2;
   width: 100%;
@@ -278,7 +284,6 @@ footer {
   font-size: 14px;
 }
 .form input[type=submit] {
-  font-family: "Roboto", sans-serif;
   text-transform: uppercase;
   outline: 0;
   background: #2769c0;
@@ -300,7 +305,6 @@ footer {
   padding-top: 20px;
 }
 .formcontact input[type=text], textarea {
-  font-family: "Roboto", sans-serif;
   outline: 0;
   background: #FFFFFF;
   width: 100%;
@@ -311,7 +315,6 @@ footer {
   font-size: 14px;
 }
 .formcontact input[type=submit] {
-  font-family: "Roboto", sans-serif;
   text-transform: uppercase;
   outline: 0;
   background: #2769c0;
