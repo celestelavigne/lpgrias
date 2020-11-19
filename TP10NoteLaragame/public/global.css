@@ -79,9 +79,16 @@ p {
 
 .backbox {
   background: #bfbfbf;
-  font-weight: normal;
-  color: white !important;
   padding-left: 15px;
+}
+.linkback {
+  color: white;
+  padding-top: auto;
+  padding-bottom: auto;
+}
+.linkback:hover {
+  text-decoration: underline !important;
+  font-weight: bold !important;
 }
 
 .link:hover {
