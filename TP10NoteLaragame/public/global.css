@@ -222,7 +222,9 @@ ol {
 .greyboxfortable {
   background: #e6e6e6;
 }
-
+.center {
+  justify-content: center;
+}
 td {
   padding: 5px;
 }
