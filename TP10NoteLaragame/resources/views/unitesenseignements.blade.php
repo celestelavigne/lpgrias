@@ -26,7 +26,7 @@
         <td><p><b>Libellé</b></p></td>
         <td><p><b>Date</b></p></td>
         <td><p><b>Crédits ECTS</b></p></td>
-        <td><p><b>Responsable de l'UE</b></p></td>admin/welcome
+        <td><p><b>Responsable de l'UE</b></p></td>
       </tr>
       <tr>
         <td><p>1</p></td>
