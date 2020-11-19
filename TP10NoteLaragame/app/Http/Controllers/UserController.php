@@ -87,7 +87,7 @@ class UserController extends Controller
   */
   public function signin( Request $request ){
     if($request->has(session(['name']))){
-      return view('welcome');
+      return view('admin/welcome');
     }
     return view('signin')->with('message', session('message') ?? null);
   }
