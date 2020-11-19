@@ -77,18 +77,6 @@ p {
   padding-bottom: 10px;
 }
 
-.backbox {
-  background: #bfbfbf;
-  font-weight: normal;
-  color: white;
-  padding: 15px;
-  margin-bottom: 10px;
-}
-.backbox:hover {
-  background: #999999;
-  font-weight: bold;
-  color: white;
-}
 .backboxform {
   background: #bfbfbf;
   font-weight: normal;

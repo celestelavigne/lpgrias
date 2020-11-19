@@ -4,14 +4,13 @@
 
 @section('back')
   @parent
-    <p><a href="welcome" class="backbox"><img class="leftarrow" src="https://w31.skyoblique.fr/image/leftarrow.png" alt="Back arrow">Retour à la liste des cours</a></p>
+    <p class="greyboxfortable"><a href="welcome" class="link"><img class="leftarrow" src="https://w31.skyoblique.fr/image/leftarrow.png" alt="Back arrow">Retour à la liste des cours</a></p>
 @endsection
 
 @section('title-content',"Unité d’enseignement 1 : Microbiologie des infections associées aux soins")
 
 @section('main-content')
   @parent
-    <p class="greyboxfortable"><u><b><a href="welcome">Retour à la liste des unités d'enseignements</a></b></u></p>
     <h4>Responsable de l’UE :</h4>
     <p>Dr Céline MENARD</p>
     <p>Praticien hospitalier, pharmacien biologiste hygiéniste</p>
