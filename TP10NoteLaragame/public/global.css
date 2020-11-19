@@ -80,6 +80,8 @@ p {
   font-weight: bold !important;
 }
 .backbox input[type=submit] {
+  margin-top: 10px;
+  margin-bottom: 10px;
   text-transform: uppercase;
   outline: 0;
   background: #2769c0;
