@@ -262,6 +262,7 @@ class UserController extends Controller
     }
 
     $request->session()->forget('message');
+    session(['message' => 'Vous êtes connecté']);
     return redirect('admin/welcome');
   }
 
