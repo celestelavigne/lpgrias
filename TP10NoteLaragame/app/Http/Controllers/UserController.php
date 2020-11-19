@@ -26,7 +26,7 @@ class UserController extends Controller
     return view('infospratiques');
   }
   /**
-  * Show the infospratiques page
+  * Show the descriptiongrias page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -35,7 +35,7 @@ class UserController extends Controller
     return view('descriptiongrias');
   }
   /**
-  * Show the infospratiques page
+  * Show the accompagnementetudiants page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -44,7 +44,7 @@ class UserController extends Controller
     return view('accompagnementetudiants');
   }
   /**
-  * Show the infospratiques page
+  * Show the amenagementspedagogiques page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -53,7 +53,7 @@ class UserController extends Controller
     return view('amenagementspedagogiques');
   }
   /**
-  * Show the infospratiques page
+  * Show the unitesenseignements page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -62,7 +62,7 @@ class UserController extends Controller
     return view('unitesenseignements');
   }
   /**
-  * Show the infospratiques page
+  * Show the enseignants page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -71,7 +71,7 @@ class UserController extends Controller
     return view('enseignants');
   }
   /**
-  * Show the infospratiques page
+  * Show the contact page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -107,8 +107,17 @@ class UserController extends Controller
   */
   public function welcome( Request $request ){
     return view('welcome')
-      ->with('message', session('message') ?? null)
-      ->with('name', session('name'));
+      ->with('message', session('message') ?? null);
+  }
+
+  /**
+  * Show the ue1 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue1( Request $request ){
+    return view('ue1');
   }
 
   /**
