@@ -2,6 +2,17 @@
 
 @section('titre','Cours et annales')
 
+@section('back')
+  @parent
+  <div class="login-page">
+    <div class="backbox">
+      <form action="signout" method="post">
+        @csrf
+        <input value="Déconnexion" type="submit">
+      </form>
+    </div>
+  </div>@endsection
+
 @section('title-content','Cours et Annales')
 
 @section('main-content')
