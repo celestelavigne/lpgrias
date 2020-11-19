@@ -19,7 +19,7 @@
   @parent
     <div class="login-page">
       <div class="form">
-        <form class="login-form" action="adduser" method="post">
+        <form action="adduser" method="post">
           @csrf
           <h3>Signup into LP GRIAS :</h3>
           <label for="name"><input id="name" type="text" name="name" placeholder="name"></label>

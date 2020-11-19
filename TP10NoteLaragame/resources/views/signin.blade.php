@@ -21,7 +21,7 @@
   @parent
     <div class="login-page">
       <div class="form">
-        <form class="login-form" action="authenticate" method="post">
+        <form action="authenticate" method="post">
           @csrf
           <p class="alertinfo"><b>Accès réservé aux enseignants et aux étudiants :</b></p>
           <label for="name"><input id="name" value="{{ old('name') }}" type="text" name="name" placeholder="Identifiant"></label>
