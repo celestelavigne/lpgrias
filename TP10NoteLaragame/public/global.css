@@ -82,12 +82,9 @@ p {
 .backbox input[type=submit] {
   margin-top: 10px;
   margin-bottom: 10px;
-  text-transform: uppercase;
   outline: 0;
-  background: #2769c0;
   border: 0;
-  color: #FFFFFF;
-  font-size: 14px;
+  font-size: 15px;
   -webkit-transition: all 0.3 ease;
   transition: all 0.3 ease;
   cursor: pointer;
@@ -206,7 +203,8 @@ ol {
 .leftarrow {
   vertical-align: middle;
   height: 30px;
-  padding: 15px;
+  padding-left: 15px;
+  padding-right: 15px;
 }
 
 .greybox {
