@@ -4,14 +4,15 @@
 
 @section('back')
   @parent
-  <div class="login-page">
-    <div class="backbox">
-      <form action="signout" method="post">
-        @csrf
-        <input value="Déconnexion" type="submit">
-      </form>
+    <div class="login-page">
+      <div class="backbox">
+        <form action="signout" method="post">
+          @csrf
+          <input value="Déconnexion" type="submit">
+        </form>
+      </div>
     </div>
-  </div>@endsection
+@endsection
 
 @section('title-content','Cours et Annales')
 
