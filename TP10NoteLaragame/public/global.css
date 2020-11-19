@@ -206,8 +206,7 @@ ol {
 .leftarrow {
   vertical-align: middle;
   height: 30px;
-  padding-left: 15px;
-  padding-right: 15px;
+  padding: 15px;
 }
 
 .greybox {
