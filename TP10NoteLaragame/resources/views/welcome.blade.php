@@ -2,13 +2,6 @@
 
 @section('titre','Cours et annales')
 
-@section('back')
-  @parent
-    <form class="backboxform" action="signout" method="post">
-        <img class="leftarrow" src="https://w31.skyoblique.fr/image/leftarrow.png" alt="Back arrow"><input value="Déconnexion" type="submit">
-    </form>
-@endsection
-
 @section('title-content','Cours et Annales')
 
 @section('main-content')

@@ -4,7 +4,7 @@
 
 @section('back')
   @parent
-    <p class="greyboxfortable"><a href="welcome" class="link"><img class="leftarrow" src="https://w31.skyoblique.fr/image/leftarrow.png" alt="Back arrow">Retour à la liste des cours</a></p>
+    <p class="backbox"><a href="welcome" class="link"><img class="leftarrow" src="https://w31.skyoblique.fr/image/leftarrow.png" alt="Back arrow">Retour à la liste des cours</a></p>
 @endsection
 
 @section('title-content',"Unité d’enseignement 1 : Microbiologie des infections associées aux soins")
