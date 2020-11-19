@@ -106,8 +106,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function welcome( Request $request ){
-    return view('welcome')
-      ->with('message', session('message') ?? null);
+    return view('welcome')->with('name', session('name') ?? null);
   }
 
   /**
@@ -262,7 +261,7 @@ class UserController extends Controller
     }
 
     $request->session()->forget('message');
-    session(['message' => 'Vous êtes connecté']);
+    session(['name' => $name]);
     return redirect('admin/welcome');
   }
 
