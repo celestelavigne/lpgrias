@@ -80,8 +80,7 @@ p {
 .backbox {
   background: #bfbfbf;
   font-weight: normal;
-  color: white;
-  font-size: 20px;
+  color: white !important;
   padding-left: 15px;
 }
 
@@ -192,7 +191,7 @@ ol {
   margin-right: auto;
 }
 .leftarrow {
-  height: 50px;
+  height: 25px;
 }
 
 .greybox {
