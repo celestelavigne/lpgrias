@@ -82,7 +82,7 @@ p {
   padding-left: 15px;
 }
 .linkback {
-  color: white;
+  color: white !important;
   padding-top: auto;
   padding-bottom: auto;
 }
