@@ -80,12 +80,6 @@ p {
 .backbox {
   background: #bfbfbf;
   padding-left: 15px;
-  vertical-align: middle;
-}
-.linkback {
-  vertical-align: middle;
-  padding-top: auto;
-  padding-bottom: auto;
 }
 .linkback:hover {
   text-decoration: underline !important;
@@ -131,6 +125,7 @@ nav > div > ul {
   overflow: hidden;
   text-align: center;
   background-color: #2769c0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.5);
 }
 
 nav > div > ul > li {
@@ -199,6 +194,7 @@ ol {
   margin-right: auto;
 }
 .leftarrow {
+  vertical-align: middle;
   height: 25px;
 }
 
