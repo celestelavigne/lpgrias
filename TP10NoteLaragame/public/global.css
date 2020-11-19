@@ -124,8 +124,6 @@ nav > div > ul {
   overflow: hidden;
   text-align: center;
   background-color: #2769c0;
-  box-shadow: 0 1px 3px rgba(0,0,0,.5);
-  z-index: 9999;
 }
 
 nav > div > ul > li {
@@ -158,6 +156,8 @@ li.actual-page {
 
 .main-menu{
   justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,.5);
+  z-index: 9999;
 }
 
 ul {
