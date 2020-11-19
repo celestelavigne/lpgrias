@@ -32,19 +32,18 @@
     Route::get('memoires','UserController@memoires');
     Route::post('signout','UserController@signout');
   });
-  Route::middleware('myuser.auth')->group( function(){
-    Route::post('adduser','UserController@adduser');
-    Route::post('authenticate','UserController@authenticate');
-    Route::get('/','UserController@home');
-    Route::get('home','UserController@home');
-    Route::get('infospratiques','UserController@infospratiques');
-    Route::get('descriptiongrias','UserController@descriptiongrias');
-    Route::get('accompagnementetudiants','UserController@accompagnementetudiants');
-    Route::get('amenagementspedagogiques','UserController@amenagementspedagogiques');
-    Route::get('unitesenseignements','UserController@unitesenseignements');
-    Route::get('enseignants','UserController@enseignants');
-    Route::get('contact','UserController@contact');
-    Route::post('contactservice','UserController@contactservice');
-    Route::get('signin','UserController@signin');
-    Route::get('signup','UserController@signup');
-  });
+
+  Route::post('adduser','UserController@adduser');
+  Route::post('authenticate','UserController@authenticate');
+  Route::get('/','UserController@home');
+  Route::get('home','UserController@home');
+  Route::get('infospratiques','UserController@infospratiques');
+  Route::get('descriptiongrias','UserController@descriptiongrias');
+  Route::get('accompagnementetudiants','UserController@accompagnementetudiants');
+  Route::get('amenagementspedagogiques','UserController@amenagementspedagogiques');
+  Route::get('unitesenseignements','UserController@unitesenseignements');
+  Route::get('enseignants','UserController@enseignants');
+  Route::get('contact','UserController@contact');
+  Route::post('contactservice','UserController@contactservice');
+  Route::get('signin','UserController@signin');
+  Route::get('signup','UserController@signup');
