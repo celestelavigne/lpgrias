@@ -157,6 +157,8 @@ li.actual-page {
 .main-menu{
   justify-content: center;
   box-shadow: 0 1px 3px rgba(0,0,0,.5);
+  position: relative;
+  z-index: 1;
 }
 
 ul {
@@ -236,8 +238,6 @@ main {
   background: #f2f2f2;
   width: 700px;
   margin:auto;
-  position: relative;
-  z-index: -1;
 }
 
 footer {
