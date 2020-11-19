@@ -153,7 +153,7 @@
     <p>Laboratoire de Microbiologie Environnementale</p>
     <p>Hôpitaux Universitaires de Strasbourg</p>
     <p>Tél. : 03.69.55.14.29</p>
-    <p><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@<span class="oe_displaynone">null</span>chru-strasbourg.fr</a></p>
+    <p><u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
     <h6>Objectifs pédagogiques de l’UE :</h6>
     <ul>
       <li>Connaître l’écologie microbienne des principaux micro-organismes responsables d’infections associées aux soins.</li>
@@ -221,7 +221,7 @@
     <p>Equipe Opérationnelle d’Hygiène</p>
     <p>Hôpitaux Universitaires de Strasbourg</p>
     <p>Tél. : 03.69.55.15.14</p>
-    <p><a href="mailto:beatrice.turcan@chru-strasbourg.fr">beatrice.turcan@<span class="oe_displaynone">null</span>chru-strasbourg.fr</a></p>
+    <p><u><a href="mailto:beatrice.turcan@chru-strasbourg.fr">beatrice.turcan@chru-strasbourg.fr</a></u></p>
     <h6>Objectif pédagogique de l’UE :</h6>
     <ul>
       <li>Maîtriser les principes et les outils de prévention des infections associées aux soins.</li>
