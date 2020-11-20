@@ -25,8 +25,8 @@
       echo '<div class="fileinput">
         <form action="addfile" method="post">
           @csrf
-          <input type="file" name="fichier"/>
-          @include("shared.message")
+            <input type="file" name="fichier"/>
+            @include("shared.message")
         </form>
       </div>';
     } ?>
