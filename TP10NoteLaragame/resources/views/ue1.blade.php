@@ -20,16 +20,16 @@
     <p><u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
 
     <h4>Cours</h4>
-    <?php if(session()->has('admin')) {
-      // session(['location' => 'ue1']);
-      echo '<div class="fileinput">
+    <?php if(session()->has('admin')) : ?>
+      <div class="fileinput">
         <form action="addfile" method="post">
           @csrf
             <input type="file" name="fichier"/>
+            <input value="Envoi" type="submit">
             @include("shared.message")
         </form>
       </div>';
-    } ?>
+    <?php endif; ?>
     <ul>
       <li><u>Cours 1</u></li>
     </ul>
