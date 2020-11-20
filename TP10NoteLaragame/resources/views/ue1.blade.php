@@ -21,7 +21,7 @@
 
     <h4>Cours</h4>
     <?php if(session()->has('admin')) {
-      session(['location' => 'ue1'])
+      // session(['location' => 'ue1']);
       echo '<div class="fileinput">
         <form action="addfile" method="post">
           @csrf
