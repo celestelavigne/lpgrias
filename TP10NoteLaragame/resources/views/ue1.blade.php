@@ -20,7 +20,7 @@
     <p><u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
 
     <h4>Cours</h4>
-    <?php if(isset(session(['admin']))) {
+    <?php if(session()->has('admin')) {
       echo '<input type="file" name="fichier"/>';
     } ?>
     <ul>
