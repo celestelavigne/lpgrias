@@ -20,9 +20,9 @@
     <p><u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
 
     <h4>Cours</h4>
-    <?php if(isset(session(['admin']))) {
+    <?php if(isset(session(['admin']))) {?>
       <input type="file" name="fichier"/>
-    } ?>
+    <?php}?>
     <ul>
       <li><u>Cours 1</u></li>
     </ul>
