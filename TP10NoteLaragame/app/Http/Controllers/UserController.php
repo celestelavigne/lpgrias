@@ -279,7 +279,7 @@ class UserController extends Controller
   public function addfile( Request $request ){
     if(!$request->has('location')){
       session(['message' => 'Aucune localisation donnée.']);
-      return redirect('welcome');
+      return redirect('admin/welcome');
     }
 
     $namefile=$_FILES['fichier']['name'];
