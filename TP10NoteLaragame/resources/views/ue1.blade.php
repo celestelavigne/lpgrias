@@ -20,7 +20,8 @@
     <p><u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
 
     <h4>Cours</h4>
-    <?php if(session()->has('admin')) : ?>
+    <?php if(session()->has('admin')) :
+      session(['location' => 'ue1'])?>
       <div class="fileinput">
         <form action="addfile" method="post">
           @csrf
@@ -28,7 +29,7 @@
             <input value="Envoi" type="submit">
             @include("shared.message")
         </form>
-      </div>';
+      </div>
     <?php endif; ?>
     <ul>
       <li><u>Cours 1</u></li>
