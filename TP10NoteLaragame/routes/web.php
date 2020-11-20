@@ -36,7 +36,7 @@
   Route::post('adduser','UserController@adduser');
   Route::post('authenticate','UserController@authenticate');
   Route::get('/','UserController@home');
-  Route::get('home','UserController@home')->name('home');
+  Route::get('home','UserController@home');
   Route::get('infospratiques','UserController@infospratiques');
   Route::get('descriptiongrias','UserController@descriptiongrias');
   Route::get('accompagnementetudiants','UserController@accompagnementetudiants');

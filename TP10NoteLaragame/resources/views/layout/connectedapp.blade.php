@@ -11,7 +11,7 @@
 
 	    <div>
         <a name="top"></a>
-		    <h1><a href="home">Licence professionnelle</a></h1>
+		    <h1><a href="../home">Licence professionnelle</a></h1>
       	<h2>Gestion du risque infectieux associé aux soins (GRIAS)</h2>
       </div>
 

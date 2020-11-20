@@ -359,7 +359,7 @@ class UserController extends Controller
        * @return \Illuminate\Http\Response
        */
        public function contactservice( Request $request ){
-         if (!$request->has(['nomprenom', 'email', 'sujet', 'content'])) {
+         if (!$request->has(['nomprenom', 'email', 'sujet', 'content','g-recaptcha-response'])) {
            session(['message' => 'Veuillez remplir toutes les cases.']);
            return redirect('contact');
          }
@@ -368,9 +368,22 @@ class UserController extends Controller
          $email=$request->input('email');
          $sujet=$request->input('sujet');
          $content=$request->input('content');
+         $captcha=$request->input('g-recaptcha-response');
 
          if(!isset($nomprenom, $email, $sujet, $content)){
            session(['message' => 'Veuillez remplir toutes les cases !']);
+           return redirect('contact');
+         }
+
+         $secretKey = "6LccvuUZAAAAAMfNW1-Cuu6YkH5PWIFce1MpdOhi";
+         $ip = $_SERVER['REMOTE_ADDR'];
+         // post request to server
+         $url = 'https://www.google.com/recaptcha/api/siteverify?secret=' . urlencode($secretKey) .  '&response=' . urlencode($captcha);
+         $response = file_get_contents($url);
+         $responseKeys = json_decode($response,true);
+         // should return JSON with success as true
+         if(!$responseKeys["success"]) {
+           session(['message' => 'Captcha invalide, votre mail ne sera pas envoyé.']);
            return redirect('contact');
          }
 
