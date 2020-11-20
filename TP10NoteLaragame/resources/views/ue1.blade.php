@@ -21,7 +21,7 @@
 
     <h4>Cours</h4>
     <?php if(isset(session(['admin']))) {
-      echo "<input type="file" name="fichier"/>";
+      echo '<input type="file" name="fichier"/>';
     } ?>
     <ul>
       <li><u>Cours 1</u></li>
