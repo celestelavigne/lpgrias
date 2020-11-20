@@ -17,6 +17,7 @@ class CreateUserEloquentsTable extends Migration
             $table->string('name', 50);
             $table->primary('name');
             $table->string('password',255);
+            $table->boolean('admin')->default(false);
         });
     }
 
