@@ -30,7 +30,7 @@
     Route::get('ue8','UserController@ue8');
     Route::get('ue9','UserController@ue9');
     Route::get('memoires','UserController@memoires');
-    Route::get('addfile','UserController@addfile');
+    Route::post('addfile','UserController@addfile');
     Route::post('signout','UserController@signout');
   });
 
