@@ -262,7 +262,7 @@ class UserController extends Controller
 
     $request->session()->forget('message');
 
-    $admin=$login->admin
+    $admin=$login->admin;
     if($admin == true){
       session(['admin' => $admin]);
     }
