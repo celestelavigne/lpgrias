@@ -21,7 +21,14 @@
 
     <h4>Cours</h4>
     <?php if(session()->has('admin')) {
-      echo '<input type="file" name="fichier"/>';
+      session(['location' => 'ue1'])
+      echo '<div class="fileinput">
+        <form action="addfile" method="post">
+          @csrf
+          <input type="file" name="fichier"/>
+          @include("shared.message")
+        </form>
+      </div>';
     } ?>
     <ul>
       <li><u>Cours 1</u></li>

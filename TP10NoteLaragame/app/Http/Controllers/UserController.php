@@ -270,6 +270,43 @@ class UserController extends Controller
     return redirect('admin/welcome');
   }
 
+  /**
+  * Add file
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addfile( Request $request ){
+    if(!$request->has('location')){
+      session(['message' => 'Aucune localisation donnée.']);
+      return redirect('welcome');
+    }
+
+    $namefile=$_FILES['fichier']['name'];
+    $location=$request->input('location');
+
+    if(!isset($namefile)){
+      session(['message' => 'Aucun fichier sélectionné']);
+      return redirect($location);
+    }
+
+    if ($_FILES['fichier']['size'] > 1000000000) {
+      session(['message' => 'Le fichier est trop gros (> 1Go).']);
+      return redirect($location);
+    }
+
+    $destination = "cours/" . $location . "/" . $namefile;
+
+    $resultat = move_uploaded_file($_FILES['fichier']['name'], $destination);
+    if(!$resultat) {
+      session(['message' => "Le fichier n'a pas pu être téléchargé."]);
+      return view($location);
+    }
+
+    session(['message' => 'Le fichier est téléchargé avec succès.']);
+    return view($location);
+  }
+
    /**
   * Execute the adduser function
   *
