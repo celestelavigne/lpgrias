@@ -277,17 +277,18 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addfile( Request $request ){
-    if(!$request->has('location')){
+    /*if(!$request->has('location')){
       session(['message' => 'Aucune localisation donnée.']);
       return redirect('admin/welcome');
-    }
+    }*/
 
     $namefile=$_FILES['fichier']['name'];
-    $location=$request->input('location');
+    //$location=$request->input('location');
+    $location="ue1";
 
     if(!isset($namefile)){
       session(['message' => 'Aucun fichier sélectionné']);
-      return redirect($location);
+      return redirect('admin/welcome');
     }
 
     if ($_FILES['fichier']['size'] > 1000000000) {
@@ -300,11 +301,11 @@ class UserController extends Controller
     $resultat = move_uploaded_file($_FILES['fichier']['name'], $destination);
     if(!$resultat) {
       session(['message' => "Le fichier n'a pas pu être téléchargé."]);
-      return view($location);
+      return view('admin/welcome');
     }
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
-    return view($location);
+    return view('admin/welcome');
   }
 
    /**

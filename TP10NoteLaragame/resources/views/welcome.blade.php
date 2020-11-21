@@ -48,4 +48,15 @@
         <td><p><a href="memoires" class="link">Mémoires</a></p></td>
       </tr>
     </table>
+    <?php if(session()->has('admin')) : ?>
+      <h4>Ajouter un cours ou un annale</h4>
+      <div class="fileinput">
+        <form action="addfile" method="post">
+          @csrf
+            <input type="file" name="fichier"/>
+            <input value="Envoi" type="submit">
+            @include("shared.message")
+        </form>
+      </div>
+    <?php endif; ?>
 @endsection
