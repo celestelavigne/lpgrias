@@ -28,7 +28,7 @@ class FileController extends Controller
     $file->name = $name;
     $file->type = $type;
     $file->ue = $ue;
-    $file->poster = $poster
+    $file->poster = $poster;
 
     try {
         // On crée l'utilisateur dans la BDD
@@ -37,7 +37,7 @@ class FileController extends Controller
     catch (\Illuminate\Database\QueryException $e) {
         return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
     }
-    
+
     // Ajout du fichier
     $ok=$request->fichier->storeAs('cours', $request->fichier->getClientOriginalName());
     if(!$ok){
