@@ -106,7 +106,9 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function welcome( Request $request ){
-    return view('welcome')->with('name', session('name') ?? null);
+    return view('welcome')
+      ->with('name', session('name') ?? null),
+      ->with('message', session('message') ?? null);
   }
 
   /**
@@ -277,11 +279,6 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addfile( Request $request ){
-    /*if(!$request->has('location')){
-      session(['message' => 'Aucune localisation donnée.']);
-      return redirect('admin/welcome');
-    }*/
-
     $ok=$request->fichier->storeAs('cours', $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
@@ -293,32 +290,6 @@ class UserController extends Controller
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
     return redirect('admin/welcome');
-
-    /*$namefile=$_FILES['fichier']['name'];
-    //$location=$request->input('location');
-    $location="ue1";
-
-    if(!isset($namefile)){
-      session(['message' => 'Aucun fichier sélectionné']);
-      return redirect('admin/welcome');
-    }
-
-    if ($_FILES['fichier']['size'] > 1000000000) {
-      session(['message' => 'Le fichier est trop gros (> 1Go).']);
-      return redirect($location);
-    }
-
-    $destination = "cours/" . $location . "/" . $namefile;
-
-    $resultat = move_uploaded_file($_FILES['fichier']['name'], $destination);
-    if(!$resultat) {
-      session(['message' => "Le fichier n'a pas pu être téléchargé."]);
-      return redirect('admin/welcome');
-    }
-
-    session(['message' => 'Le fichier est téléchargé avec succès.']);
-    return redirect('admin/welcome');
-    */
   }
 
    /**
