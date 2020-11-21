@@ -289,7 +289,7 @@ class UserController extends Controller
     }
     $filename = $request->fichier->getClientOriginalName();
 
-    return response()->download(storage_path('app/public/cours/' . $filename));
+    return response()->download(storage_path('app/cours/' . $filename));
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
     return redirect('admin/welcome');
