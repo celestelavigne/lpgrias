@@ -55,7 +55,7 @@
           @csrf
             <input type="file" name="fichier"/>
             <input value="Envoi" type="submit">
-            @include("shared.message")
+            @include('shared.message')
         </form>
       </div>
     <?php endif; ?>
