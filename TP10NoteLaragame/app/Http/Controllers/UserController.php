@@ -282,7 +282,7 @@ class UserController extends Controller
       return redirect('admin/welcome');
     }*/
 
-    $ok=$request->fichier->storeAs('cours', $request->logo->getClientOriginalName());
+    $ok=$request->fichier->storeAs('cours', $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       return redirect('admin/welcome');
