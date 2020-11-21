@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Files;
 
 class FileController extends Controller
 {
@@ -24,7 +25,7 @@ class FileController extends Controller
     $poster=session('name');
 
     //On crée l'utilisateur
-    $file = new File;
+    $file = new Files;
     $file->name = $name;
     $file->type = $type;
     $file->ue = $ue;
