@@ -6,5 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Files extends Model
 {
-    //
+  protected $table = 'Files';
+  protected $primaryKey = 'name';
+  public $timestamps = false;
 }

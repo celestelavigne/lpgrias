@@ -13,9 +13,12 @@ class CreateFilesTable extends Migration
      */
     public function up()
     {
-        Schema::create('files', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->timestamps();
+        Schema::create('Files', function (Blueprint $table) {
+          $table->string('name', 50);
+          $table->primary('name');
+          $table->string('type', 10);
+          $table->string('ue', 10);
+          $table->string('poster', 100);
         });
     }
 
@@ -26,6 +29,6 @@ class CreateFilesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('files');
+        Schema::dropIfExists('Files');
     }
 }
