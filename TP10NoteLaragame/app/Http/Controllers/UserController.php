@@ -287,7 +287,7 @@ class UserController extends Controller
 
     $fileName = time().'.'.$request->file->extension();
 
-    $ok=$request->file->move(public_path('cours'), $fileName);
+    $ok=$request->file($fileName)->store(public_path('cours'));
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       return redirect('admin/welcome');
