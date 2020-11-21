@@ -281,8 +281,18 @@ class UserController extends Controller
       session(['message' => 'Aucune localisation donnée.']);
       return redirect('admin/welcome');
     }*/
+    $request->validate([
+        'file' => 'required|mimes:pdf,xlx,csv|max:2048',
+    ]);
 
-    $namefile=$_FILES['fichier']['name'];
+    $fileName = time().'.'.$request->file->extension();
+
+    $request->file->move(public_path('uploads'), $fileName);
+
+    session(['message' => 'Le fichier est téléchargé avec succès.']);
+    return redirect('admin/welcome');
+
+    /*$namefile=$_FILES['fichier']['name'];
     //$location=$request->input('location');
     $location="ue1";
 
@@ -306,6 +316,7 @@ class UserController extends Controller
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
     return redirect('admin/welcome');
+    */
   }
 
    /**
