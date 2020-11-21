@@ -287,6 +287,12 @@ class UserController extends Controller
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       return redirect('admin/welcome');
     }
+    $filename = $request->fichier->getClientOriginalName();
+
+    if (!auth()->check()) {
+      return abort(404);
+    }
+    return response()->download(storage_path('app/public/cours/' . $filename));
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
     return redirect('admin/welcome');
