@@ -51,7 +51,7 @@
     <?php if(session()->has('admin')) : ?>
       <h4>Ajouter un cours ou un annale</h4>
       <div class="fileinput">
-        <form action="addfile" method="post">
+        <form enctype="multipart/form-data" action="addfile" method="post">
           @csrf
             <input type="file" name="fichier"/>
             <input value="Envoi" type="submit">
