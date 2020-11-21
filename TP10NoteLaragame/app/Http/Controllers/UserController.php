@@ -301,11 +301,11 @@ class UserController extends Controller
     $resultat = move_uploaded_file($_FILES['fichier']['name'], $destination);
     if(!$resultat) {
       session(['message' => "Le fichier n'a pas pu être téléchargé."]);
-      return view('admin/welcome');
+      return redirect('admin/welcome');
     }
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
-    return view('admin/welcome');
+    return redirect('admin/welcome');
   }
 
    /**
