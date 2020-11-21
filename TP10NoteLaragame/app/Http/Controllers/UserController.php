@@ -281,13 +281,8 @@ class UserController extends Controller
       session(['message' => 'Aucune localisation donnée.']);
       return redirect('admin/welcome');
     }*/
-    $request->validate([
-        'file' => 'required|mimes:pdf,xlx,csv|max:2048',
-    ]);
 
-    $fileName = time().'.'.$request->file->extension();
-
-    $ok=$request->file($fileName)->store(public_path('cours'));
+    $ok=$request->fichier->storeAs('cours', $request->logo->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       return redirect('admin/welcome');
