@@ -107,7 +107,7 @@ class UserController extends Controller
   */
   public function welcome( Request $request ){
     return view('welcome')
-      ->with('name', session('name') ?? null),
+      ->with('name', session('name') ?? null)
       ->with('message', session('message') ?? null);
   }
 
