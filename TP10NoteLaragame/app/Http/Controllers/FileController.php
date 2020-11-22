@@ -59,18 +59,20 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function downloadfiles( Request $request ){
-    $filepath=$request->input('filepath');
-    if(sizeof($filepath)==0){
-      session(['message' => 'Veuillez cocher au moins une case.']);
+    if(!$request->has('filepath')){
+      session(['message' => 'Aucun fichier téléchargeable.']);
       return redirect('admin/welcome');
     }
 
-    //Telechargement du fichier
-    foreach($filepath as $file){
-      return response()->download(storage_path("app/".$file));
-    }
+    $filepath=$request->input('filepath');
 
-    session(['message' => 'Le fichier est téléchargé avec succès.']);
-    return redirect('admin/welcome');
+    //Telechargement du fichier
+    try{
+      return response()->download(storage_path("app/".$filepath));
+    }
+    catch(Exception $e){
+      session(['message' => 'Aucun fichier téléchargeable : '.$e]);
+      return redirect('admin/welcome');
+    }
   }
 }
