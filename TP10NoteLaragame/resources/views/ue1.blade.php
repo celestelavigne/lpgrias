@@ -30,7 +30,7 @@
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>". $file->name . ""?>
               <input value='Télécharger' type='submit'>
             </form>
-          </li>";
+          </li>
         <?php endforeach; ?>
         </ul>
         @include('shared.message')
