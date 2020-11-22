@@ -20,9 +20,19 @@
     <p><u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
 
     <h4>Cours</h4>
-    <ul>
-      <li><u>Cours 1</u></li>
-    </ul>
+    <form action="downloadfiles" method="post">
+      @csrf
+        <ul>
+        <?php
+        $files = App\Model\Files::where('type','cours')->where('ue','ue1')->get();
+        foreach ($files as $file) {
+          echo "<li><input type='checkbox' name='filepath[]' value='".$file->type . $file->ue . $file->name."'>". $file->name . "</li>";
+        }
+        ?>
+        </ul>
+        <input value="Télécharger" type="submit">
+        @include('shared.message')
+    </form>
 
     <h4>Annales</h4>
     <p>Les sujets d’examen de l’année précédente vous ont été envoyés par mail.</p>

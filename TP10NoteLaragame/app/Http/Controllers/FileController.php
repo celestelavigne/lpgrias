@@ -39,8 +39,9 @@ class FileController extends Controller
         return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
+    $destination=$type.'/'.$ue.'/';
     // Ajout du fichier
-    $ok=$request->fichier->storeAs('cours', $request->fichier->getClientOriginalName());
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       return redirect('admin/welcome');
