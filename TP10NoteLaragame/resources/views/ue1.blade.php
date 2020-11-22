@@ -26,7 +26,7 @@
         <?php
         $files = App\Files::where('type','cours')->where('ue','ue1')->get();
         foreach ($files as $file) {
-          echo "<li><input type='checkbox' name='filepath[]' value='".$file->type ."/". $file->ue ."/". $file->name."'>". $file->name . "</li>";
+          echo "<li><input type='checkbox' name='filepath[]' value='".$file."'>". $file->name . "</li>";
         }
         ?>
         </ul>
