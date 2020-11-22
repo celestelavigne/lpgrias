@@ -31,6 +31,7 @@
     Route::get('ue9','UserController@ue9');
     Route::get('memoires','UserController@memoires');
     Route::post('addfile','FileController@addfile');
+    Route::post('downloadfiles','FileController@downloadfiles');
     Route::post('signout','UserController@signout');
   });
 
