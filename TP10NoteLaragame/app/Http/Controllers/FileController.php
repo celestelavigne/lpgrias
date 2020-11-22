@@ -68,6 +68,7 @@ class FileController extends Controller
 
     //Telechargement du fichier
     try{
+      session(['message' => 'Fichier téléchargé avec succès!']);
       return response()->download(storage_path("app/".$filepath));
     }
     catch(Exception $e){
