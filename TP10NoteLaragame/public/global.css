@@ -96,10 +96,10 @@ p {
   font-weight: bold;
 }
 
-.files {
+.printfiles {
   background: #ffffff;
 }
-.files input[type=submit] {
+.printfiles input[type=submit] {
   font-family: "Roboto", sans-serif;
   margin-top: 10px;
   margin-bottom: 10px;
@@ -111,7 +111,7 @@ p {
   transition: all 0.3 ease;
   cursor: pointer;
 }
-.files input[type=submit]:hover,.backbox input[type=submit]:active,.backbox input[type=submit]:focus {
+.printfiles input[type=submit]:hover,.backbox input[type=submit]:active,.backbox input[type=submit]:focus {
   text-decoration: underline;
   font-weight: bold;
 }
