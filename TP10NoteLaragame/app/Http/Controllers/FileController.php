@@ -65,14 +65,10 @@ class FileController extends Controller
       return redirect('admin/welcome');
     }
 
-    $downloadpath="app/";
-    $redirectpath="admin/";
-    foreach($filepath as $file){
-      return response()->download(storage_path($downloadpath.$file->type."/".$file->ue."/".$file->name));
-    }
-
     //Telechargement du fichier
-
+    foreach($filepath as $file){
+      return response()->download(storage_path($file));
+    }
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
     return redirect('admin/welcome');
