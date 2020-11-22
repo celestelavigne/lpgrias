@@ -28,12 +28,11 @@
             <form action='downloadfiles' method='post'>
             @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
+              @include('shared.message')
             </form>
           </li>
         <?php endforeach; ?>
-        </ul>
-        @include('shared.message')
-    </form>
+    </ul>
 
     <h4>Annales</h4>
     <p>Les sujets d’examen de l’année précédente vous ont été envoyés par mail.</p>
