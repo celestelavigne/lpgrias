@@ -14,11 +14,12 @@ class CreateFilesTable extends Migration
     public function up()
     {
         Schema::create('Files', function (Blueprint $table) {
-          $table->string('name', 50);
-          $table->primary('name');
-          $table->string('type', 10);
-          $table->string('ue', 10);
-          $table->string('poster', 100);
+            $table->bigIncrements('id');
+            $table->string('name', 50);
+            $table->primary('id');
+            $table->string('type', 10);
+            $table->string('ue', 10);
+            $table->string('poster', 100);
         });
     }
 
