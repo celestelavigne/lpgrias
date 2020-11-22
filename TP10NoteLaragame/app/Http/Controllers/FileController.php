@@ -67,7 +67,7 @@ class FileController extends Controller
 
     //Telechargement du fichier
     foreach($filepath as $file){
-      return response()->download(storage_path($file));
+      return response()->download(storage_path("app/".$file));
     }
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
