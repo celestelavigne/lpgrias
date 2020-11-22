@@ -23,17 +23,15 @@
     <ul>
         <?php
         $files = App\Files::where('type','cours')->where('ue','ue1')->get();
-        foreach ($files as $file) {
-          echo "<li>
-                  <form action='downloadfiles' method='post'>
-                  @csrf
-                  <input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
-                  ". $file->name . "
-                  <input value='Télécharger' type='submit'>
-                </form>
-              </li>";
-        }
-        ?>
+        foreach ($files as $file) : ?>
+          <li>
+            <form action='downloadfiles' method='post'>
+            @csrf
+              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>". $file->name . ""?>
+              <input value='Télécharger' type='submit'>
+            </form>
+          </li>";
+        <?php endforeach; ?>
         </ul>
         @include('shared.message')
     </form>
