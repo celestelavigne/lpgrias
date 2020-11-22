@@ -15,7 +15,6 @@ class CreateFilesTable extends Migration
     {
         Schema::create('Files', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->primary('id');
             $table->string('name', 50);
             $table->string('type', 10);
             $table->string('ue', 10);
