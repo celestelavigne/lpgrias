@@ -20,12 +20,12 @@
     <p><u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
 
     <h4>Cours</h4>
-    <ul class='printfiles'>
+    <ul>
         <?php
         $files = App\Files::where('type','cours')->where('ue','ue1')->get();
         foreach ($files as $file) : ?>
-          <li>
-            <form class="files" action='downloadfiles' method='post'>
+          <li class='printfiles'>
+            <form action='downloadfiles' method='post'>
             @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
               @include('shared.message')
