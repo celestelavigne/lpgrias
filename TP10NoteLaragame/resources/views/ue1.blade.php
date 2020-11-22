@@ -24,7 +24,7 @@
         <?php
         $files = App\Files::where('type','cours')->where('ue','ue1')->get();
         foreach ($files as $file) {
-          echo "<li><form action='downloadfiles' method='post'>@csrf<input type='text' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>". $file->name . "<input value='Télécharger' type='submit'></form></li>";
+          echo "<li><form action='downloadfiles' method='post'> @csrf <input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>". $file->name . "<input value='Télécharger' type='submit'></form></li>";
         }
         ?>
         </ul>
