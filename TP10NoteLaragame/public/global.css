@@ -96,23 +96,6 @@ p {
   font-weight: bold;
 }
 
-input[type=submit] {
-  font-family: "Roboto", sans-serif;
-  margin-top: 10px !important;
-  margin-bottom: 10px !important;
-  outline: 0;
-  border: 0 !important;
-  background: #ffffff !important;
-  font-size: 15px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-  cursor: pointer;
-}
-input[type=submit]:hover, input[type=submit]:active, input[type=submit]:focus {
-  text-decoration: underline !important;
-  font-weight: bold !important;
-}
-
 .link:hover {
   text-decoration: underline !important;
   font-weight: bold !important;
