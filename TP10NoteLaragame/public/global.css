@@ -96,6 +96,26 @@ p {
   font-weight: bold;
 }
 
+.files {
+  background: #ffffff;
+}
+.files input[type=submit] {
+  font-family: "Roboto", sans-serif;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  outline: 0;
+  border: 0;
+  background: #ffffff;
+  font-size: 15px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.files input[type=submit]:hover,.backbox input[type=submit]:active,.backbox input[type=submit]:focus {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
 .link:hover {
   text-decoration: underline !important;
   font-weight: bold !important;
