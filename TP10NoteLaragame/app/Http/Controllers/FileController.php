@@ -46,6 +46,9 @@ class FileController extends Controller
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       return redirect('admin/welcome');
     }
+    
+    session(['message' => 'Le fichier est téléchargé avec succès.']);
+    return redirect('admin/welcome');
 
     //Telechargement du fichier
     /*$filename = $request->fichier->getClientOriginalName();
