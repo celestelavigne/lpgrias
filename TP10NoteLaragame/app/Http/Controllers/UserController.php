@@ -118,7 +118,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue1( Request $request ){
-    return view('ue1');
+    return view('ue1')->with('name', session('name') ?? null);
   }
 
   /**
