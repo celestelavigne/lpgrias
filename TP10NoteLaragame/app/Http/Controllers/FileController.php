@@ -48,11 +48,11 @@ class FileController extends Controller
     }
 
     //Telechargement du fichier
-    $filename = $request->fichier->getClientOriginalName();
+    /*$filename = $request->fichier->getClientOriginalName();
 
     return response()->download(storage_path('app/cours/' . $filename));
 
     session(['message' => 'Le fichier est téléchargé avec succès.']);
-    return redirect('admin/welcome');
+    return redirect('admin/welcome');*/
   }
 }
