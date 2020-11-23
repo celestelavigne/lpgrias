@@ -59,7 +59,7 @@
             <input type="radio" id="annales" name="type" value="annales">
             <label for="annales">Annales</label></br>
             <label>Choisissez l'unité d'enseignement correspondante :</label></br>
-            <select class="inputfile" name="ues" id="ue-select">
+            <select name="ues" id="ue-select">
                 <option value=""></option>
                 <option value="ue1">UE 1</option>
                 <option value="ue2">UE 2</option>
