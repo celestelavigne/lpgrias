@@ -334,9 +334,10 @@ footer {
   font-weight: bold !important;
 }
 
-.fileinput label{
-  margin-top: 10px;
+label.fileinput {
+  margin-top: 15px;
 }
+
 select {
   margin-top: 10px;
   margin-bottom: 10px;
@@ -375,7 +376,13 @@ select:focus,select:hover {
   -webkit-transition: all 0.3 ease;
   transition: all 0.3 ease;
 }
-.custom-file-input:hover,.custom-file-input:active {
+.custom-file-input:hover::before {
+  border-color: black;
+}
+.custom-file-input:active {
+  outline: 0;
+}
+.custom-file-input:active::before {
   background: #ccebff;
 }
 
