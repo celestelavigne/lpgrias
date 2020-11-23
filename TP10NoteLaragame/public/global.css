@@ -334,24 +334,6 @@ footer {
   font-weight: bold !important;
 }
 
-select {
-  margin-top: 10px;
-  outline: 0;
-  background: #2769c0;
-  border: 0;
-  padding: 15px;
-  color: #FFFFFF;
-  font-size: 14px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-  cursor: pointer;
-  display: inline-block;
-}
-
-select:hover {
-    background: #1e5194;
-}
-
 .inputfile {
 	width: 0.1px;
 	height: 0.1px;
@@ -363,11 +345,11 @@ select:hover {
 
 .inputfile + label {
   margin-top: 10px;
+  margin-bottom: 10px;
   outline: 0;
-  background: #2769c0;
+  background: #FFFFFF;
   border: 0;
-  padding: 15px;
-  color: #FFFFFF;
+  padding: 10px;
   font-size: 14px;
   -webkit-transition: all 0.3 ease;
   transition: all 0.3 ease;
@@ -377,7 +359,7 @@ select:hover {
 
 .inputfile:focus + label,
 .inputfile + label:hover {
-    background: #1e5194;
+    background: #ccebff;
 }
 
 .fileinput input[type=submit] {
