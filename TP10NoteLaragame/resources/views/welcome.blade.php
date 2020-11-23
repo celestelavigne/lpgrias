@@ -60,7 +60,7 @@
             <label for="annales">Annales</label></br>
             <label>Choisissez l'unité d'enseignement correspondante :</label></br>
             <select name="ues" id="ue-select">
-                <option value="">Sélectionnez votre fichier...</option>
+                <option value="">-- Unité d'enseignement --</option>
                 <option value="ue1">UE 1</option>
                 <option value="ue2">UE 2</option>
                 <option value="ue3">UE 3</option>

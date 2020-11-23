@@ -339,7 +339,7 @@ select {
   margin-bottom: 10px;
   outline: 0;
   background: #FFFFFF;
-  border: 0;
+  border: 1px;
   padding: 10px;
   font-size: 14px;
   -webkit-transition: all 0.3 ease;
@@ -358,20 +358,18 @@ select:focus,select:hover {
   visibility: hidden;
 }
 .custom-file-input::before {
-  content: 'Select some files';
-  color: black;
+  background: #FFFFFF;
+  content: 'Sélectionner un fichier...';
   display: inline-block;
-  background: -webkit-linear-gradient(top, #f9f9f9, #e3e3e3);
-  border: 1px solid #999;
-  border-radius: 3px;
-  padding: 5px 8px;
-  outline: none;
-  white-space: nowrap;
-  -webkit-user-select: none;
+  border: 1px;
+  padding: 10px;
+  outline: 0;
   cursor: pointer;
-  text-shadow: 1px 1px #fff;
-  font-weight: 700;
-  font-size: 10pt;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
 }
 .custom-file-input:hover::before {
   border-color: black;
