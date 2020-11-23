@@ -17,10 +17,22 @@ git <?php
   Route::prefix('admin')->middleware('myuser.auth')->group( function(){
 
     Route::post('changepassword','UserController@changepassword');
-    Route::get('deleteuser','UserController@deleteuser');
-    Route::get('formpassword','UserController@formpassword');
-    Route::get('welcome','UserController@welcome');
-    Route::post('signout','UserController@signout');
+   Route::get('deleteuser','UserController@deleteuser');
+   Route::get('formpassword','UserController@formpassword');
+   Route::get('welcome','UserController@welcome');
+   Route::get('ue1','UserController@ue1');
+   Route::get('ue2','UserController@ue2');
+   Route::get('ue3','UserController@ue3');
+   Route::get('ue4','UserController@ue4');
+   Route::get('ue5','UserController@ue5');
+   Route::get('ue6','UserController@ue6');
+   Route::get('ue7','UserController@ue7');
+   Route::get('ue8','UserController@ue8');
+   Route::get('ue9','UserController@ue9');
+   Route::get('memoires','UserController@memoires');
+   Route::post('addfile','FileController@addfile');
+   Route::post('downloadfiles','FileController@downloadfiles');
+   Route::post('signout','UserController@signout');
   });
 
   Route::post('adduser','UserController@adduser');
