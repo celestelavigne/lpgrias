@@ -49,7 +49,7 @@
       </tr>
     </table>
     <?php if(session()->has('admin')) : ?>
-      <h4>Ajouter un cours ou un annale</h4>
+      <h4>Ajouter un cours, un annale ou un mémoire</h4>
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addfile" method="post">
           @csrf
@@ -57,7 +57,9 @@
             <input type="radio" id="cours" name="type" value="cours">
             <label for="cours">Cours</label></br>
             <input type="radio" id="annales" name="type" value="annales">
-            <label for="annales">Annales</label></br></br>
+            <label for="annales">Annales</label></br>
+            <input type="radio" id="memoires" name="type" value="memoires">
+            <label for="memoires">Mémoires</label></br></br>
             <label><b>Unité d'enseignement *</b></label></br>
             <select name="ues" id="ue-select">
                 <option value="">-- Aucune UE sélectionnée --</option>

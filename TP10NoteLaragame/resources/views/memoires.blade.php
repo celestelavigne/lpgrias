@@ -13,7 +13,7 @@
   @parent
   <ul>
       <?php
-      $files = App\Files::where('type','cours')->where('ue','ue1')->get();
+      $files = App\Files::where('type','memoires')->where('ue','memoires')->get();
       foreach ($files as $file) : ?>
         <li>
           <form action='downloadfiles' method='post'>

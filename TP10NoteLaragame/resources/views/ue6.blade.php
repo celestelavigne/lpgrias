@@ -18,7 +18,7 @@
     <h4>Cours</h4>
     <ul>
         <?php
-        $files = App\Files::where('type','cours')->where('ue','ue1')->get();
+        $files = App\Files::where('type','cours')->where('ue','ue6')->get();
         foreach ($files as $file) : ?>
           <li>
             <form action='downloadfiles' method='post'>
@@ -34,7 +34,7 @@
     <p>Les sujets d’examen de l’année précédente vous ont été envoyés par mail.</p>
     <ul>
         <?php
-        $files = App\Files::where('type','cours')->where('ue','ue1')->get();
+        $files = App\Files::where('type','annales')->where('ue','ue6')->get();
         foreach ($files as $file) : ?>
           <li>
             <form action='downloadfiles' method='post'>
