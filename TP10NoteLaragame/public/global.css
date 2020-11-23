@@ -337,7 +337,6 @@ footer {
 select {
   margin-bottom: 10px;
   background: #FFFFFF;
-  border: 1px black;
   padding: 5px;
   font-size: 14px;
   -webkit-transition: all 0.3 ease;
