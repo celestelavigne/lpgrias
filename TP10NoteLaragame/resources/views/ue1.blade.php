@@ -27,7 +27,7 @@
           <li>
             <form action='downloadfiles' method='post'>
             @csrf
-              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input class='printfiles' value='". $file->name . "' type='submit'>"?>
+              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
               @include('shared.message')
             </form>
           </li>
