@@ -72,51 +72,6 @@ p {
   padding-bottom: 10px;
 }
 
-.backbox {
-  background: #bfbfbf;
-}
-.linkback:hover {
-  text-decoration: underline !important;
-  font-weight: bold !important;
-}
-.backbox input[type=submit] {
-  font-family: "Roboto", sans-serif;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  outline: 0;
-  border: 0;
-  background: #bfbfbf;
-  font-size: 15px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-  cursor: pointer;
-}
-.backbox input[type=submit]:hover,.backbox input[type=submit]:active,.backbox input[type=submit]:focus {
-  text-decoration: underline;
-  font-weight: bold;
-}
-
-.fileinput input {
-  text-transform: uppercase;
-  outline: 0;
-  background: #2769c0;
-  border: 0;
-  padding: 15px;
-  color: #FFFFFF;
-  font-size: 14px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-  cursor: pointer;
-}
-.fileinput input:hover,.form input:active,.form input:focus {
-  background: #1e5194;
-}
-
-.link:hover {
-  text-decoration: underline !important;
-  font-weight: bold !important;
-}
-
 .alertinfo {
   background: #ccebff;
   border: 1px solid #008ae6;
@@ -348,4 +303,71 @@ footer {
 }
 .formcontact input[type=submit]:hover,.form input[type=submit]:active,.form input[type=submit]:focus {
   background: #1e5194;
+}
+
+.backbox {
+  background: #bfbfbf;
+}
+.linkback:hover {
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+.backbox input[type=submit] {
+  font-family: "Roboto", sans-serif;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  outline: 0;
+  border: 0;
+  background: #bfbfbf;
+  font-size: 15px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.backbox input[type=submit]:hover,.backbox input[type=submit]:active,.backbox input[type=submit]:focus {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+
+/* .fileinput input[type=file] {
+  outline: 0;
+  background: #2769c0;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.fileinput input[type=file]:hover,.fileinput input[type=file]:active,.fileinput input[type=file]:focus {
+  background: #1e5194;
+} */
+
+.link:hover {
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+.inputfile {
+	width: 0.1px;
+	height: 0.1px;
+	opacity: 0;
+	overflow: hidden;
+	position: absolute;
+	z-index: -1;
+}
+
+.inputfile + label {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: white;
+    background-color: black;
+    display: inline-block;
+}
+
+.inputfile:focus + label,
+.inputfile + label:hover {
+    background-color: red;
 }

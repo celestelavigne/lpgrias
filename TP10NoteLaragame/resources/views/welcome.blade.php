@@ -72,9 +72,9 @@
                 <option value="ue9">UE 9</option>
                 <option value="memoires">Mémoires</option>
             </select></br>
-            <label>Sélectionnez votre fichier :</label></br>
-            <input type="file" name="fichier"/></br>
-            <input value="Envoi" type="submit">
+            <input class="inputfile" type="file" name="fichier"/><label for="fichier">Sélectionnez votre fichier :</label></br>
+            </br>
+            <input class="formcontact" value="Envoi" type="submit">
             @include('shared.message')
         </form>
       </div>
