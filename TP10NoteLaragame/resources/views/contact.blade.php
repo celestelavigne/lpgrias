@@ -11,7 +11,7 @@
       <li><a href="amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
       <li><a href="unitesenseignements">Unités d'enseignements</a></li>
       <li><a href="enseignants">Equipe enseignante</a></li>
-      <li><a href="signin">Cours et annales</a></li>
+      <li><a href="admin/welcome">Cours et annales</a></li>
       <li class="actual-page"><a href="contact">Contact</a></li>
 @endsection
 
@@ -22,20 +22,12 @@
   <p class="alertinfo">Cet espace est à votre disposition pour nous contacter, nous faire part de vos remarques ou de vos suggestions ou encore pour obtenir une information.</p>
   <form class="formcontact" action="contactservice" method="post">
     @csrf
-    <label for="nomprenom"><b>Nom et Prénom *</b></label>
-    <input id="nomprenom" type="text" name="nomprenom">
-
-    <label for="email"><b>E-mail *</b></label>
-    <input id="email" type="text" name="email">
-
-    <label for="sujet"><b>Sujet *</b></label>
-    <input id="sujet" type="text" name="sujet">
-
-    <label for="content"><b>Message *</b></label>
-    <textarea id="content" name="content" style="height:200px"></textarea>
-
+    <label for="nomprenom"><b>Nom et Prénom *</b><input id="nomprenom" type="text" name="nomprenom"></label>
+    <label for="email"><b>E-mail *</b><input id="email" type="text" name="email"></label>
+    <label for="sujet"><b>Sujet *</b><input id="sujet" type="text" name="sujet"></label>
+    <label for="content"><b>Message *</b><textarea id="content" name="content" style="height:200px"></textarea></label>
+    <div class="g-recaptcha" data-sitekey="6LccvuUZAAAAAMXM8bLnXvy8Ey7gIilWFmR1QH-C"></div>
     <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
-
     <input value="Envoi" type="submit">
     @include('shared.message')
   </form>
