@@ -60,7 +60,7 @@
             <label for="annales">Annales</label></br>
             <label>Choisissez l'unité d'enseignement correspondante :</label></br>
             <select name="ues" id="ue-select">
-                <option value=""></option>
+                <option value="">Sélectionnez votre fichier...</option>
                 <option value="ue1">UE 1</option>
                 <option value="ue2">UE 2</option>
                 <option value="ue3">UE 3</option>
@@ -72,7 +72,7 @@
                 <option value="ue9">UE 9</option>
                 <option value="memoires">Mémoires</option>
             </select></br>
-            <input class="inputfile" type="file" name="fichier"/><label for="fichier">Sélectionnez votre fichier...</label></br>
+            <input class="custom-file-input" type="file" name="fichier"/></br>
             </br>
             <input class="formcontact" value="Envoi" type="submit">
             @include('shared.message')

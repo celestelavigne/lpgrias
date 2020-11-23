@@ -351,23 +351,36 @@ select:focus,select:hover {
     background: #ccebff;
 }
 
-.inputfile + label {
-  margin-top: 10px;
-  margin-bottom: 10px;
-  outline: 0;
-  background: #FFFFFF;
-  border: 0;
-  padding: 10px;
-  font-size: 14px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-  cursor: pointer;
-  display: inline-block;
+.custom-file-input {
+  color: transparent;
 }
-
-.inputfile:focus + label,
-.inputfile + label:hover {
-    background: #ccebff;
+.custom-file-input::-webkit-file-upload-button {
+  visibility: hidden;
+}
+.custom-file-input::before {
+  content: 'Select some files';
+  color: black;
+  display: inline-block;
+  background: -webkit-linear-gradient(top, #f9f9f9, #e3e3e3);
+  border: 1px solid #999;
+  border-radius: 3px;
+  padding: 5px 8px;
+  outline: none;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  cursor: pointer;
+  text-shadow: 1px 1px #fff;
+  font-weight: 700;
+  font-size: 10pt;
+}
+.custom-file-input:hover::before {
+  border-color: black;
+}
+.custom-file-input:active {
+  outline: 0;
+}
+.custom-file-input:active::before {
+  background: -webkit-linear-gradient(top, #e3e3e3, #f9f9f9);
 }
 
 .fileinput input[type=submit] {
