@@ -335,12 +335,11 @@ footer {
 }
 
 select {
-  margin-top: 10px;
   margin-bottom: 10px;
   outline: 0;
   background: #FFFFFF;
-  border: 1px;
-  padding: 10px;
+  border: 1px black;
+  padding: 2px;
   font-size: 14px;
   -webkit-transition: all 0.3 ease;
   transition: all 0.3 ease;
@@ -349,31 +348,6 @@ select {
 }
 select:focus,select:hover {
     background: #ccebff;
-}
-
-
-.custom-file-input::before {
-  color: black;
-  display: inline-block;
-  border: 1px;
-  padding: 10px;
-  outline: 0;
-  cursor: pointer;
-  background: #FFFFFF;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  font-size: 14px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-}
-.custom-file-input:hover::before {
-  border-color: black;
-}
-.custom-file-input:active {
-  outline: 0;
-}
-.custom-file-input:active::before {
-  background: #ccebff;
 }
 
 .fileinput input[type=submit] {
