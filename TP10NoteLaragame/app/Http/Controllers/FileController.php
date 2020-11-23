@@ -20,7 +20,7 @@ class FileController extends Controller
     $poster=session('name');
 
     if (!isset($name, $type, $ue, $poster)) {
-      session(['message' => 'Veuillez renseigner toutes les données.']);
+      session(['message' => 'Veuillez renseigner toutes les données.'.$name.$type.$ue]);
       return redirect('admin/welcome');
     }
 
