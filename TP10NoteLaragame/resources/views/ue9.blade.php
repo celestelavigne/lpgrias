@@ -18,12 +18,35 @@
     <p>Hôpitaux Universitaires de Strasbourg</p>
     <p>Tél. : 03.69.55.15.14</p>
     <p><u><a href="mailto:beatrice.turcan@chru-strasbourg.fr">beatrice.turcan@chru-strasbourg.fr</a></u></p>
-    
+
     <h4>Cours</h4>
     <ul>
-      <li><u>Cours 1</u></li>
+        <?php
+        $files = App\Files::where('type','cours')->where('ue','ue1')->get();
+        foreach ($files as $file) : ?>
+          <li>
+            <form action='downloadfiles' method='post'>
+            @csrf
+              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
+              @include('shared.message')
+            </form>
+          </li>
+        <?php endforeach; ?>
     </ul>
 
     <h4>Annales</h4>
     <p>Les sujets d’examen de l’année précédente vous ont été envoyés par mail.</p>
+    <ul>
+        <?php
+        $files = App\Files::where('type','cours')->where('ue','ue1')->get();
+        foreach ($files as $file) : ?>
+          <li>
+            <form action='downloadfiles' method='post'>
+            @csrf
+              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
+              @include('shared.message')
+            </form>
+          </li>
+        <?php endforeach; ?>
+    </ul>
 @endsection
