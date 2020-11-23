@@ -55,7 +55,9 @@
           @csrf
             <label>Choisissez la catégorie du fichier :</label></br>
             <input type="radio" id="cours" name="type" value="cours">
+            <label for="cours">Cours</label></br>
             <input type="radio" id="annales" name="type" value="annales">
+            <label for="annales">Annales</label></br>
             <label>Choisissez l'unité d'enseignement correspondante :</label></br>
             <select name="pets" id="pet-select">
                 <option value="">--Choisissez l'UE--</option>
@@ -69,7 +71,7 @@
                 <option value="ue8">UE 8</option>
                 <option value="ue9">UE 9</option>
                 <option value="memoires">Mémoires</option>
-            </select>
+            </select></br>
             <label>Sélectionnez votre fichier :</label></br>
             <input type="file" name="fichier"/>
             <input value="Envoi" type="submit">
