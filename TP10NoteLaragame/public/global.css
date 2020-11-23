@@ -96,7 +96,7 @@ p {
   font-weight: bold;
 }
 
-.fileinput input[type=submit] {
+.fileinput input {
   font-family: "Roboto", sans-serif;
   margin-top: 10px;
   margin-bottom: 10px;
@@ -108,7 +108,7 @@ p {
   transition: all 0.3 ease;
   cursor: pointer;
 }
-.fileinput input[type=submit]:hover,.fileinput input[type=submit]:active,.fileinput input[type=submit]:focus {
+.fileinput input:hover,.fileinput input:active,.fileinput input:focus {
   text-decoration: underline;
   font-weight: bold;
 }
