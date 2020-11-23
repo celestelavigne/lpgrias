@@ -351,13 +351,9 @@ select:focus,select:hover {
     background: #ccebff;
 }
 
-.custom-file-input {
-  color: transparent;
-}
-.custom-file-input::-webkit-file-upload-button {
-  visibility: hidden;
-}
+
 .custom-file-input::before {
+  content: 'Sélectionner un fichier...';
   color: black;
   display: inline-block;
   border: 1px;
