@@ -53,6 +53,24 @@
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addfile" method="post">
           @csrf
+            <label>Choisissez la catégorie du fichier :</label></br>
+            <input type="radio" id="cours" name="type" value="cours">
+            <input type="radio" id="annales" name="type" value="annales">
+            <label>Choisissez l'unité d'enseignement correspondante :</label></br>
+            <select name="pets" id="pet-select">
+                <option value="">--Choisissez l'UE--</option>
+                <option value="ue1">UE 1</option>
+                <option value="ue2">UE 2</option>
+                <option value="ue3">UE 3</option>
+                <option value="ue4">UE 4</option>
+                <option value="ue5">UE 5</option>
+                <option value="ue6">UE 6</option>
+                <option value="ue7">UE 7</option>
+                <option value="ue8">UE 8</option>
+                <option value="ue9">UE 9</option>
+                <option value="memoires">Mémoires</option>
+            </select>
+            <label>Sélectionnez votre fichier :</label></br>
             <input type="file" name="fichier"/>
             <input value="Envoi" type="submit">
             @include('shared.message')
