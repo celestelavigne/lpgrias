@@ -53,12 +53,12 @@
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addfile" method="post">
           @csrf
-            <label>Choisissez la catégorie du fichier :</label></br>
+            <label><b>Catégorie du fichier *</b></label></br>
             <input type="radio" id="cours" name="type" value="cours">
             <label for="cours">Cours</label></br>
             <input type="radio" id="annales" name="type" value="annales">
             <label for="annales">Annales</label></br>
-            <label>Choisissez l'unité d'enseignement correspondante :</label></br>
+            <label><b>Unité d'enseignement correspondante *</b></label></br>
             <select name="ues" id="ue-select">
                 <option value="">-- Unité d'enseignement --</option>
                 <option value="ue1">UE 1</option>
@@ -72,8 +72,10 @@
                 <option value="ue9">UE 9</option>
                 <option value="memoires">Mémoires</option>
             </select></br>
+            <label><b>Fichier à importer *</b></label></br>
             <input class="custom-file-input" type="file" name="fichier"/></br>
             </br>
+            <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
             <input class="formcontact" value="Envoi" type="submit">
             @include('shared.message')
         </form>
