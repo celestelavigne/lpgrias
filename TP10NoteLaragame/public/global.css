@@ -97,20 +97,19 @@ p {
 }
 
 .fileinput input {
-  font-family: "Roboto", sans-serif;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  text-transform: uppercase;
   outline: 0;
+  background: #2769c0;
   border: 0;
-  background: #bfbfbf;
-  font-size: 15px;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 14px;
   -webkit-transition: all 0.3 ease;
   transition: all 0.3 ease;
   cursor: pointer;
 }
-.fileinput input:hover,.fileinput input:active,.fileinput input:focus {
-  text-decoration: underline;
-  font-weight: bold;
+.fileinput input:hover,.form input:active,.form input:focus {
+  background: #1e5194;
 }
 
 .link:hover {

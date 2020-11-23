@@ -73,7 +73,7 @@
                 <option value="memoires">Mémoires</option>
             </select></br>
             <label>Sélectionnez votre fichier :</label></br>
-            <input type="file" name="fichier"/>
+            <input type="file" name="fichier"/></br>
             <input value="Envoi" type="submit">
             @include('shared.message')
         </form>
