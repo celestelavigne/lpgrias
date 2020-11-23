@@ -329,8 +329,7 @@ footer {
   font-weight: bold;
 }
 
-
-/* .fileinput input[type=file] {
+.fileinput input[type=submit] {
   outline: 0;
   background: #2769c0;
   border: 0;
@@ -341,9 +340,9 @@ footer {
   transition: all 0.3 ease;
   cursor: pointer;
 }
-.fileinput input[type=file]:hover,.fileinput input[type=file]:active,.fileinput input[type=file]:focus {
+.fileinput input[type=submit]:hover,.fileinput input[type=submit]:active,.fileinput input[type=submit]:focus {
   background: #1e5194;
-} */
+}
 
 .link:hover {
   text-decoration: underline !important;
@@ -360,14 +359,21 @@ footer {
 }
 
 .inputfile + label {
-    font-size: 1.25em;
-    font-weight: 700;
-    color: white;
-    background-color: black;
-    display: inline-block;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  outline: 0;
+  background: #2769c0;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+  display: inline-block;
 }
 
 .inputfile:focus + label,
 .inputfile + label:hover {
-    background-color: red;
+    background: #1e5194;
 }
