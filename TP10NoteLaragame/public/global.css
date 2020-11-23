@@ -358,7 +358,6 @@ select:focus,select:hover {
   visibility: hidden;
 }
 .custom-file-input::before {
-  content: 'Sélectionner un fichier...';
   color: black;
   display: inline-block;
   border: 1px;
