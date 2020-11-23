@@ -14,9 +14,10 @@ class CreateUserEloquentsTable extends Migration
     public function up()
     {
         Schema::create('UserEloquent', function (Blueprint $table) {
-            $table->string('name', 50);
+            $table->string('name', 100);
             $table->primary('name');
             $table->string('password',255);
+            $table->boolean('admin')->default(false);
         });
     }
 

@@ -5,6 +5,7 @@
     <link rel="stylesheet" href="../global.css">
     <link rel="stylesheet" href="global.css">
     <title>@yield('title-page')</title>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   </head>
   <body>
     <header role="header">

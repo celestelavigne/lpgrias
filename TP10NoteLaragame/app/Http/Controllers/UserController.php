@@ -26,7 +26,7 @@ class UserController extends Controller
     return view('infospratiques');
   }
   /**
-  * Show the infospratiques page
+  * Show the descriptiongrias page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -35,7 +35,7 @@ class UserController extends Controller
     return view('descriptiongrias');
   }
   /**
-  * Show the infospratiques page
+  * Show the accompagnementetudiants page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -44,7 +44,7 @@ class UserController extends Controller
     return view('accompagnementetudiants');
   }
   /**
-  * Show the infospratiques page
+  * Show the amenagementspedagogiques page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -53,7 +53,7 @@ class UserController extends Controller
     return view('amenagementspedagogiques');
   }
   /**
-  * Show the infospratiques page
+  * Show the unitesenseignements page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -62,7 +62,7 @@ class UserController extends Controller
     return view('unitesenseignements');
   }
   /**
-  * Show the infospratiques page
+  * Show the enseignants page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -71,7 +71,7 @@ class UserController extends Controller
     return view('enseignants');
   }
   /**
-  * Show the infospratiques page
+  * Show the contact page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -107,8 +107,108 @@ class UserController extends Controller
   */
   public function welcome( Request $request ){
     return view('welcome')
-      ->with('message', session('message') ?? null)
-      ->with('name', session('name'));
+      ->with('name', session('name') ?? null)
+      ->with('message', session('message') ?? null);
+  }
+
+  /**
+  * Show the ue1 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue1( Request $request ){
+    return view('ue1');
+  }
+
+  /**
+  * Show the ue2 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue2( Request $request ){
+    return view('ue2');
+  }
+
+  /**
+  * Show the ue3 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue3( Request $request ){
+    return view('ue3');
+  }
+
+  /**
+  * Show the ue4 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue4( Request $request ){
+    return view('ue4');
+  }
+
+  /**
+  * Show the ue5 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue5( Request $request ){
+    return view('ue5');
+  }
+
+  /**
+  * Show the ue6 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue6( Request $request ){
+    return view('ue6');
+  }
+
+  /**
+  * Show the ue7 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue7( Request $request ){
+    return view('ue7');
+  }
+
+  /**
+  * Show the ue8 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue8( Request $request ){
+    return view('ue8');
+  }
+
+  /**
+  * Show the ue9 page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function ue9( Request $request ){
+    return view('ue9');
+  }
+
+  /**
+  * Show the memoires page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function memoires( Request $request ){
+    return view('memoires');
   }
 
   /**
@@ -142,7 +242,7 @@ class UserController extends Controller
   */
   public function authenticate( Request $request ){
     if (!$request->has(['name', 'password'])) {
-      session(['message' => 'You must SET a name !']);
+      session(['message' => 'Veuillez remplir toutes les cases.']);
       return redirect('signin');
     }
 
@@ -154,15 +254,20 @@ class UserController extends Controller
         $login = UserEloquent::where('name',$name)->firstOrFail();
     }
     catch ( \Illuminate\Database\Eloquent\ModelNotFoundException $e ) {
-        return redirect('signin')->with('message','Wrong login.');
+        return redirect('signin')->with('message','Identifiant incorrect.');
     }
 
     if (!password_verify($password,$login->password)){
-      session(['message' => 'Your login DOES NOT EXIST !']);
+      session(['message' => 'Mot de passe incorrect.']);
       return redirect('signin');
     }
 
     $request->session()->forget('message');
+
+    $admin=$login->admin;
+    if($admin == 1){
+      session(['admin' => $admin]);
+    }
     session(['name' => $name]);
     return redirect('admin/welcome');
   }
@@ -175,7 +280,7 @@ class UserController extends Controller
   */
   public function adduser( Request $request ){
     if (!$request->has(['name', 'password', 'passwordConfirm'])) {
-      session(['message' => 'SET all the input !']);
+      session(['message' => 'Veuillez remplir toutes les cases.']);
       return redirect('signup');
     }
 
@@ -184,7 +289,7 @@ class UserController extends Controller
     $passwordConfirm=$request->input('passwordConfirm');
 
     if($password != $passwordConfirm){
-      session(['message' => 'CONFIRM correctly the 2 password !']);
+      session(['message' => 'Les deux mot de passes ne correspondent pas.']);
       return redirect('signup');
     }
 
@@ -198,10 +303,10 @@ class UserController extends Controller
         $user->save();
     }
     catch (\Illuminate\Database\QueryException $e) {
-        return redirect('signup')->with('message','Login already used !');
+        return redirect('signup')->with('message','Cet identifiant est déjà utilisé.');
     }
 
-    return redirect('signin')->with('message','New user created !');
+    return redirect('signin')->with('message','Nouvel utilisateur créé.');
   }
 
   /**
@@ -213,7 +318,7 @@ class UserController extends Controller
    public function changepassword( Request $request ){
       //Vérifie l'utilisation des variables password :
       if (!$request->has(['password', 'passwordConfirm'])) {
-        session(['message' => 'SET all the input !']);
+        session(['message' => 'Veuillez remplir toutes les cases.']);
         return redirect('admin/formpassword');
       }
       $name=session('name');
@@ -223,7 +328,7 @@ class UserController extends Controller
       $passwordConfirm=$request->input('passwordConfirm');
 
       if($password != $passwordConfirm){
-        session(['message' => 'CONFIRM correctly the 2 password !']);
+        session(['message' => 'Les deux mot de passes ne correspondent pas.']);
         return redirect('admin/formpassword');
       }
       //On crée l'utilisateur
@@ -233,10 +338,10 @@ class UserController extends Controller
         $user->save();
       }
       catch (\Illuminate\Database\QueryException $e) {
-          return redirect('signup')->with('message','Could not update password !');
+          return redirect('signup')->with('message',"Erreur : Le mot de passe n'a pas pu être changé.");
       }
       // Si tout est ok, on retourne sur welcome
-      return redirect('admin/welcome')->with('message',"Password successfully updated.");
+      return redirect('admin/welcome')->with('message',"Mot de passe changé avec succès.");
     }
 
     /**
@@ -251,7 +356,7 @@ class UserController extends Controller
 
         // Si tout est ok, on détruit la session et retourne sur signin
         $request->session()->flush();
-        return redirect('signin')->with('message',"Account successfully deleted.");
+        return redirect('signin')->with('message',"Identifiant supprimé avec succès.");
      }
 
        /**htmlspecialchars
@@ -261,8 +366,8 @@ class UserController extends Controller
        * @return \Illuminate\Http\Response
        */
        public function contactservice( Request $request ){
-         if (!$request->has(['nomprenom', 'email', 'sujet', 'content'])) {
-           session(['message' => 'Veuillez remplir toutes les cases !']);
+         if (!$request->has(['nomprenom', 'email', 'sujet', 'content','g-recaptcha-response'])) {
+           session(['message' => 'Veuillez remplir toutes les cases.']);
            return redirect('contact');
          }
 
@@ -270,6 +375,25 @@ class UserController extends Controller
          $email=$request->input('email');
          $sujet=$request->input('sujet');
          $content=$request->input('content');
+         $captcha=$request->input('g-recaptcha-response');
+
+         if(!isset($nomprenom, $email, $sujet, $content)){
+           session(['message' => 'Veuillez remplir toutes les cases !']);
+           return redirect('contact');
+         }
+
+         $secretKey = "6LccvuUZAAAAAMfNW1-Cuu6YkH5PWIFce1MpdOhi";
+         $ip = $_SERVER['REMOTE_ADDR'];
+         // post request to server
+         $url = 'https://www.google.com/recaptcha/api/siteverify?secret=' . urlencode($secretKey) .  '&response=' . urlencode($captcha);
+         $response = file_get_contents($url);
+         $responseKeys = json_decode($response,true);
+         // should return JSON with success as true
+         if(!$responseKeys["success"]) {
+           session(['message' => 'Captcha invalide, votre mail ne sera pas envoyé.']);
+           return redirect('contact');
+         }
+
          $headers = array(
            'From' => $email,
            'Reply-To' => $email,

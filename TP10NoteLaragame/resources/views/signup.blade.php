@@ -11,7 +11,7 @@
     <li><a href="amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
     <li><a href="unitesenseignements">Unités d'enseignements</a></li>
     <li><a href="enseignants">Equipe enseignante</a></li>
-    <li class="actual-page"><a href="signin">Cours et annales</a></li>
+    <li class="actual-page"><a href="admin/welcome">Cours et annales</a></li>
     <li><a href="contact">Contact</a></li>
 @endsection
 
@@ -19,14 +19,14 @@
   @parent
     <div class="login-page">
       <div class="form">
-        <form class="login-form" action="adduser" method="post">
+        <form action="adduser" method="post">
           @csrf
           <h3>Signup into LP GRIAS :</h3>
           <label for="name"><input id="name" type="text" name="name" placeholder="name"></label>
           <label for="password"><input id="password" type="password" name="password" placeholder="password"></label>
           <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="password again"></label>
           <input value="create" type="submit">
-          <p>You have an account ? <a href="signin">Signin here !</a></p>
+          <p>You have an account ? <a href="admin/welcome">Signin here !</a></p>
           @include('shared.message')
         </form>
       </div>
