@@ -15,8 +15,8 @@ class FileController extends Controller
   */
   public function addfile( Request $request ){
     $name=$request->fichier->getClientOriginalName();
-    $type='cours';
-    $ue='ue1';
+    $type=$request->input('type');
+    $ue=$request->input('ues');
     $poster=session('name');
 
     if (!isset($name, $type, $ue, $poster)) {
