@@ -49,7 +49,7 @@
       </tr>
     </table>
     <?php if(session()->has('admin')) : ?>
-      <h4>Ajouter un cours, un annale ou un mémoire</h4>
+      <h4>Ajouter un cours ou un annale</h4>
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addfile" method="post">
           @csrf
@@ -57,9 +57,7 @@
             <input type="radio" id="cours" name="type" value="cours">
             <label for="cours">Cours</label></br>
             <input type="radio" id="annales" name="type" value="annales">
-            <label for="annales">Annales</label></br>
-            <input type="radio" id="memoires" name="type" value="memoires">
-            <label for="memoires">Mémoires</label></br></br>
+            <label for="annales">Annales</label></br></br>
             <label><b>Unité d'enseignement *</b></label></br>
             <select name="ues" id="ue-select">
                 <option value="">-- Aucune UE sélectionnée --</option>
@@ -72,11 +70,23 @@
                 <option value="ue7">UE 7</option>
                 <option value="ue8">UE 8</option>
                 <option value="ue9">UE 9</option>
-                <option value="memoires">Mémoires</option>
             </select></br></br>
             <label><b>Fichier *</b></label></br>
             <input class="custom-file-input" type="file" name="fichier"/></br>
             <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
+            <input class="formcontact" value="Envoi" type="submit">
+            @include('shared.message')
+        </form>
+      </div>
+
+
+      <h4>Ajouter un mémoire</h4>
+      <div class="fileinput">
+        <form enctype="multipart/form-data" action="addmemoire" method="post">
+          @csrf
+            </br><label><b>Fichier *</b></label></br>
+            <input class="custom-file-input" type="file" name="fichier"/></br>
+            <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p>
             <input class="formcontact" value="Envoi" type="submit">
             @include('shared.message')
         </form>
