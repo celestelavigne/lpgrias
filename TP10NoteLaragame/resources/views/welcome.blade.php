@@ -59,7 +59,7 @@
             <input type="radio" id="annales" name="type" value="annales">
             <label for="annales">Annales</label></br>
             <label>Choisissez l'unité d'enseignement correspondante :</label></br>
-            <select name="ues" id="ue-select">
+            <select class="select" name="ues" id="ue-select">
                 <option value="">--Choisissez l'UE--</option>
                 <option value="ue1">UE 1</option>
                 <option value="ue2">UE 2</option>
@@ -72,7 +72,7 @@
                 <option value="ue9">UE 9</option>
                 <option value="memoires">Mémoires</option>
             </select></br>
-            <input class="inputfile" type="file" name="fichier"/><label for="fichier">Sélectionnez votre fichier :</label></br>
+            <input class="inputfile" type="file" name="fichier"/><label for="fichier">Sélectionnez votre fichier...</label></br>
             </br>
             <input class="formcontact" value="Envoi" type="submit">
             @include('shared.message')

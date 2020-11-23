@@ -329,7 +329,13 @@ footer {
   font-weight: bold;
 }
 
-.fileinput input[type=submit] {
+.link:hover {
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+select {
+  margin-top: 10px;
   outline: 0;
   background: #2769c0;
   border: 0;
@@ -339,14 +345,11 @@ footer {
   -webkit-transition: all 0.3 ease;
   transition: all 0.3 ease;
   cursor: pointer;
-}
-.fileinput input[type=submit]:hover,.fileinput input[type=submit]:active,.fileinput input[type=submit]:focus {
-  background: #1e5194;
+  display: inline-block;
 }
 
-.link:hover {
-  text-decoration: underline !important;
-  font-weight: bold !important;
+select:hover {
+    background: #1e5194;
 }
 
 .inputfile {
@@ -360,7 +363,6 @@ footer {
 
 .inputfile + label {
   margin-top: 10px;
-  margin-bottom: 10px;
   outline: 0;
   background: #2769c0;
   border: 0;
@@ -376,4 +378,20 @@ footer {
 .inputfile:focus + label,
 .inputfile + label:hover {
     background: #1e5194;
+}
+
+.fileinput input[type=submit] {
+  text-transform: uppercase;
+  outline: 0;
+  background: #2769c0;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.fileinput input[type=submit]:hover,.fileinput input[type=submit]:active,.fileinput input[type=submit]:focus {
+  background: #1e5194;
 }
