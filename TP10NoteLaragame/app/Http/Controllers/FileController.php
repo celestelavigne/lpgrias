@@ -121,4 +121,40 @@ class FileController extends Controller
       return redirect('admin/welcome');
     }
   }
+
+  /**
+  * Supprime un ou plusieurs fichiers
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function deletefiles( Request $request ){
+    $fichiers=$request->input('fichiers');
+    if(sizeof($fichiers) == 0){
+      session(['message' => 'Aucun fichier à supprimer.']);
+      return redirect('admin/welcome');
+    }
+
+    foreach($fichiers as $fichier){
+      //Suppression de la BDD
+      try{
+        $file=Files::where('id',$fichier)->first();
+      }
+      catch (\Illuminate\Database\QueryException $e) {
+          return redirect('admin/welcome')->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données.");
+      }
+
+      //Suppression de l'espace de stockage
+      $filepath="app/".$file->type."/".$file->ue."/".$file->name;
+      try{
+        unlink($filepath);
+      }
+      catch (Exception $e) {
+          return redirect('signup')->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus sur l'espace de stockage.");
+      }
+    }
+
+    session(['message' => 'Fichier(s) supprimé(s) avec succès!']);
+    return redirect('admin/welcome');
+  }
 }

@@ -33,6 +33,7 @@
    Route::post('addfile','FileController@addfile');
    Route::post('addmemoire','FileController@addmemoire');
    Route::post('downloadfiles','FileController@downloadfiles');
+   Route::post('deletefiles','FileController@deletefiles');
    Route::post('signout','UserController@signout');
   });
 
