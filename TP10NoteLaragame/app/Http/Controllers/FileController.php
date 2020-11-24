@@ -153,6 +153,14 @@ class FileController extends Controller
       catch (Exception $e) {
           return redirect('signup')->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus sur l'espace de stockage.");
       }
+
+      //Suppression de la BDD
+      try{
+        $file=Files::destroy('id',$fichier);
+      }
+      catch (\Illuminate\Database\QueryException $e) {
+          return redirect('admin/welcome')->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données.");
+      }
     }
 
     session(['message' => 'Fichier(s) supprimé(s) avec succès!']);
