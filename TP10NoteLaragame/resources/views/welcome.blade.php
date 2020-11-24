@@ -75,7 +75,6 @@
             <input class="custom-file-input" type="file" name="fichier"/></br>
             <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
             <input class="formcontact" value="Importer" type="submit">
-            @include('shared.message')
         </form>
       </div>
 
@@ -108,6 +107,7 @@
           <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
           <input class="formcontact" value="Supprimer" type="submit">
           @include('shared.message')
+          <?php unset(session('message')); ?>
         </form>
       </div>
     <?php endif; ?>
