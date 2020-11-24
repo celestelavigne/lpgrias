@@ -146,7 +146,7 @@ class FileController extends Controller
       }
 
       //Suppression de l'espace de stockage
-      $filepath="app/".$file->type."/".$file->ue."/".$file->name;
+      $filepath=$file->type."/".$file->ue."/".$file->name;
       try{
         Storage::delete($filepath);
       }
