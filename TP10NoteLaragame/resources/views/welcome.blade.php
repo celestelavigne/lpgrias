@@ -97,7 +97,7 @@
       <div class="fileinput">
         <ul>
           <?php
-            $files = App\Files::table('Files')->get();
+            $files = App\Files::get();
             foreach ($files as $file) : ?>
               <li>
                 <form action='deletefiles' method='post'>
