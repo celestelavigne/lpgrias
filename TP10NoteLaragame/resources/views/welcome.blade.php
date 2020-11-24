@@ -88,28 +88,27 @@
             <input class="custom-file-input" type="file" name="fichier"/></br>
             <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p>
             <input class="formcontact" value="Importer" type="submit">
-            @include('shared.message')
         </form>
       </div>
 
 
       <h4>Supprimer un fichier</h4>
       <div class="fileinput">
-        <ul>
-          <?php
-            $files = App\Files::get();
-            foreach ($files as $file) : ?>
-              <li>
-                <form action='deletefiles' method='post'>
-                @csrf
-                  <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
-                  <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
-                  <input class="formcontact" value="Supprimer" type="submit">
-                  @include('shared.message')
-                </form>
-              </li>
-          <?php endforeach; ?>
-        </ul>
+        <form action='deletefiles' method='post'>
+        @csrf
+          <ul>
+            <?php
+              $files = App\Files::get();
+              foreach ($files as $file) : ?>
+                <li>
+                    <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
+                </li>
+            <?php endforeach; ?>
+          </ul>
+          <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+          <input class="formcontact" value="Supprimer" type="submit">
+          @include('shared.message')
+        </form>
       </div>
     <?php endif; ?>
 @endsection

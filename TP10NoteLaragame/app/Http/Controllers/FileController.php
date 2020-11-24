@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Files;
 
 class FileController extends Controller
@@ -147,7 +148,7 @@ class FileController extends Controller
       //Suppression de l'espace de stockage
       $filepath="app/".$file->type."/".$file->ue."/".$file->name;
       try{
-        unlink($filepath);
+        Storage::delete($filepath);
       }
       catch (Exception $e) {
           return redirect('signup')->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus sur l'espace de stockage.");
