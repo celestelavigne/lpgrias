@@ -107,7 +107,6 @@
           <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
           <input class="formcontact" value="Supprimer" type="submit">
           @include('shared.message')
-          <?php unset(session('message')); ?>
         </form>
       </div>
     <?php endif; ?>
