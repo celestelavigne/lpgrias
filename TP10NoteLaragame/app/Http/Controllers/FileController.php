@@ -19,10 +19,15 @@ class FileController extends Controller
     $type=$request->input('type');
     $ue=$request->input('ues');
     $poster=session('name');
+    $video=$request->input('video');
 
     if (!isset($name, $type, $ue, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
       return redirect('admin/welcome');
+    }
+
+    if (!isset($video)) {
+      $video=null;
     }
 
     //On crée le fichier
@@ -31,7 +36,7 @@ class FileController extends Controller
     $file->type = $type;
     $file->ue = $ue;
     $file->poster = $poster;
-    $file->video = "https://www.youtube.com/embed/tgbNymZ7vqY";
+    $file->video = $video;
 
     try {
         // On crée le fichier dans la BDD

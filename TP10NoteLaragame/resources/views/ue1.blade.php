@@ -27,8 +27,10 @@
           <li>
             <form action='downloadfiles' method='post'>
             @csrf
-              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
-              <?php echo "<iframe width='700' height='400' src=".$file->video."></iframe>"?>
+              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"
+              if($file->video != null){
+                echo "</br><iframe width='700' height='400' src=".$file->video."></iframe>"
+              }?>
             </form>
           </li>
         <?php endforeach; ?>
