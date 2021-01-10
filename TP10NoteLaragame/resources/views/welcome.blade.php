@@ -74,8 +74,7 @@
             <label><b>Fichier *</b></label></br>
             <input class="custom-file-input" type="file" name="fichier"/></br>
             <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
-            <input class="formcontact" value="Envoi" type="submit">
-            @include('shared.message')
+            <input class="formcontact" value="Importer" type="submit">
         </form>
       </div>
 
@@ -87,43 +86,27 @@
             </br><label><b>Fichier *</b></label></br>
             <input class="custom-file-input" type="file" name="fichier"/></br>
             <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p>
-            <input class="formcontact" value="Envoi" type="submit">
-            @include('shared.message')
+            <input class="formcontact" value="Importer" type="submit">
         </form>
       </div>
 
 
       <h4>Supprimer un fichier</h4>
       <div class="fileinput">
-        <form action="addmemoire" method="post">
-          @csrf
-            <ul>
-                <?php
-                $files = App\Files::fetchAll();
-                foreach ($files as $file) : ?>
-                  <li>
-                    <form action='downloadfiles' method='post'>
-                    @csrf
-                      <select name="ues" id="ue-select">
-                          <option value="">-- Aucune UE sélectionnée --</option>
-                          <option value="ue1">UE 1</option>
-                          <option value="ue2">UE 2</option>
-                          <option value="ue3">UE 3</option>
-                          <option value="ue4">UE 4</option>
-                          <option value="ue5">UE 5</option>
-                          <option value="ue6">UE 6</option>
-                          <option value="ue7">UE 7</option>
-                          <option value="ue8">UE 8</option>
-                          <option value="ue9">UE 9</option>
-                      </select></br>
-                      @include('shared.message')
-                    </form>
-                  </li>
-                <?php endforeach; ?>
-            </ul>
-            <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p>
-            <input class="formcontact" value="Envoi" type="submit">
-            @include('shared.message')
+        <form action='deletefiles' method='post'>
+        @csrf
+          <ul>
+            <?php
+              $files = App\Files::get();
+              foreach ($files as $file) : ?>
+                <li>
+                    <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
+                </li>
+            <?php endforeach; ?>
+          </ul>
+          <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+          <input class="formcontact" value="Supprimer" type="submit">
+          @include('shared.message')
         </form>
       </div>
     <?php endif; ?>
