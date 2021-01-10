@@ -29,7 +29,7 @@
             @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
               <?php if($file->video != null){
-                echo "</br><iframe width='700' height='400' src=".$file->video."></iframe>";
+                echo "</br>".$file->video;
               }?>
             </form>
           </li>
