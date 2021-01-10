@@ -31,6 +31,7 @@ class FileController extends Controller
     $file->type = $type;
     $file->ue = $ue;
     $file->poster = $poster;
+    $file->video = "https://www.youtube.com/embed/tgbNymZ7vqY";
 
     try {
         // On crée le fichier dans la BDD

@@ -73,7 +73,7 @@
             </select></br></br>
             <label><b>Fichier *</b></label></br>
             <input class="custom-file-input" type="file" name="fichier"/></br>
-            <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
+            <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p>
             <input class="formcontact" value="Importer" type="submit">
         </form>
       </div>
