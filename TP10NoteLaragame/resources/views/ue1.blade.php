@@ -28,6 +28,7 @@
             <form action='downloadfiles' method='post'>
             @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
+              <?php echo "<iframe width='700' height='400' src=".$files->video."></iframe>"?>
             </form>
           </li>
         <?php endforeach; ?>
