@@ -73,8 +73,9 @@
             </select></br></br>
             <label><b>Fichier *</b></label></br>
             <input class="custom-file-input" type="file" name="fichier"/></br>
-            <label><b>Cours vidéo</b></label></br>
-            <input type="text" name="video" placeholder="lien vers le cours video"></br>
+            <label><b>Ou cours vidéo *</b></label></br>
+            <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
+            <input type="text" name="video" placeholder="Lien vers le cours video"></br>
             <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p>
             <input class="formcontact" value="Importer" type="submit">
         </form>

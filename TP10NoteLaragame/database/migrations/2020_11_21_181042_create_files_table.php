@@ -19,7 +19,6 @@ class CreateFilesTable extends Migration
             $table->string('type', 10);
             $table->string('ue', 10);
             $table->string('poster', 100);
-            $table->string('video', 255);
         });
     }
 

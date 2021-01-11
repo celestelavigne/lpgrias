@@ -13,9 +13,13 @@ class CreateVideosTable extends Migration
      */
     public function up()
     {
-        Schema::create('videos', function (Blueprint $table) {
+        Schema::create('Videos', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->timestamps();
+            $table->string('name', 150);
+            $table->string('link', 255);
+            $table->string('type', 10);
+            $table->string('ue', 10);
+            $table->string('poster', 100);
         });
     }
 
@@ -26,6 +30,6 @@ class CreateVideosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('videos');
+        Schema::dropIfExists('Videos');
     }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use App\Files;
+use App\Videos;
 
 class FileController extends Controller
 {
@@ -19,15 +20,38 @@ class FileController extends Controller
     $type=$request->input('type');
     $ue=$request->input('ues');
     $poster=session('name');
+    $videoname=$request->input('videoname');
     $video=$request->input('video');
 
-    if (!isset($name, $type, $ue, $poster)) {
+    if (!isset($type, $ue, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
       return redirect('admin/welcome');
     }
 
-    if (!isset($video)) {
+    if (!isset($video,$videoname)) {
       $video=null;
+      $videoname=null;
+    }
+    else{
+      $videos = new Videos;
+      $videos->name = $videoname;
+      $videos->link = $video;
+      $videos->type = $type;
+      $videos->ue = $ue;
+      $videos->poster = $poster;
+
+      try {
+          // On crée le fichier dans la BDD
+          $videos->save();
+      }
+      catch (\Illuminate\Database\QueryException $e) {
+          return redirect('admin/welcome')->with('message','Ce nom de video est déjà utilisé.');
+      }
+    }
+
+    if(!isset($name) && $video==null){
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/welcome');
     }
 
     //On crée le fichier
@@ -36,7 +60,6 @@ class FileController extends Controller
     $file->type = $type;
     $file->ue = $ue;
     $file->poster = $poster;
-    $file->video = $video;
 
     try {
         // On crée le fichier dans la BDD
@@ -55,7 +78,7 @@ class FileController extends Controller
       return redirect('admin/welcome');
     }
 
-    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    session(['message' => 'Le fichier / La vidéo a été téléchargé avec succès.']);
     return redirect('admin/welcome');
   }
 

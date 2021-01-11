@@ -6,5 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Videos extends Model
 {
-    //
+  protected $table = 'Videos';
+  public $timestamps = false;
 }

@@ -28,10 +28,18 @@
             <form action='downloadfiles' method='post'>
             @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
-              <?php if($file->video != null){
-                echo "</br>".$file->video;
-              }?>
             </form>
+          </li>
+        <?php endforeach; ?>
+    </ul>
+
+    <ul>
+        <?php
+        $videos = App\Videos::where('type','cours')->where('ue','ue1')->get();
+        foreach ($videos as $video) : ?>
+          <li>
+            <?php echo $video->videoname;
+                  echo "</br>".$video->link; ?>
           </li>
         <?php endforeach; ?>
     </ul>
