@@ -16,12 +16,11 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addfile( Request $request ){
-    try{
-      $name=$request->fichier->getClientOriginalName();
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
     }
-    catch(Exception $e){
-      $name=null;
-    }
+
 
     $type=$request->input('type');
     $ue=$request->input('ues');
