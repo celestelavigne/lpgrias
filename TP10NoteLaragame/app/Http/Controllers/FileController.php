@@ -16,7 +16,13 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addfile( Request $request ){
-    $name=$request->fichier->getClientOriginalName();
+    try{
+      $name=$request->fichier->getClientOriginalName();
+    }
+    catch(Exception $e){
+      $name=null;
+    }
+
     $type=$request->input('type');
     $ue=$request->input('ues');
     $poster=session('name');
@@ -49,7 +55,7 @@ class FileController extends Controller
       }
     }
 
-    if(!isset($name) && $video==null){
+    if($name==null && $video==null){
       session(['message' => 'Veuillez renseigner toutes les données.']);
       return redirect('admin/welcome');
     }
