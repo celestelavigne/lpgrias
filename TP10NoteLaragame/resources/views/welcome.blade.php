@@ -72,7 +72,7 @@
                 <option value="ue9">UE 9</option>
             </select></br></br>
             <label><b>Fichier *</b></label></br>
-            <input class="custom-file-input" type="file" name="fichier"/></br>
+            <input class="custom-file-input" type="file" name="fichier"/></br></br>
             <label><b>Ou cours vidéo *</b></label></br>
             <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
             <input type="text" name="video" placeholder="Lien vers le cours video"></br>
