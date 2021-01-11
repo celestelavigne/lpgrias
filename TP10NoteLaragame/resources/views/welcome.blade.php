@@ -106,6 +106,13 @@
                     <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
                 </li>
             <?php endforeach; ?>
+            <?php
+              $videos = App\Videos::get();
+              foreach ($videos as $video) : ?>
+                <li>
+                    <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') '. $video->name.'</label></br>' ?>
+                </li>
+            <?php endforeach; ?>
           </ul>
           <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
           <input class="formcontact" value="Supprimer" type="submit">
