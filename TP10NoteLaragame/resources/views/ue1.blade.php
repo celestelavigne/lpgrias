@@ -38,9 +38,9 @@
         $videos = App\Videos::where('type','cours')->where('ue','ue1')->get();
         foreach ($videos as $video) : ?>
           <li>
-            <?php echo $video->videoname;?>
-            <?php echo "</br>".$video->link; ?>
+            <?php echo "<p>".$video->videoname."</p>";?>
           </li>
+          <?php echo "</br>".$video->link; ?>
         <?php endforeach; ?>
     </ul>
 

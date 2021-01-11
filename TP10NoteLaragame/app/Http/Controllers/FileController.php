@@ -171,7 +171,7 @@ class FileController extends Controller
       return redirect('admin/welcome');
     }
 
-    if((sizeof($fichiers) != 0){
+    if(sizeof($fichiers) != 0){
       foreach($fichiers as $fichier){
         //Suppression de la BDD
         try{
@@ -200,7 +200,7 @@ class FileController extends Controller
       }
     }
 
-    if((sizeof($videosfiles) != 0){
+    if(sizeof($videosfiles) != 0){
       foreach($videosfiles as $videosfile){
         //Suppression de la BDD
         try{
