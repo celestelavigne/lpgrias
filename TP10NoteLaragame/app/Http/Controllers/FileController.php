@@ -166,10 +166,10 @@ class FileController extends Controller
   public function deletefiles( Request $request ){
     $fichiers=$request->input('fichiers');
     $videosfiles=$request->input('videosfiles');
-    /*if((sizeof($fichiers) == 0) && (sizeof($videosfiles) == 0)){
+    if((empty($fichiers)) && (empty($videosfiles))){
       session(['message' => 'Aucun fichier / vidéo à supprimer.']);
       return redirect('admin/welcome');
-    }*/
+    }
 
     if(!empty($fichiers)){
       foreach($fichiers as $fichier){
