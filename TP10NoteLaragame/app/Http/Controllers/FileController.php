@@ -94,7 +94,11 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addmemoire( Request $request ){
-    $name=$request->fichier->getClientOriginalName();
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    
     $type='memoires';
     $ue='memoires';
     $poster=session('name');
