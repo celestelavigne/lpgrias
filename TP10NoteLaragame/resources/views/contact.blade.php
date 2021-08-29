@@ -26,7 +26,7 @@
     <label for="email"><b>E-mail *</b><input id="email" type="text" name="email"></label>
     <label for="sujet"><b>Sujet *</b><input id="sujet" type="text" name="sujet"></label>
     <label for="content"><b>Message *</b><textarea id="content" name="content" style="height:200px"></textarea></label>
-    <div class="g-recaptcha" data-sitekey="6LccvuUZAAAAAMXM8bLnXvy8Ey7gIilWFmR1QH-C"></div>
+    <div class="g-recaptcha" data-sitekey="6LfNXzEcAAAAAOvF52WjUTs9nco8qjtTN6-VU3W_"></div>
     <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
     <input value="Envoi" type="submit">
     @include('shared.message')
