@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('title','Cours et Annales')
+@section('title-page','Cours et Annales')
 
 @section('main-menu')
   @parent

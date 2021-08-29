@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="stylesheet" href="../global.css">
     <link rel="stylesheet" href="global.css">
-    <title>LP GRIAS</title>
+    <title>@yield('title-page')</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   </head>
   <body>

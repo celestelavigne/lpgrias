@@ -1,6 +1,6 @@
 @extends('layout.connectedapp')
 
-@section('titre','UE 3')
+@section('title-page','UE 3')
 
 @section('back')
   @parent

@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('title',"Equipe enseignante")
+@section('title-page',"Equipe enseignante")
 
 @section('main-menu')
   @parent
@@ -22,8 +22,6 @@
     <table class="greyboxfortable">
         <tr>
           <td style="width: 50%;">
-            <p>Pr D’Ambra (PU, Droit, Strasbourg)</p>
-            <p>Pr Christmann (Service des Maladies infectieuses et tropicales, HUS)</p>
             <p>Pr Musset (PU-PH, Service de médecine et Chirurgie dentaire, HUS)</p>
             <p>Dr Astruc (PH, Pédiatrie, HUS)</p>
             <p>Dr Belotti (PH, Laboratoire Hygiène, HUS)</p>
@@ -35,21 +33,17 @@
             <p>Dr Hernandez (PH, EOH, HUS)</p>
             <p>Dr Lavigne (MCU-PH, EOH, HUS)</p>
             <p>Dr Ménard (PH, Laboratoire Hygiène, HUS)</p>
-            <p>Dr Wolf (MCU-PH, DQCRRU, HUS)</p>
+            <p>Dr Ennahard-Vuillemin</p>
           </td>
           <td style="width: 50%;">
             <p>Mme Antonczak (IDE, EOH, HUS)</p>
-            <p>M. Bailleul (Professeur d’informatique)</p>
-            <p>Mme Bouton (MCU, Droit, Strasbourg)</p>
-            <p>Mme Bettinger (CS, ARLIN Alsace)</p>
             <p>Mme Jakob (CS, Somatothérapie, HUS)</p>
             <p>Mme Kajoch (Consultante, Strasbourg)</p>
-            <p>Mme Kraeber (IBODE, EOH, HUS)</p>
             <p>Mme Martin (IDE, EOH, HUS)</p>
-            <p>Mme Quinard (Professeur d’anglais)</p>
             <p>Mme Souvay (IDE, HUS)</p>
             <p>Mme Ternes (IDE, HUS)</p>
             <p>Mme Turcan (CSS, EOH, HUS)</p>
+            <p>M HENNINGER</p>
           </td>
         </tr>
     </table>

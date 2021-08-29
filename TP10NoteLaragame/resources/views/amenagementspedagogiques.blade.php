@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('title',"Dispositif d'aménagements pédagogiques")
+@section('title-page',"Dispositif d'aménagements pédagogiques")
 
 @section('main-menu')
   @parent

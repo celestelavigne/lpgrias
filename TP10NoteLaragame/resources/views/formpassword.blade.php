@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('titre','New Password')
+@section('title-page','New Password')
 
 @section('main-content')
   @parent

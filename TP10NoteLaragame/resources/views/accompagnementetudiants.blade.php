@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('title',"Dispositif d'accompagnement des étudiants")
+@section('title-page',"Dispositif d'accompagnement des étudiants")
 
 @section('main-menu')
   @parent
@@ -44,8 +44,8 @@
 
 
     <h5>Ressources pédagogiques</h5>
-    <p>Le dispositif pédagogique de la licence professionnelle intégrera une plateforme internet : <u><a href="https://w31.skyoblique.fr">w31.skyoblique.fr</a></u></p>
-    <p>Cette plateforme contribuera à :</p>
+    <p>L'ensemble des cours et des annales sont accessible depuis : <u><a href="https://grias.pci-strasbourg.eu/admin/welcome">Cours et Annales</a></u></p>
+    <p>Cette plateforme contribue à :</p>
     <ul>
       <li>diffuser toutes les informations concernant le programme de formation, le planning des interventions et des examens. Elle permettra d’informer rapidement les étudiants sur des changements éventuels dans l’organisation des enseignements.</li>
       <li>mettre à disposition des étudiants l’ensemble des documentations de chaque UE. Les textes, les articles mis en ligne sont téléchargeables par les étudiants, constituant ainsi leur portefeuille de lecture. Chaque intervenant pourra mettre en ligne avant ou après son enseignement les supports de cours ainsi que les consignes pour l’examen de son UE.</li>

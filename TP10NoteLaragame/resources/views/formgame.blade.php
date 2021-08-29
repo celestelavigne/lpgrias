@@ -1,6 +1,6 @@
 @extends('layout.app')
 
-@section('titre','New Game')
+@section('title-page','New Game')
 
 @section('main-content')
   @parent
