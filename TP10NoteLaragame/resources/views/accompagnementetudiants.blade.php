@@ -44,7 +44,7 @@
 
 
     <h5>Ressources pédagogiques</h5>
-    <p>L'ensemble des cours et des annales sont accessible depuis : <u><a href="https://grias.pci-strasbourg.eu/admin/welcome">Cours et Annales</a></u></p>
+    <p>L'ensemble des cours et des annales sont accessibles depuis : <u><a href="https://grias.pci-strasbourg.eu/admin/welcome">Cours et Annales</a></u></p>
     <p>Cette plateforme contribue à :</p>
     <ul>
       <li>diffuser toutes les informations concernant le programme de formation, le planning des interventions et des examens. Elle permettra d’informer rapidement les étudiants sur des changements éventuels dans l’organisation des enseignements.</li>
