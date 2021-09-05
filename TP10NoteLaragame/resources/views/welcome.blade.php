@@ -52,7 +52,7 @@
     </div>
     
     <?php if(session()->has('admin')) : ?>
-      <h4>Panneau de gestion des cours, des annales et des mémoires</h4>
+      <h4>Panneau de gestion cours, annales et mémoires</h4>
       @include('shared.message')
       <div class="container">
 

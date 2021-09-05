@@ -222,6 +222,7 @@ ol {
 }
 .center {
   justify-content: center;
+  display: flex;
 }
 td {
   padding: 5px;
