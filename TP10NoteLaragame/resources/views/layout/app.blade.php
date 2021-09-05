@@ -6,7 +6,7 @@
     <link rel="stylesheet" href="global.css">
     <title>@yield('title-page')</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script src="app.js"></script>
+    <script type="text/javascript" src="{{ URL::asset('js/app.js') }}"></script>
   </head>
   <body>
     <header role="header">
