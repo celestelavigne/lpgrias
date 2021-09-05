@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
+    <link rel="stylesheet" href="../newglobal.css">
     <title>@yield('title-page')</title>
   </head>
   <body>
