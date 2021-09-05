@@ -3,7 +3,6 @@
   <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="../global.css">
-    <link rel="stylesheet" href="global.css">
     <title>@yield('title-page')</title>
   </head>
   <body>
