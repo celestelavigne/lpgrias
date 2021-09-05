@@ -52,9 +52,9 @@
       <div class="container">
 
         <div class="container-onglets">
-            <div class="onglets active" data-anim="1">Destination</div>
-            <div class="onglets" data-anim="2">Voyages</div>
-            <div class="onglets" data-anim="3">Tarifs</div>
+            <div class="onglets active" data-anim="1">Ajout cours / annale(s)</div>
+            <div class="onglets" data-anim="2">Ajout mémoire(s)</div>
+            <div class="onglets" data-anim="3">Suppression fichier</div>
         </div>
 
         <div class="contenu activeContenu" data-anim="1">
