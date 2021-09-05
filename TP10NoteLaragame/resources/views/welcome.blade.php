@@ -21,6 +21,8 @@
       const contenu = document.querySelectorAll('.contenu')
       let index = 0;
 
+      console.log('executing js here..');
+
       onglets.forEach(onglet => {
 
           onglet.addEventListener('click', () => {
