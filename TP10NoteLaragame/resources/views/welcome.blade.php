@@ -16,41 +16,6 @@
 
 @section('main-content')
   @parent
-    <div class="container">
-
-    <div class="container-onglets">
-        <div class="onglets active" data-anim="1">Destination</div>
-        <div class="onglets" data-anim="2">Voyages</div>
-        <div class="onglets" data-anim="3">Tarifs</div>
-    </div>
-
-    <div class="contenu activeContenu" data-anim="1">
-        <h3>Lorem ipsum dolor sit amet. 1</h3>
-        <hr>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
-    </div>
-
-    <div class="contenu" data-anim="2">
-        <h3>Lorem ipsum dolor sit amet. 2</h3>
-        <hr>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
-    </div>
-
-    <div class="contenu" data-anim="3">
-        <h3>Lorem ipsum dolor sit amet. 3</h3>
-        <hr>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
-    </div>
-
-
-    </div>
-
-    <script type="text/javascript" language="javascript">
-      
-    </script>
-
-
-
     <table class="center">
       <tr class="greyboxfortable">
         <td><p><a href="ue1" class="link">UE 1 : Microbiologie des infections associées aux soins</a></p></td>
@@ -84,6 +49,34 @@
       </tr>
     </table>
     <?php if(session()->has('admin')) : ?>
+      <div class="container">
+
+        <div class="container-onglets">
+            <div class="onglets active" data-anim="1">Destination</div>
+            <div class="onglets" data-anim="2">Voyages</div>
+            <div class="onglets" data-anim="3">Tarifs</div>
+        </div>
+
+        <div class="contenu activeContenu" data-anim="1">
+            <h3>Lorem ipsum dolor sit amet. 1</h3>
+            <hr>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+        </div>
+
+        <div class="contenu" data-anim="2">
+            <h3>Lorem ipsum dolor sit amet. 2</h3>
+            <hr>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+        </div>
+
+        <div class="contenu" data-anim="3">
+            <h3>Lorem ipsum dolor sit amet. 3</h3>
+            <hr>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+        </div>
+
+
+      </div>
       <h4>Ajouter un cours ou un annale</h4>
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addfile" method="post">
