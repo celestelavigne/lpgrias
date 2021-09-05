@@ -302,7 +302,6 @@ footer {
 .contenu {
   height: 70%;
   width: 100%;
-  position: absolute;
   opacity: 0;
 }
 .contenu h3 {

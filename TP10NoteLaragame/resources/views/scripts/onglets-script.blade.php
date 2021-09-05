@@ -1,5 +1,5 @@
 <script type="text/javascript">
-    const onglets = document.querySelectorAll('.onglets');
+      const onglets = document.querySelectorAll('.onglets');
       const contenu = document.querySelectorAll('.contenu')
       let index = 0;
 
