@@ -8,9 +8,7 @@
     <script src="app.js"></script>
     <script src="../app.js"></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    @section('footer-scripts')
-      @include('scripts.app-script')
-    @endsection
+    @yield('scripts')
   </head>
   <body>
     <header role="header">

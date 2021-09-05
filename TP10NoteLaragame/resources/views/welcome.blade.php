@@ -2,6 +2,10 @@
 
 @section('title-page','Cours et annales')
 
+@section('scripts')
+  @include('scripts.app-script')
+@endsection
+
 @section('back')
   @parent
     <div class="backbox">
