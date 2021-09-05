@@ -16,7 +16,36 @@
 
 @section('main-content')
   @parent
-  <script type="text/javascript" language="javascript">
+    <div class="container">
+
+    <div class="container-onglets">
+        <div class="onglets active" data-anim="1">Destination</div>
+        <div class="onglets" data-anim="2">Voyages</div>
+        <div class="onglets" data-anim="3">Tarifs</div>
+    </div>
+
+    <div class="contenu activeContenu" data-anim="1">
+        <h3>Lorem ipsum dolor sit amet. 1</h3>
+        <hr>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+    </div>
+
+    <div class="contenu" data-anim="2">
+        <h3>Lorem ipsum dolor sit amet. 2</h3>
+        <hr>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+    </div>
+
+    <div class="contenu" data-anim="3">
+        <h3>Lorem ipsum dolor sit amet. 3</h3>
+        <hr>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+    </div>
+
+
+    </div>
+
+    <script type="text/javascript" language="javascript">
       const onglets = document.querySelectorAll('.onglets');
       const contenu = document.querySelectorAll('.contenu')
       let index = 0;
@@ -61,36 +90,6 @@
 
       })
     </script>
-    
-
-    <div class="container">
-
-    <div class="container-onglets">
-        <div class="onglets active" data-anim="1">Destination</div>
-        <div class="onglets" data-anim="2">Voyages</div>
-        <div class="onglets" data-anim="3">Tarifs</div>
-    </div>
-
-    <div class="contenu activeContenu" data-anim="1">
-        <h3>Lorem ipsum dolor sit amet. 1</h3>
-        <hr>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
-    </div>
-
-    <div class="contenu" data-anim="2">
-        <h3>Lorem ipsum dolor sit amet. 2</h3>
-        <hr>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
-    </div>
-
-    <div class="contenu" data-anim="3">
-        <h3>Lorem ipsum dolor sit amet. 3</h3>
-        <hr>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
-    </div>
-
-
-    </div>
 
 
 
