@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <link rel="stylesheet" href="../global.css">
     <title>@yield('title-page')</title>
+    @yield('footer-scripts')
   </head>
   <body>
     <header role="header">
