@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto:300');
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
 
+/* - - - - - - Les Titres - - - - - - */
 h1 {
   font-family: 'Lato', sans-serif;
   text-align: center;
@@ -58,6 +59,12 @@ h6 {
   padding-bottom: 5px;
 }
 
+
+
+
+
+
+/* - - - - - - - Le Texte - - - - - - */
 a {
   text-decoration: none;
   color: black;
@@ -91,6 +98,13 @@ p {
   margin-bottom: 10px;
   border-radius: 5px;
 }
+
+
+
+
+
+
+/* - - - - - - Les Listes - - - - - - */
 
 nav > div > ul {
   font-size: 15px;
@@ -160,6 +174,13 @@ ol {
   padding-bottom: 10px;
 }
 
+
+
+
+
+
+
+/* - - - - - - Les Images - - - - - - */
 .little-logo {
   height: 60px;
   padding-bottom: 30px;
@@ -180,6 +201,12 @@ ol {
   padding-right: 15px;
 }
 
+
+
+
+
+
+/* - - - - - - Les Conteneurs - - - - - - */
 .greybox {
   margin-top: 10px;
   border-top: 2px solid #999999;
@@ -204,6 +231,13 @@ td {
   flex: 1 1 0px;
   text-align: center;
 }
+
+
+
+
+
+
+/* - - - - - - - Paramètres Généraux - - - - - - */
 
 body {
   background: #f2f2f2;
@@ -231,6 +265,90 @@ footer {
   margin-top: 50px;
   padding-bottom: 30px;
 }
+
+
+
+
+
+/* - - - - - - Onglets - - - - - - - */
+.container {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 660px;
+  height: 300px;
+  background: #f1f1f1;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+.container-onglets{
+  background: #f1f1f1;
+  width: 100%;
+  height: 30%;
+  display: flex;
+  border-bottom: 1px solid #333;
+}
+.onglets {
+  width: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.onglets:not(:nth-child(3)) {
+  border-right: 1px solid #333;
+}
+
+.contenu {
+  height: 70%;
+  width: 100%;
+  position: absolute;
+  opacity: 0;
+}
+.contenu h3 {
+  padding: 20px;
+}
+.contenu hr {
+  width: 20%;
+  height: 2px;
+  margin-left: 20px;
+  background: #000;
+  border: none;
+}
+.contenu p {
+  padding: 20px;
+}
+
+/* Anim */
+
+.active {
+  background: midnightblue;
+  color: #f1f1f1;
+  transition: all 0.3s ease;
+}
+
+.activeContenu {
+  animation: fade 0.5s forwards;
+}
+@keyframes fade {
+  from {
+      opacity: 0;
+  }
+  to {
+      opacity: 1;
+  }
+}
+
+
+
+
+
+
+/* - - - - - - Pages connectées - - - - - - */
 
 .login-page {
   width: 500px;
