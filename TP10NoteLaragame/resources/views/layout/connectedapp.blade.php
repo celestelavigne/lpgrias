@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <link rel="stylesheet" href="../global.css">
     <title>@yield('title-page')</title>
-    @yield('footer-scripts')
   </head>
   <body>
     <header role="header">
@@ -52,5 +51,6 @@
     <footer>
 			<p>Service de Formation Continue - 21, rue du Maréchal Lefebvre - 67100 Strasbourg - Fax : 03 68 85 49 29</p>
 		</footer>
+    @yield('footer-scripts')
   </body>
 </html>
