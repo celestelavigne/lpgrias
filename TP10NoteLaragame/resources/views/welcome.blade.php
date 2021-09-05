@@ -52,100 +52,89 @@
       <div class="container">
 
         <div class="container-onglets">
-            <div class="onglets active" data-anim="1">Ajout cours / annale(s)</div>
-            <div class="onglets" data-anim="2">Ajout mémoire(s)</div>
+            <div class="onglets active" data-anim="1">Ajout cours / annale</div>
+            <div class="onglets" data-anim="2">Ajout mémoire</div>
             <div class="onglets" data-anim="3">Suppression fichier</div>
         </div>
 
         <div class="contenu activeContenu" data-anim="1">
-            <h3>Lorem ipsum dolor sit amet. 1</h3>
+            <h4>Ajouter un cours ou un annale</h4>
             <hr>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+            <div class="fileinput">
+              <form enctype="multipart/form-data" action="addfile" method="post">
+                @csrf
+              </br><label><b>Catégorie *</b></label></br>
+                  <input type="radio" id="cours" name="type" value="cours">
+                  <label for="cours">Cours</label></br>
+                  <input type="radio" id="annales" name="type" value="annales">
+                  <label for="annales">Annales</label></br></br>
+                  <label><b>Unité d'enseignement *</b></label></br>
+                  <select name="ues" id="ue-select">
+                      <option value="">-- Aucune UE sélectionnée --</option>
+                      <option value="ue1">UE 1</option>
+                      <option value="ue2">UE 2</option>
+                      <option value="ue3">UE 3</option>
+                      <option value="ue4">UE 4</option>
+                      <option value="ue5">UE 5</option>
+                      <option value="ue6">UE 6</option>
+                      <option value="ue7">UE 7</option>
+                      <option value="ue8">UE 8</option>
+                      <option value="ue9">UE 9</option>
+                  </select></br></br>
+                  <label><b>Fichier *</b></label></br>
+                  <input class="custom-file-input" type="file" name="fichier"/></br></br>
+                  <label><b>Ou cours vidéo *</b></label></br>
+                  <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
+                  <input type="text" name="video" placeholder="Lien vers le cours video"></br>
+                  <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p>
+                  <input class="formcontact" value="Importer" type="submit">
+              </form>
+            </div>
         </div>
 
         <div class="contenu" data-anim="2">
-            <h3>Lorem ipsum dolor sit amet. 2</h3>
+            <h4>Ajouter un mémoire</h4>
             <hr>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+            <div class="fileinput">
+              <form enctype="multipart/form-data" action="addmemoire" method="post">
+                @csrf
+                  </br><label><b>Fichier *</b></label></br>
+                  <input class="custom-file-input" type="file" name="fichier"/></br>
+                  <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p>
+                  <input class="formcontact" value="Importer" type="submit">
+              </form>
+            </div>
         </div>
 
         <div class="contenu" data-anim="3">
-            <h3>Lorem ipsum dolor sit amet. 3</h3>
+            <h4>Supprimer un fichier</h4>
             <hr>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur perspiciatis alias quod, dolores eum illum doloremque assumenda odio architecto, dolorum vitae nobis, quo deleniti ipsum.</p>
+            <div class="fileinput">
+              <form action='deletefiles' method='post'>
+              @csrf
+                <ul>
+                  <?php
+                    $files = App\Files::get();
+                    foreach ($files as $file) : ?>
+                      <li>
+                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
+                      </li>
+                  <?php endforeach; ?>
+                  <?php
+                    $videos = App\Videos::get();
+                    foreach ($videos as $video) : ?>
+                      <li>
+                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') '. $video->name.'</label></br>' ?>
+                      </li>
+                  <?php endforeach; ?>
+                </ul>
+                <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+                <input class="formcontact" value="Supprimer" type="submit">
+                @include('shared.message')
+              </form>
+            </div>
         </div>
 
-
-      </div>
-      <h4>Ajouter un cours ou un annale</h4>
-      <div class="fileinput">
-        <form enctype="multipart/form-data" action="addfile" method="post">
-          @csrf
-        </br><label><b>Catégorie *</b></label></br>
-            <input type="radio" id="cours" name="type" value="cours">
-            <label for="cours">Cours</label></br>
-            <input type="radio" id="annales" name="type" value="annales">
-            <label for="annales">Annales</label></br></br>
-            <label><b>Unité d'enseignement *</b></label></br>
-            <select name="ues" id="ue-select">
-                <option value="">-- Aucune UE sélectionnée --</option>
-                <option value="ue1">UE 1</option>
-                <option value="ue2">UE 2</option>
-                <option value="ue3">UE 3</option>
-                <option value="ue4">UE 4</option>
-                <option value="ue5">UE 5</option>
-                <option value="ue6">UE 6</option>
-                <option value="ue7">UE 7</option>
-                <option value="ue8">UE 8</option>
-                <option value="ue9">UE 9</option>
-            </select></br></br>
-            <label><b>Fichier *</b></label></br>
-            <input class="custom-file-input" type="file" name="fichier"/></br></br>
-            <label><b>Ou cours vidéo *</b></label></br>
-            <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
-            <input type="text" name="video" placeholder="Lien vers le cours video"></br>
-            <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p>
-            <input class="formcontact" value="Importer" type="submit">
-        </form>
-      </div>
-
-
-      <h4>Ajouter un mémoire</h4>
-      <div class="fileinput">
-        <form enctype="multipart/form-data" action="addmemoire" method="post">
-          @csrf
-            </br><label><b>Fichier *</b></label></br>
-            <input class="custom-file-input" type="file" name="fichier"/></br>
-            <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p>
-            <input class="formcontact" value="Importer" type="submit">
-        </form>
-      </div>
-
-
-      <h4>Supprimer un fichier</h4>
-      <div class="fileinput">
-        <form action='deletefiles' method='post'>
-        @csrf
-          <ul>
-            <?php
-              $files = App\Files::get();
-              foreach ($files as $file) : ?>
-                <li>
-                    <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
-                </li>
-            <?php endforeach; ?>
-            <?php
-              $videos = App\Videos::get();
-              foreach ($videos as $video) : ?>
-                <li>
-                    <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') '. $video->name.'</label></br>' ?>
-                </li>
-            <?php endforeach; ?>
-          </ul>
-          <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
-          <input class="formcontact" value="Supprimer" type="submit">
-          @include('shared.message')
-        </form>
       </div>
     <?php endif; ?>
 @endsection
