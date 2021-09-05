@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css?family=Roboto:300');
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
+
+/* - - - - - - Les Titres - - - - - - */
+h1 {
+  font-family: 'Lato', sans-serif;
+  text-align: center;
+  text-decoration: none;
+  font-size: 90px;
+  font-weight: 450;
+  margin: 0px;
+  padding-top: 70px;
+}
+
+h2 {
+  font-family: 'Lato', sans-serif;
+  text-align: center;
+  font-size: 35px;
+  font-weight: 430;
+  margin: 0px;
+  padding-bottom: 70px;
+}
+
+h3 {
+  text-align: center;
+  font-size: 45px;
+  font-weight: bold;
+  margin: 0px;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+h4 {
+  text-align: left;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0px;
+  padding-top: 40px;
+  padding-bottom: 5px;
+}
+
+h5 {
+  border-bottom: 2px solid #999999;
+  color: #999999;
+  text-align: left;
+  font-size: 27px;
+  font-weight: bold;
+  margin: 0px;
+  padding-top: 10px;
+  margin-bottom: 0px;
+}
+
+h6 {
+  text-align: left;
+  font-size: 25px;
+  font-weight: bold;
+  margin: 0px;
+  padding-top: 40px;
+  padding-bottom: 5px;
+}
+
+
+
+
+
+
+/* - - - - - - - Le Texte - - - - - - */
+a {
+  text-decoration: none;
+  color: black;
+}
+
+p {
+  font-size: 15px;
+  line-height: 20px;
+  white-space: normal;
+  margin: 0px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.alertinfo {
+  background: #ccebff;
+  border: 1px solid #008ae6;
+  font-weight: bold;
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+.warninginfo {
+  background: #ffddcc;
+  border: 1px solid #ff7733;
+  font-weight: bold;
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+
+
+
+
+
+/* - - - - - - Les Listes - - - - - - */
+
+nav > div > ul {
+  font-size: 15px;
+  line-height: 20px;
+  white-space: normal;
+  list-style-type: none;
+  margin: 0px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  padding-left: 40px;
+  padding-right: 40px;
+  overflow: hidden;
+  text-align: center;
+  background-color: #2769c0;
+}
+
+nav > div > ul > li {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+nav > div > ul > li a {
+  display: block;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  padding-left: 10px;
+  padding-right: 10px;
+  height: 66px;
+  line-height: 66px;
+  text-decoration: none;
+}
+
+nav > div > ul > li a:hover {
+  background-color: #1e5194;
+}
+
+li.actual-page {
+  font-weight: bold;
+  background-color: black;
+}
+
+.main-menu{
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,.5);
+  position: relative;
+  z-index: 1;
+}
+
+ul {
+  font-size: 15px;
+  line-height: 20px;
+  white-space: normal;
+  margin: 0px;
+  padding-top: 0px;
+  padding-bottom: 10px;
+}
+
+ol {
+  font-size: 15px;
+  line-height: 20px;
+  white-space: normal;
+  margin: 0px;
+  padding-top: 0px;
+  padding-bottom: 10px;
+}
+
+
+
+
+
+
+
+/* - - - - - - Les Images - - - - - - */
+.little-logo {
+  height: 60px;
+  padding-bottom: 30px;
+}
+
+.toparrow {
+  justify-content: center;
+  height: 50px;
+  padding-top: 30px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.leftarrow {
+  vertical-align: middle;
+  height: 30px;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+
+
+
+
+
+/* - - - - - - Les Conteneurs - - - - - - */
+.greybox {
+  margin-top: 10px;
+  border-top: 2px solid #999999;
+  border-bottom: 2px solid #999999;
+  background: #e6e6e6;
+  display: flex;
+  flex-basis: 200px;
+  justify-content: center;
+}
+
+.greyboxfortable {
+  background: #e6e6e6;
+}
+.center {
+  justify-content: center;
+}
+td {
+  padding: 5px;
+}
+
+.people {
+  flex: 1 1 0px;
+  text-align: center;
+}
+
+
+
+
+
+
+/* - - - - - - - Paramètres Généraux - - - - - - */
+
+body {
+  background: #f2f2f2;
+  margin: 0px;
+  font-family: "Roboto", sans-serif;
+}
+
+header {
+  background: #ffffff;
+}
+
+main {
+  background: #f2f2f2;
+  width: 700px;
+  margin:auto;
+}
+
+footer {
+  border-top: 3px solid #999999;
+  color: #999999;
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  text-align: center;
+  margin-top: 50px;
+  padding-bottom: 30px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* - - - - - - Pages connectées - - - - - - */
+
+.login-page {
+  width: 500px;
+  padding: 8% 0 0;
+  margin: auto;
+}
+.form {
+  position: relative;
+  z-index: 1;
+  background: #FFFFFF;
+  max-width: 360px;
+  margin: 0 auto 100px;
+  padding: 45px;
+  text-align: center;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+}
+.form input {
+  outline: 0;
+  background: #f2f2f2;
+  width: 100%;
+  border: 0;
+  margin: 0 0 15px;
+  padding: 15px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+.form input[type=submit] {
+  font-family: "Roboto", sans-serif;
+  text-transform: uppercase;
+  outline: 0;
+  background: #2769c0;
+  width: 100%;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.form input[type=submit]:hover,.form input[type=submit]:active,.form input[type=submit]:focus {
+  background: #1e5194;
+}
+
+.formcontact {
+  padding-bottom: 30px;
+  padding-top: 20px;
+}
+.formcontact input[type=text], textarea {
+  outline: 0;
+  background: #FFFFFF;
+  width: 100%;
+  border: 0;
+  margin: 0 0 15px;
+  padding: 15px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+.formcontact input[type=submit] {
+  text-transform: uppercase;
+  outline: 0;
+  background: #2769c0;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.formcontact input[type=submit]:hover,.form input[type=submit]:active,.form input[type=submit]:focus {
+  background: #1e5194;
+}
+
+.backbox {
+  background: #bfbfbf;
+}
+.linkback:hover {
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+.backbox input[type=submit] {
+  font-family: "Roboto", sans-serif;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  outline: 0;
+  border: 0;
+  background: #bfbfbf;
+  font-size: 15px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.backbox input[type=submit]:hover,.backbox input[type=submit]:active,.backbox input[type=submit]:focus {
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+.link:hover {
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+select {
+  background: #FFFFFF;
+  padding: 5px;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+  display: inline-block;
+}
+select:focus,select:hover {
+    background: #ccebff;
+}
+
+.fileinput input[type=submit] {
+  text-transform: uppercase;
+  outline: 0;
+  background: #2769c0;
+  border: 0;
+  padding: 15px;
+  color: #FFFFFF;
+  font-size: 14px;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.fileinput input[type=submit]:hover,.fileinput input[type=submit]:active,.fileinput input[type=submit]:focus {
+  background: #1e5194;
+}
