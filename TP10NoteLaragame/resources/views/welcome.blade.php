@@ -16,6 +16,46 @@
 
 @section('main-content')
   @parent
+    <div class="container">
+
+        <div class="container-onglets">
+          <div class="onglets active" data-anim="1">Destination</div>
+          <div class="onglets" data-anim="2">Voyages</div>
+          <div class="onglets" data-anim="3">Tarifs</div>
+        </div>
+
+      </div>
+    <div class="contenu activeContenu" data-anim="1">
+        <h3>Lorem ipsum dolor sit amet. 1</h3>
+        <hr>
+        <p>vrneavfvbfbvfeh ove aoiroiea jnrvoe aiovre n ranoiv noan ova nrvn an eraior
+           vnreonaoi ro aro oivrn eo ovr enaoinvr ean viore anovr ea n rad2deg virea vrneavfvbfbvfeh 
+            jreap jprveapreap nvprnepin prea pr aenvrea pv nren nvrepain pr nap var
+            p rea pvrneanivon mnvifrena vnfomnevnroea novinreioa virenaoi.
+        </p>
+      </div>
+
+      <div class="contenu activeContenu" data-anim="2">
+        <h3>Lorem ipsum dolor sit amet. 2</h3>
+        <hr>
+        <p>vrneavfvbfbvfeh ove aoiroiea jnrvoe aiovre n ranoiv noan ova nrvn an eraior
+           vnreonaoi ro aro oivrn eo ovr enaoinvr ean viore anovr ea n rad2deg virea vrneavfvbfbvfeh 
+            jreap jprveapreap nvprnepin prea pr aenvrea pv nren nvrepain pr nap var
+            p rea pvrneanivon mnvifrena vnfomnevnroea novinreioa virenaoi.
+        </p>
+      </div>
+
+      <div class="contenu activeContenu" data-anim="3">
+        <h3>Lorem ipsum dolor sit amet. 3</h3>
+        <hr>
+        <p>vrneavfvbfbvfeh ove aoiroiea jnrvoe aiovre n ranoiv noan ova nrvn an eraior
+           vnreonaoi ro aro oivrn eo ovr enaoinvr ean viore anovr ea n rad2deg virea vrneavfvbfbvfeh 
+            jreap jprveapreap nvprnepin prea pr aenvrea pv nren nvrepain pr nap var
+            p rea pvrneanivon mnvifrena vnfomnevnroea novinreioa virenaoi.
+        </p>
+      </div>
+    </div>
+
     <table class="center">
       <tr class="greyboxfortable">
         <td><p><a href="ue1" class="link">UE 1 : Microbiologie des infections associées aux soins</a></p></td>
@@ -49,47 +89,6 @@
       </tr>
     </table>
     <?php if(session()->has('admin')) : ?>
-
-      <div class="container">
-
-        <div class="container-onglets">
-          <div class="onglets active" data-anim="1">Destination</div>
-          <div class="onglets" data-anim="2">Voyages</div>
-          <div class="onglets" data-anim="3">Tarifs</div>
-        </div>
-
-      </div>
-
-      <div class="contenu activeContenu" data-anim="1">
-        <h3>Lorem ipsum dolor sit amet. 1</h3>
-        <hr>
-        <p>vrneavfvbfbvfeh ove aoiroiea jnrvoe aiovre n ranoiv noan ova nrvn an eraior
-           vnreonaoi ro aro oivrn eo ovr enaoinvr ean viore anovr ea n rad2deg virea vrneavfvbfbvfeh 
-            jreap jprveapreap nvprnepin prea pr aenvrea pv nren nvrepain pr nap var
-            p rea pvrneanivon mnvifrena vnfomnevnroea novinreioa virenaoi.
-        </p>
-      </div>
-
-      <div class="contenu activeContenu" data-anim="2">
-        <h3>Lorem ipsum dolor sit amet. 2</h3>
-        <hr>
-        <p>vrneavfvbfbvfeh ove aoiroiea jnrvoe aiovre n ranoiv noan ova nrvn an eraior
-           vnreonaoi ro aro oivrn eo ovr enaoinvr ean viore anovr ea n rad2deg virea vrneavfvbfbvfeh 
-            jreap jprveapreap nvprnepin prea pr aenvrea pv nren nvrepain pr nap var
-            p rea pvrneanivon mnvifrena vnfomnevnroea novinreioa virenaoi.
-        </p>
-      </div>
-
-      <div class="contenu activeContenu" data-anim="3">
-        <h3>Lorem ipsum dolor sit amet. 3</h3>
-        <hr>
-        <p>vrneavfvbfbvfeh ove aoiroiea jnrvoe aiovre n ranoiv noan ova nrvn an eraior
-           vnreonaoi ro aro oivrn eo ovr enaoinvr ean viore anovr ea n rad2deg virea vrneavfvbfbvfeh 
-            jreap jprveapreap nvprnepin prea pr aenvrea pv nren nvrepain pr nap var
-            p rea pvrneanivon mnvifrena vnfomnevnroea novinreioa virenaoi.
-        </p>
-      </div>
-
       <h4>Ajouter un cours ou un annale</h4>
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addfile" method="post">
