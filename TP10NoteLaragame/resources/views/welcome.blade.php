@@ -49,6 +49,8 @@
       </tr>
     </table>
     <?php if(session()->has('admin')) : ?>
+      <h4>Panneau de gestion des cours, des annales et des mémoires</h4>
+      @include('shared.message')
       <div class="container">
 
         <div class="container-onglets">
@@ -130,7 +132,6 @@
                 </ul>
                 <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
                 <input class="formcontact" value="Supprimer" type="submit">
-                @include('shared.message')
               </form>
             </div>
         </div>
