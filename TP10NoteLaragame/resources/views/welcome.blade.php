@@ -60,6 +60,7 @@
             <div class="onglets active" data-anim="1">Ajout cours / annale</div>
             <div class="onglets" data-anim="2">Ajout mémoire</div>
             <div class="onglets" data-anim="3">Suppression fichier</div>
+            <div class="onglets" data-anim="4">Utilisateurs</div>
         </div>
 
         <div class="contenu activeContenu" data-anim="1">
@@ -113,6 +114,34 @@
 
         <div class="contenu" data-anim="3">
             <h4>Supprimer un fichier</h4>
+            <hr>
+            <div class="fileinput">
+              <form action='deletefiles' method='post'>
+              @csrf
+                <ul>
+                  <?php
+                    $files = App\Files::get();
+                    foreach ($files as $file) : ?>
+                      <li>
+                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
+                      </li>
+                  <?php endforeach; ?>
+                  <?php
+                    $videos = App\Videos::get();
+                    foreach ($videos as $video) : ?>
+                      <li>
+                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') '. $video->name.'</label></br>' ?>
+                      </li>
+                  <?php endforeach; ?>
+                </ul>
+                <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+                <input class="formcontact" value="Supprimer" type="submit">
+              </form>
+            </div>
+        </div>
+
+        <div class="contenu" data-anim="4">
+            <h4>Gestion des utilisateurs</h4>
             <hr>
             <div class="fileinput">
               <form action='deletefiles' method='post'>
