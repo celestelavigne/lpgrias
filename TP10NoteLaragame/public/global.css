@@ -1,6 +1,47 @@
 @import url('https://fonts.googleapis.com/css?family=Roboto:300');
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap');
 
+
+
+
+
+
+
+/* - - - - - - - Paramètres Généraux - - - - - - */
+
+body {
+  background: #f2f2f2;
+  margin: 0px;
+  font-family: "Roboto", sans-serif;
+}
+
+header {
+  background: #ffffff;
+}
+
+main {
+  background: #f2f2f2;
+  width: 900px;
+  margin:auto;
+}
+
+footer {
+  border-top: 3px solid #999999;
+  color: #999999;
+  font-family: 'Lato', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  text-align: center;
+  margin-top: 50px;
+  padding-bottom: 30px;
+}
+
+
+
+
+
+
+
 /* - - - - - - Les Titres - - - - - - */
 h1 {
   font-family: 'Lato', sans-serif;
@@ -238,44 +279,11 @@ td {
 
 
 
-/* - - - - - - - Paramètres Généraux - - - - - - */
-
-body {
-  background: #f2f2f2;
-  margin: 0px;
-  font-family: "Roboto", sans-serif;
-}
-
-header {
-  background: #ffffff;
-}
-
-main {
-  background: #f2f2f2;
-  width: 700px;
-  margin:auto;
-}
-
-footer {
-  border-top: 3px solid #999999;
-  color: #999999;
-  font-family: 'Lato', sans-serif;
-  font-weight: 500;
-  font-size: 15px;
-  text-align: center;
-  margin-top: 50px;
-  padding-bottom: 30px;
-}
-
-
-
-
-
 /* - - - - - - Onglets - - - - - - */
 
 .container {
   margin-top: 20px;
-  width: 700px;
+  width: 900px;
   height: 570px;
   background: #f1f1f1;
   border-radius: 2px;
@@ -295,7 +303,7 @@ footer {
   justify-content: center;
   align-items: center;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 900;
   cursor: pointer;
 }
 .onglets:not(:nth-child(3)) {
