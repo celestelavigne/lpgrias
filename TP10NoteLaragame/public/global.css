@@ -298,7 +298,7 @@ td {
   box-shadow: 0 0 10px rgba(0,0,0,0.5);
 }
 .onglets {
-  width: 33%;
+  width: 300px;
   display: flex;
   justify-content: center;
   align-items: center;
