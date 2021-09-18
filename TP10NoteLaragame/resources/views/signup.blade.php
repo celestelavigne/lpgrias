@@ -15,18 +15,20 @@
     <li><a href="contact">Contact</a></li>
 @endsection
 
+@section('title-content','Cours et Annales')
+
 @section('main-content')
   @parent
     <div class="login-page">
       <div class="form">
         <form action="adduser" method="post">
           @csrf
-          <h3>Signup into LP GRIAS :</h3>
-          <label for="name"><input id="name" type="text" name="name" placeholder="name"></label>
-          <label for="password"><input id="password" type="password" name="password" placeholder="password"></label>
-          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="password again"></label>
+          <p class="alertinfo"><b>Inscrivez-vous et obtenez un accès à la section privée Cours et Annales</b></p>
+          <label for="name"><input id="name" type="text" name="name" placeholder="Identifiant"></label>
+          <label for="password"><input id="password" type="password" name="password" placeholder="Mot de passe"></label>
+          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmer le mot de passe"></label>
           <input value="create" type="submit">
-          <p>You have an account ? <a href="admin/welcome">Signin here !</a></p>
+          <p>Vous avez un compte ? <u><a href="admin/welcome">Connectez-vous ici !</a></u></p>
           @include('shared.message')
         </form>
       </div>
