@@ -51,7 +51,7 @@
       </table>
     </div>
     
-    <?php if(session()->has('admin')) : ?>
+    <?php if(session('role') === 'professor') : ?>
       <h4>Panneau de gestion cours, annales et mémoires</h4>
       @include('shared.message')
       <div class="container">

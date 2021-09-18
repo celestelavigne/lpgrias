@@ -264,10 +264,9 @@ class UserController extends Controller
 
     $request->session()->forget('message');
 
-    $admin=$login->admin;
-    if($admin == 1){
-      session(['admin' => $admin]);
-    }
+    //Envoi des variables à travers la session()
+    $role=$login->role;
+    session(['role' => $role]);
     session(['name' => $name]);
     return redirect('admin/welcome');
   }
