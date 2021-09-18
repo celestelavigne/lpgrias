@@ -43,13 +43,13 @@
 
       })
 
-      const onglets = document.querySelectorAll('.ongletsfour');
-      const contenu = document.querySelectorAll('.contenu')
-      let index = 0;
+      const ongletsfour = document.querySelectorAll('.ongletsfour');
+      const contenufour = document.querySelectorAll('.contenu')
+      let indexfour = 0;
 
       console.log('executing js script of celeste here..');
 
-      onglets.forEach(onglet => {
+      ongletsfour.forEach(onglet => {
 
         console.log('executing forEach..');
           onglet.addEventListener('click', () => {
@@ -60,23 +60,23 @@
                   onglet.classList.add('active');
               }
 
-              index = onglet.getAttribute('data-anim');
-              console.log(index);
+              indexfour = onglet.getAttribute('data-anim');
+              console.log(indexfour);
               
-              for(i = 0; i < onglets.length; i++) {
+              for(i = 0; i < ongletsfour.length; i++) {
 
-                  if(onglets[i].getAttribute('data-anim') != index) {
-                      onglets[i].classList.remove('active');
+                  if(ongletsfour[i].getAttribute('data-anim') != indexfour) {
+                    ongletsfour[i].classList.remove('active');
                   }
 
               }
 
-              for(j = 0; j < contenu.length; j++){
+              for(j = 0; j < contenufour.length; j++){
 
-                  if(contenu[j].getAttribute('data-anim') == index) {
-                      contenu[j].classList.add('activeContenu');
+                  if(contenufour[j].getAttribute('data-anim') == indexfour) {
+                    contenufour[j].classList.add('activeContenu');
                   } else {
-                      contenu[j].classList.remove('activeContenu');
+                    contenufour[j].classList.remove('activeContenu');
                   }
                   
 
