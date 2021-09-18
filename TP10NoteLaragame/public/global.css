@@ -310,6 +310,19 @@ td {
   border-right: 1px solid #333;
 }
 
+.ongletsfour {
+  width: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.ongletsfour:not(:nth-child(3)) {
+  border-right: 1px solid #333;
+}
+
 .contenu {
   padding-left: 20px;
   padding-bottom: 20px;

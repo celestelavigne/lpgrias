@@ -151,10 +151,10 @@
       <div class="container">
 
         <div class="container-onglets">
-            <div class="onglets active" data-anim="1">Ajout cours / annale</div>
-            <div class="onglets" data-anim="2">Ajout mémoire</div>
-            <div class="onglets" data-anim="3">Suppression fichier</div>
-            <div class="onglets" data-anim="4">Utilisateurs</div>
+            <div class="ongletsfour active" data-anim="1">Ajout cours / annale</div>
+            <div class="ongletsfour" data-anim="2">Ajout mémoire</div>
+            <div class="ongletsfour" data-anim="3">Suppression fichier</div>
+            <div class="ongletsfour" data-anim="4">Utilisateurs</div>
         </div>
 
         <div class="contenu activeContenu" data-anim="1">
