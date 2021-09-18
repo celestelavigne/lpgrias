@@ -27,7 +27,7 @@
           <label for="name"><input id="name" type="text" name="name" placeholder="Identifiant"></label>
           <label for="password"><input id="password" type="password" name="password" placeholder="Mot de passe"></label>
           <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmer le mot de passe"></label>
-          <input value="create" type="submit">
+          <input value="Inscription" type="submit">
           <p>Vous avez un compte ? <u><a href="admin/welcome">Connectez-vous ici !</a></u></p>
           @include('shared.message')
         </form>
