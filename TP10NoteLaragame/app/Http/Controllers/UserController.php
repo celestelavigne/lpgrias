@@ -266,6 +266,9 @@ class UserController extends Controller
 
     //Envoi des variables à travers la session()
     $role=$login->role;
+    if($role === 'public'){
+      session(['message' => "Veuillez patienter jusqu'à la mise à jour de votre rôle par un administrateur afin de devenir élève ou professeur."])
+    }
     session(['role' => $role]);
     session(['name' => $name]);
     return redirect('admin/welcome');
