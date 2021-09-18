@@ -268,8 +268,6 @@ class UserController extends Controller
     $role=$login->role;
     if($role === 'public'){
       session(['message' => "Veuillez patienter jusqu'à la mise à jour de votre rôle par un administrateur afin de devenir élève ou professeur."]);
-    } else {
-      session(['message' => "Elève ou professeur."]);
     }
     session(['role' => $role]);
     session(['name' => $name]);
