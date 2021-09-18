@@ -319,7 +319,7 @@ td {
   font-weight: 900;
   cursor: pointer;
 }
-.ongletsfour:not(:nth-child(3)) {
+.ongletsfour:not(:nth-child(4)) {
   border-right: 1px solid #333;
 }
 
