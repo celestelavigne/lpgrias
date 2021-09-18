@@ -16,7 +16,6 @@
 
 @section('main-content')
   @parent
-  @include('shared.message')
   <?php if(session('role') === 'public') : ?>
     @include('shared.message')
   <?php else: ?>  
