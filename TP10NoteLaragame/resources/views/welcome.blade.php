@@ -16,6 +16,10 @@
 
 @section('main-content')
   @parent
+  @include('shared.message')
+  <?php if(session('role') === 'public') : ?>
+    @include('shared.message')
+  <?php else: ?>  
     <div class="center">
       <table class="center">
         <tr class="greyboxfortable">
@@ -141,6 +145,7 @@
 
       </div>
     <?php endif; ?>
+  <?php endif; ?>
 @endsection
 
 @section('footer-scripts')
