@@ -248,7 +248,7 @@
                       <li>
                         <?php if($user->role != 'admin') : ?>
                           <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
-                          <label for="user"> <b>'.$user->name.'</b> <select name="roles-'.$user->name'" id="role-select">
+                          <label for="user"> <b>'.$user->name.'</b> <select name="roles'.$user->name.' id="role-select">
                               <option value="" disabled selected hidden>'.$user->role.'</option>
                               <option value="public">public</option>
                               <option value="élève">élève</option>
