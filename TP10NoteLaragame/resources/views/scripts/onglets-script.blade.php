@@ -3,11 +3,8 @@
       const contenu = document.querySelectorAll('.contenu')
       let index = 0;
 
-      console.log('executing js script of celeste here..');
-
       onglets.forEach(onglet => {
 
-        console.log('executing forEach..');
           onglet.addEventListener('click', () => {
 
               if(onglet.classList.contains('active')){
@@ -86,4 +83,7 @@
           })
 
       })
+
+      document.getElementById("role-select").options.namedItem(<?php $user->role; ?>);
+
 </script>
