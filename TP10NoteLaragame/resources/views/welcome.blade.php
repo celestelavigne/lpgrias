@@ -122,14 +122,14 @@
               @csrf
                 <ul>
                   <?php
-                    $files = App\Files::where('name', session('name'))->get();
+                    $files = App\Files::where('poster', session('name'))->get();
                     foreach ($files as $file) : ?>
                       <li>
                           <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
                       </li>
                   <?php endforeach; ?>
                   <?php
-                    $videos = App\Videos::where('name', session('name'))->get();
+                    $videos = App\Videos::where('poster', session('name'))->get();
                     foreach ($videos as $video) : ?>
                       <li>
                           <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') '. $video->name.'</label></br>' ?>
