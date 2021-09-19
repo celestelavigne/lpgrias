@@ -78,7 +78,7 @@
                   <label for="annales">Annales</label></br></br>
                   <label><b>Unité d'enseignement *</b></label></br>
                   <select name="ues" id="ue-select">
-                      <option value="" disabled selected>-- Aucune UE sélectionnée --</option>
+                      <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
                       <option value="ue1">UE 1</option>
                       <option value="ue2">UE 2</option>
                       <option value="ue3">UE 3</option>
@@ -170,7 +170,7 @@
                   <label for="annales">Annales</label></br></br>
                   <label><b>Unité d'enseignement *</b></label></br>
                   <select name="ues" id="ue-select">
-                      <option value="" disabled selected>-- Aucune UE sélectionnée --</option>
+                      <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
                       <option value="ue1">UE 1</option>
                       <option value="ue2">UE 2</option>
                       <option value="ue3">UE 3</option>
@@ -249,7 +249,7 @@
                         <?php if($user->role != 'admin') : ?>
                           <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
                           <label for="user"> <b>'.$user->name.'</b> <select name="roles" id="role-select">
-                              <option value="" disabled selected>'.$user->role.'</option>
+                              <option value="" disabled selected hidden>'.$user->role.'</option>
                               <option value="public">public</option>
                               <option value="élève">élève</option>
                               <option value="professeur">professeur</option>
