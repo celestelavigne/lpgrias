@@ -84,6 +84,6 @@
 
       })
 
-      document.getElementById("role-select").options.namedItem(<?php $user->role; ?>);
+      console.log(document.getElementById("role-select").options.namedItem(<?php $user->role; ?>));
 
 </script>
