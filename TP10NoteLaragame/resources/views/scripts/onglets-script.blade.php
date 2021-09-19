@@ -44,11 +44,7 @@
       const contenufour = document.querySelectorAll('.contenu')
       let indexfour = 0;
 
-      console.log('executing js script of celeste here..');
-
       ongletsfour.forEach(onglet => {
-
-        console.log('executing forEach..');
           onglet.addEventListener('click', () => {
 
               if(onglet.classList.contains('active')){
@@ -83,7 +79,5 @@
           })
 
       })
-
-      console.log(document.getElementById("role-select").options.namedItem(<?php $user->role; ?>));
 
 </script>
