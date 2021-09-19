@@ -54,7 +54,7 @@
       </table>
     </div>
     
-    <?php if(session('role') === 'professor') : ?>
+    <?php if(session('role') === 'professeur') : ?>
       <h4>Panneau de gestion cours, annales et mémoires</h4>
       @include('shared.message')
       <div class="container">
@@ -242,7 +242,7 @@
               @csrf
                 <ul>
                   <?php
-                    $users = App\UserEloquent::get();
+                    $users = App\UserEloquent::all();
                     echo "<script>console.log('Users: ".$users."');</script>";
                     foreach ($users as $user) : ?>
                       <li>
@@ -251,8 +251,8 @@
                           <label for="user"> <b>'.$user->name.'</b> <select name="roles" id="role-select">
                               <option value="">'.$user->role.'</option>
                               <option value="public">public</option>
-                              <option value="student">élève</option>
-                              <option value="professor">professeur</option>
+                              <option value="élève">élève</option>
+                              <option value="professeur">professeur</option>
                             </select>
                           </label></br>' ?>
                         <?php endif; ?>
