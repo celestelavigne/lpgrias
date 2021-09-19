@@ -272,7 +272,7 @@ class UserController extends Controller
     session(['role' => $role]);
     session(['name' => $name]);
     return redirect('admin/welcome');
-  }
+ }
 
    /**
   * Execute the adduser function
@@ -317,7 +317,7 @@ class UserController extends Controller
    * @param  \Illuminate\Http\Request  $request
    * @return \Illuminate\Http\Response
    */
-   public function changepassword( Request $request ){
+  public function changepassword( Request $request ){
       //Vérifie l'utilisation des variables password :
       if (!$request->has(['password', 'passwordConfirm'])) {
         session(['message' => 'Veuillez remplir toutes les cases.']);
@@ -344,15 +344,15 @@ class UserController extends Controller
       }
       // Si tout est ok, on retourne sur welcome
       return redirect('admin/welcome')->with('message',"Mot de passe changé avec succès.");
-    }
+  }
 
-    /**
-     * Execute the deleteuser function
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-     public function deleteuser( Request $request ){
+  /**
+  * Execute the deleteuser function
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function deleteuser( Request $request ){
        // On détruit l'utilisateur de la BDD
         UserEloquent::destroy($request->session()->get('name'));
 
@@ -411,5 +411,50 @@ class UserController extends Controller
          }
 
          return redirect('contact')->with('message','Votre mail a bien été envoyé.');
-       }
+  }
+
+  /**
+  * Met à jour la BDD des utilisateurs
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function updateUserDatabase( Request $request ){
+    $users=$request->input('users');
+    if(empty($users)){
+      session(['message' => "Aucun utilisateur n'a été selectionné."]);
+      return redirect('admin/welcome');
+    }
+
+    if(!empty($users)){
+      foreach($users as $user){
+        //Récupération du rôle selectionné
+        $roleOfUser=$request->input('roles-'.$user);
+        if(empty($roleOfUser)){
+          session(['message' => "Aucun rôle n'a été selectionné pour l'utilisateur : ".$user]);
+          return redirect('admin/welcome');
+        }
+
+        //Récupération de la BDD
+        try{
+          $utilisateur=UserEloquent::where('name',$user)->first();
+        }
+        catch (\Illuminate\Database\QueryException $e) {
+            return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être récupéré pour mise à jour !");
+        }
+
+        //Mise à jour dans la BDD
+        try{
+          $utilisateur->role = $roleOfUser;
+          $utilisateur->save();
+        }
+        catch (\Illuminate\Database\QueryException $e) {
+            return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être mis à jour !");
+        }
+      }
+    }
+
+    session(['message' => 'Utilisateur(s) mis à jour avec succès!']);
+    return redirect('admin/welcome');
+  }
 }
