@@ -242,7 +242,7 @@
               @csrf
                 <ul>
                   <?php
-                    $users = App\UserEloquent::whereNotIn('role', 'admin')->get();
+                    $users = App\UserEloquent::whereNotIn('role', ['admin'])->get();
                     echo "<script>console.log('Users: ".$users."');</script>";
                     foreach ($users as $user) : ?>
                       <li>
