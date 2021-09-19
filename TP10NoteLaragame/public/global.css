@@ -327,6 +327,7 @@ td {
   padding-left: 20px;
   padding-bottom: 20px;
   position: absolute;
+  z-index: 0;
   opacity: 0;
 }
 .contenu hr {
@@ -347,6 +348,7 @@ td {
 
 .activeContenu {
   animation: fade 0.5s forwards;
+  z-index: 3;
 }
 @keyframes fade {
   from {
