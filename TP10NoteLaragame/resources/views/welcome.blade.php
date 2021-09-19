@@ -246,7 +246,7 @@
                     console.log($users)
                     foreach ($users as $user) : ?>
                       <li>
-                        <?php if(session('role') != 'admin') : ?>
+                        <?php if($user->role != 'admin') : ?>
                           <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
                           <label for="user"> <b>'.$user->name.'</b> <select name="roles" id="role-select">
                               <option value="">'.$user->role.'</option>
