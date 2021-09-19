@@ -243,7 +243,7 @@
                 <ul>
                   <?php
                     $users = App\UserEloquent::get();
-                    echo console.log("Users: ".$users);
+                    echo "<script>console.log('Users: ".$users."');</script>";
                     foreach ($users as $user) : ?>
                       <li>
                         <?php if($user->role != 'admin') : ?>
