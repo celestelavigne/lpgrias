@@ -125,14 +125,14 @@
                     $files = App\Files::where('poster', session('name'))->get();
                     foreach ($files as $file) : ?>
                       <li>
-                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
+                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') <b>'. $file->name.'</b></label></br>' ?>
                       </li>
                   <?php endforeach; ?>
                   <?php
                     $videos = App\Videos::where('poster', session('name'))->get();
                     foreach ($videos as $video) : ?>
                       <li>
-                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') '. $video->name.'</label></br>' ?>
+                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') <b>'. $video->name.'</b></label></br>' ?>
                       </li>
                   <?php endforeach; ?>
                 </ul>
@@ -217,14 +217,14 @@
                     $files = App\Files::get();
                     foreach ($files as $file) : ?>
                       <li>
-                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
+                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') <b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
                       </li>
                   <?php endforeach; ?>
                   <?php
                     $videos = App\Videos::get();
                     foreach ($videos as $video) : ?>
                       <li>
-                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') '. $video->name.'</label></br>' ?>
+                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') <b>'. $video->name.'</b> posté par <i>'. $video->poster .'</i></label></br>' ?>
                       </li>
                   <?php endforeach; ?>
                 </ul>
@@ -238,26 +238,26 @@
             <h4>Gestion des utilisateurs</h4>
             <hr>
             <div class="fileinput">
-              <form action='deletefiles' method='post'>
+              <form action='updateUserDatabase' method='post'>
               @csrf
                 <ul>
                   <?php
-                    $files = App\Files::get();
-                    foreach ($files as $file) : ?>
+                    $users = App\UserEloquent::get();
+                    foreach ($users as $user) : ?>
                       <li>
-                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') '. $file->name.'</label></br>' ?>
-                      </li>
-                  <?php endforeach; ?>
-                  <?php
-                    $videos = App\Videos::get();
-                    foreach ($videos as $video) : ?>
-                      <li>
-                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') '. $video->name.'</label></br>' ?>
+                          <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
+                          <label for="user"> <b>'.$user->name.'</b> <select name="roles" id="role-select">
+                              <option value="">'.$user->role.'</option>
+                              <option value="public">public</option>
+                              <option value="student">élève</option>
+                              <option value="professor">professeur</option>
+                            </select>
+                          </label></br>' ?>
                       </li>
                   <?php endforeach; ?>
                 </ul>
-                <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
-                <input class="formcontact" value="Supprimer" type="submit">
+                <p><i>* Cocher au moins un utilisateur pour pouvoir mettre à jour la base de données.</i></p>
+                <input class="formcontact" value="Mettre à jour" type="submit">
               </form>
             </div>
         </div>
