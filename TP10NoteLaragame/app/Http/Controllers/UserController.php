@@ -429,7 +429,7 @@ class UserController extends Controller
     if(!empty($users)){
       foreach($users as $user){
         //Récupération du rôle selectionné
-        $roleOfUser=$request->input('roles-'.$user);
+        $roleOfUser=$request->input('roles'.$user);
         if(empty($roleOfUser)){
           session(['message' => "Aucun rôle n'a été selectionné pour l'utilisateur : ".$user]);
           return redirect('admin/welcome');
