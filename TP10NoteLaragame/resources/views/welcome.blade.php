@@ -243,8 +243,10 @@
                 <ul>
                   <?php
                     $users = App\UserEloquent::get();
+                    console.log($users)
                     foreach ($users as $user) : ?>
                       <li>
+                        <?php if(session('role') != 'admin') : ?>
                           <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
                           <label for="user"> <b>'.$user->name.'</b> <select name="roles" id="role-select">
                               <option value="">'.$user->role.'</option>
@@ -253,6 +255,7 @@
                               <option value="professor">professeur</option>
                             </select>
                           </label></br>' ?>
+                        <?php endif; ?>
                       </li>
                   <?php endforeach; ?>
                 </ul>
