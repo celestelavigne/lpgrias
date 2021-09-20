@@ -420,16 +420,16 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function updateUserDatabase( Request $request ){
-    $users=$request->input('users');
-    if(empty($users)){
+    $names=$request->input('users');
+    if(empty($names)){
       session(['message' => "Aucun utilisateur n'a été selectionné."]);
       return redirect('admin/welcome');
     }
 
-    if(!empty($users)){
-      foreach($users as $user){
+    if(!empty($names)){
+      foreach($names as $name){
         //Récupération du rôle selectionné
-        $roleOfUser=$request->input('roles'.$user);
+        $roleOfUser=$request->input('roles'.$name);
         if(empty($roleOfUser)){
           session(['message' => "Aucun rôle n'a été selectionné pour l'utilisateur : ".$user]);
           return redirect('admin/welcome');
@@ -437,7 +437,7 @@ class UserController extends Controller
 
         //Récupération de la BDD
         try{
-          $utilisateur=UserEloquent::where('name',$user)->first();
+          $utilisateur=UserEloquent::where('name',$name)->first();
         }
         catch (\Illuminate\Database\QueryException $e) {
             return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être récupéré pour mise à jour !");
