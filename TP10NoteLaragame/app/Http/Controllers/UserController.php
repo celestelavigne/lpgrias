@@ -443,13 +443,24 @@ class UserController extends Controller
             return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être récupéré pour mise à jour !");
         }
 
-        //Mise à jour dans la BDD
-        try{
-          $utilisateur->role = $roleOfUser;
-          $utilisateur->save();
-        }
-        catch (\Illuminate\Database\QueryException $e) {
-            return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être mis à jour !");
+        if($roleOfUser === "deleted"){
+          //Suppression   dans la BDD
+          try{
+            $utilisateur->role = $roleOfUser;
+            $utilisateur->delete();
+          }
+          catch (\Illuminate\Database\QueryException $e) {
+              return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être supprimé !");
+          }
+        } else {
+          //Mise à jour dans la BDD
+          try{
+            $utilisateur->role = $roleOfUser;
+            $utilisateur->save();
+          }
+          catch (\Illuminate\Database\QueryException $e) {
+              return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être mis à jour !");
+          }
         }
       }
     }

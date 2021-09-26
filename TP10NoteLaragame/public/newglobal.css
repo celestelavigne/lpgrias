@@ -480,6 +480,9 @@ select {
 select:focus,select:hover {
     background: #ccebff;
 }
+option.darkred{
+  color: darkred;
+}
 
 .fileinput input[type=submit] {
   text-transform: uppercase;

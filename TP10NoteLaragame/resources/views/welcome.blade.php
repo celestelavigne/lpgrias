@@ -246,13 +246,23 @@
                     echo "<script>console.log('Users: ".$users."');</script>";
                     foreach ($users as $user) : ?>
                       <li>
-                        <?php if($user->role != 'admin') : ?>
+                        <?php if($user->role === 'public') : ?>
                           <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
                           <label for="user"> <b>'.$user->name.'</b> <select name="roles'.$user->name.'" id="role-select">
                               <option value="" disabled selected hidden>'.$user->role.'</option>
                               <option value="public">public</option>
                               <option value="élève">élève</option>
                               <option value="professeur">professeur</option>
+                            </select>
+                          </label></br>' ?>
+                        <?php else: ?>  
+                          <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
+                          <label for="user"> <b>'.$user->name.'</b> <select name="roles'.$user->name.'" id="role-select">
+                              <option value="" disabled selected hidden>'.$user->role.'</option>
+                              <option value="public">public</option>
+                              <option value="élève">élève</option>
+                              <option value="professeur">professeur</option>
+                              <option class="darkred" value="deleted">Supprimer l\'utilisateur</option>
                             </select>
                           </label></br>' ?>
                         <?php endif; ?>
