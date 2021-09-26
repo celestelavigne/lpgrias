@@ -253,6 +253,7 @@
                               <option value="public">public</option>
                               <option value="élève">élève</option>
                               <option value="professeur">professeur</option>
+                              <option class="darkred" value="deleted">Supprimer l\'utilisateur</option>
                             </select>
                           </label></br>' ?>
                         <?php else: ?>  
