@@ -14,7 +14,6 @@
               }
 
               index = onglet.getAttribute('data-anim');
-              console.log(index);
               
               for(i = 0; i < onglets.length; i++) {
 
@@ -54,7 +53,6 @@
               }
 
               indexfour = onglet.getAttribute('data-anim');
-              console.log(indexfour);
               
               for(i = 0; i < ongletsfour.length; i++) {
 
@@ -88,11 +86,13 @@
                 $('form').ajaxForm({
                     beforeSend: function() {
                         var percentVal = '0%';
+                        document.getElementById("progress").style.display = "none"; 
                         bar.width(percentVal)
                         percent.html(percentVal);
                     },
                     uploadProgress: function(event, position, total, percentComplete) {
                         var percentVal = percentComplete + '%';
+                        document.getElementById("progress").style.display = "block"; 
                         bar.width(percentVal)
                         percent.html(percentVal);
                     },
