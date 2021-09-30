@@ -85,6 +85,7 @@
 
                 $('form').ajaxForm({
                     beforeSend: function() {
+                        var percentVal = ' ';
                         bar.width(percentVal)
                         percent.html(percentVal);
                     },
