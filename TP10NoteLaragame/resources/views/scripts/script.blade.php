@@ -86,13 +86,11 @@
                 $('form').ajaxForm({
                     beforeSend: function() {
                         var percentVal = '0%';
-                        document.getElementById("progress").style.display = "none"; 
                         bar.width(percentVal)
                         percent.html(percentVal);
                     },
                     uploadProgress: function(event, position, total, percentComplete) {
                         var percentVal = percentComplete + '%';
-                        document.getElementById("progress").style.display = "block"; 
                         bar.width(percentVal)
                         percent.html(percentVal);
                     },
