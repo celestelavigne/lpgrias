@@ -94,7 +94,12 @@
                   <label><b>Ou cours vidéo *</b></label></br>
                   <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
                   <input type="text" name="video" placeholder="Lien vers le cours video"></br>
-                  <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p>
+                  <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p></br>
+                  <div class="progress">
+                      <div class="bar"></div >
+                      <div class="percent">0%</div >
+                  </div>
+                  </br>
                   <input class="formcontact" value="Importer" type="submit">
               </form>
             </div>
@@ -108,7 +113,12 @@
                 @csrf
                   </br><label><b>Fichier *</b></label></br>
                   <input class="custom-file-input" type="file" name="fichier"/></br>
-                  <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p>
+                  <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p></br>
+                  <div class="progress">
+                      <div class="bar"></div >
+                      <div class="percent">0%</div >
+                  </div>
+                  </br>
                   <input class="formcontact" value="Importer" type="submit">
               </form>
             </div>
@@ -186,7 +196,12 @@
                   <label><b>Ou cours vidéo *</b></label></br>
                   <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
                   <input type="text" name="video" placeholder="Lien vers le cours video"></br>
-                  <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p>
+                  <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p></br>
+                  <div class="progress">
+                      <div class="bar"></div >
+                      <div class="percent">0%</div >
+                  </div>
+                  </br>
                   <input class="formcontact" value="Importer" type="submit">
               </form>
             </div>
@@ -200,12 +215,12 @@
                 @csrf
                   </br><label><b>Fichier *</b></label></br>
                   <input class="custom-file-input" type="file" name="fichier"/></br>
+                  <p><i>* Champs obligatoires à saisir pour importer le mémoire.</i></p></br>
                   <div class="progress">
                       <div class="bar"></div >
                       <div class="percent">0%</div >
                   </div>
                   </br>
-                  <p><i>* Champs obligatoires à saisir pour importer le mémoire.</i></p>
                   <input class="formcontact" value="Importer" type="submit">
               </form>
             </div>
