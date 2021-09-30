@@ -204,7 +204,8 @@
                       <div class="bar"></div >
                       <div class="percent">0%</div >
                   </div>
-                  <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p>
+                  </br>
+                  <p><i>* Champs obligatoires à saisir pour importer le mémoire.</i></p>
                   <input class="formcontact" value="Importer" type="submit">
               </form>
             </div>
