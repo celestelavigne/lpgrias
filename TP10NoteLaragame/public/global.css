@@ -463,6 +463,22 @@ td {
   font-weight: bold;
 }
 
+.progress { 
+  position:relative; 
+  width:100%; 
+}
+.bar {
+  background-color: #00ff00; 
+  width:0%; 
+  height:20px; 
+}
+.percent { 
+  position:absolute; 
+  display:inline-block; 
+  left:50%; 
+  color: #040608;
+}
+
 .link:hover {
   text-decoration: underline !important;
   font-weight: bold !important;

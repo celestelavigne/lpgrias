@@ -38,6 +38,7 @@
 
     <footer>
 			<p>Service de Formation Continue - 21, rue du Maréchal Lefebvre - 67100 Strasbourg - Fax : 03 68 85 49 29</p>
+      <p>Copyright © 2021 Céleste Lavigne</p>
 		</footer>
   </body>
 </html>

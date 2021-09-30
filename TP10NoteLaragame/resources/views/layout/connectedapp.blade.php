@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="../newglobal.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.js"></script>
     <title>@yield('title-page')</title>
   </head>
   <body>
@@ -50,6 +52,7 @@
 
     <footer>
 			<p>Service de Formation Continue - 21, rue du Maréchal Lefebvre - 67100 Strasbourg - Fax : 03 68 85 49 29</p>
+      <p>Copyright © 2021 Céleste Lavigne</p>
 		</footer>
 
     @yield('footer-scripts')

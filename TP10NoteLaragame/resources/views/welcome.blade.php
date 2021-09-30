@@ -95,6 +95,10 @@
                   <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
                   <input type="text" name="video" placeholder="Lien vers le cours video"></br>
                   <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p>
+                  <div class="progress">
+                      <div class="bar"></div >
+                      <div class="percent">0%</div >
+                  </div>
                   <input class="formcontact" value="Importer" type="submit">
               </form>
             </div>
@@ -282,5 +286,5 @@
 @endsection
 
 @section('footer-scripts')
- @include('scripts.onglets-script')
+ @include('scripts.script')
 @endsection
