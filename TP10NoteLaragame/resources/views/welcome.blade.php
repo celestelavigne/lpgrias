@@ -97,7 +97,6 @@
                   <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p></br>
                   <div class="progress">
                       <div class="bar"></div >
-                      <div class="percent">0%</div >
                   </div>
                   </br>
                   <input class="formcontact" value="Importer" type="submit">
@@ -199,7 +198,7 @@
                   <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p></br>
                   <div class="progress">
                       <div class="bar"></div >
-                      <div class="percent">0%</div >
+                      <div class="percent"></div >
                   </div>
                   </br>
                   <input class="formcontact" value="Importer" type="submit">
@@ -218,7 +217,6 @@
                   <p><i>* Champs obligatoires à saisir pour importer le mémoire.</i></p></br>
                   <div class="progress">
                       <div class="bar"></div >
-                      <div class="percent">0%</div >
                   </div>
                   </br>
                   <input class="formcontact" value="Importer" type="submit">
