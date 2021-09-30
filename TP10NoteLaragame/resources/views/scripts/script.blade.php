@@ -98,7 +98,7 @@
                     },
                     complete: function(xhr) {
                         alert('File Uploaded Successfully');
-                        window.location.href = "/welcome";
+                        window.location.href = "welcome";
                     }
                 });
             }); 
