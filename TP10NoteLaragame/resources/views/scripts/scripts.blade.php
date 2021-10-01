@@ -3,7 +3,7 @@
       const contenu = document.querySelectorAll('.contenu')
       let index = 0;
 
-      var isOngletsUsable = true;
+      var isOngletsUsable = new Boolean(1);
 
       $(function() {
             $(document).ready(function() {
@@ -17,13 +17,13 @@
                         percent.html(percentVal);
                     },
                     uploadProgress: function(event, position, total, percentComplete) {
-                        isOngletsUsable = false;
+                        isOngletsUsable = new Boolean(0);
                         var percentVal = percentComplete + '%';
                         bar.width(percentVal)
                         percent.html(percentVal);
                     },
                     complete: function(xhr) {
-                        isOngletsUsable = true;
+                        isOngletsUsable = new Boolean(1);
                         window.location.href = "welcome";
                     }
                 });
