@@ -5,6 +5,31 @@
 
       var isOngletsUsable = true;
 
+      $(function() {
+            $(document).ready(function() {
+                var bar = $('.bar');
+                var percent = $('.percent');
+
+                $('form').ajaxForm({
+                    beforeSend: function() {
+                        var percentVal = '0%';
+                        bar.width(percentVal)
+                        percent.html(percentVal);
+                    },
+                    uploadProgress: function(event, position, total, percentComplete) {
+                        isOngletsUsable = false;
+                        var percentVal = percentComplete + '%';
+                        bar.width(percentVal)
+                        percent.html(percentVal);
+                    },
+                    complete: function(xhr) {
+                        isOngletsUsable = true;
+                        window.location.href = "welcome";
+                    }
+                });
+            }); 
+        });
+
       onglets.forEach(onglet => {
             if(isOngletsUsable){
                 onglet.addEventListener('click', () => {
@@ -74,31 +99,6 @@
                     }
                 })
             }
-        });
-
-      $(function() {
-            $(document).ready(function() {
-                var bar = $('.bar');
-                var percent = $('.percent');
-
-                $('form').ajaxForm({
-                    beforeSend: function() {
-                        var percentVal = '0%';
-                        bar.width(percentVal)
-                        percent.html(percentVal);
-                    },
-                    uploadProgress: function(event, position, total, percentComplete) {
-                        isOngletsUsable = false;
-                        var percentVal = percentComplete + '%';
-                        bar.width(percentVal)
-                        percent.html(percentVal);
-                    },
-                    complete: function(xhr) {
-                        isOngletsUsable = true;
-                        window.location.href = "welcome";
-                    }
-                });
-            }); 
         });
 
 </script>
