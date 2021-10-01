@@ -3,8 +3,6 @@
       const contenu = document.querySelectorAll('.contenu')
       let index = 0;
 
-      var isOngletsUsable = new Boolean(1);
-
       $(function() {
             $(document).ready(function() {
                 var bar = $('.bar');
@@ -17,13 +15,11 @@
                         percent.html(percentVal);
                     },
                     uploadProgress: function(event, position, total, percentComplete) {
-                        isOngletsUsable = new Boolean(0);
                         var percentVal = percentComplete + '%';
                         bar.width(percentVal)
                         percent.html(percentVal);
                     },
                     complete: function(xhr) {
-                        isOngletsUsable = new Boolean(1);
                         window.location.href = "welcome";
                     }
                 });
@@ -32,33 +28,31 @@
 
       onglets.forEach(onglet => {
             onglet.addEventListener('click', () => {
-                if(isOngletsUsable){
-                    if(onglet.classList.contains('active')){
-                        return;
+                if(onglet.classList.contains('active')){
+                    return;
+                } else {
+                    onglet.classList.add('active');
+                }
+
+                index = onglet.getAttribute('data-anim');
+                
+                for(i = 0; i < onglets.length; i++) {
+
+                    if(onglets[i].getAttribute('data-anim') != index) {
+                        onglets[i].classList.remove('active');
+                    }
+
+                }
+
+                for(j = 0; j < contenu.length; j++){
+
+                    if(contenu[j].getAttribute('data-anim') == index) {
+                        contenu[j].classList.add('activeContenu');
                     } else {
-                        onglet.classList.add('active');
+                        contenu[j].classList.remove('activeContenu');
                     }
-
-                    index = onglet.getAttribute('data-anim');
                     
-                    for(i = 0; i < onglets.length; i++) {
 
-                        if(onglets[i].getAttribute('data-anim') != index) {
-                            onglets[i].classList.remove('active');
-                        }
-
-                    }
-
-                    for(j = 0; j < contenu.length; j++){
-
-                        if(contenu[j].getAttribute('data-anim') == index) {
-                            contenu[j].classList.add('activeContenu');
-                        } else {
-                            contenu[j].classList.remove('activeContenu');
-                        }
-                        
-
-                    }
                 }
             })
 
@@ -70,33 +64,31 @@
 
       ongletsfour.forEach(onglet => {
             onglet.addEventListener('click', () => {
-                if(isOngletsUsable){
-                    if(onglet.classList.contains('active')){
-                        return;
+                if(onglet.classList.contains('active')){
+                    return;
+                } else {
+                    onglet.classList.add('active');
+                }
+
+                indexfour = onglet.getAttribute('data-anim');
+                
+                for(i = 0; i < ongletsfour.length; i++) {
+
+                    if(ongletsfour[i].getAttribute('data-anim') != indexfour) {
+                        ongletsfour[i].classList.remove('active');
+                    }
+
+                }
+
+                for(j = 0; j < contenufour.length; j++){
+
+                    if(contenufour[j].getAttribute('data-anim') == indexfour) {
+                        contenufour[j].classList.add('activeContenu');
                     } else {
-                        onglet.classList.add('active');
+                        contenufour[j].classList.remove('activeContenu');
                     }
-
-                    indexfour = onglet.getAttribute('data-anim');
                     
-                    for(i = 0; i < ongletsfour.length; i++) {
 
-                        if(ongletsfour[i].getAttribute('data-anim') != indexfour) {
-                            ongletsfour[i].classList.remove('active');
-                        }
-
-                    }
-
-                    for(j = 0; j < contenufour.length; j++){
-
-                        if(contenufour[j].getAttribute('data-anim') == indexfour) {
-                            contenufour[j].classList.add('activeContenu');
-                        } else {
-                            contenufour[j].classList.remove('activeContenu');
-                        }
-                        
-
-                    }
                 }
             })
         });
