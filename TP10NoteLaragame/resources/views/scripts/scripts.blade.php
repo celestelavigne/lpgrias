@@ -31,8 +31,8 @@
         });
 
       onglets.forEach(onglet => {
-            if(isOngletsUsable){
-                onglet.addEventListener('click', () => {
+            onglet.addEventListener('click', () => {
+                if(isOngletsUsable){
                     if(onglet.classList.contains('active')){
                         return;
                     } else {
@@ -59,8 +59,8 @@
                         
 
                     }
-                })
-            }
+                }
+            })
 
         })
 
@@ -69,8 +69,8 @@
       let indexfour = 0;
 
       ongletsfour.forEach(onglet => {
-            if(isOngletsUsable){
-                onglet.addEventListener('click', () => {
+            onglet.addEventListener('click', () => {
+                if(isOngletsUsable){
                     if(onglet.classList.contains('active')){
                         return;
                     } else {
@@ -97,8 +97,8 @@
                         
 
                     }
-                })
-            }
+                }
+            })
         });
 
 </script>
