@@ -302,5 +302,5 @@
 @endsection
 
 @section('footer-scripts')
- @include('scripts.script')
+ @include('scripts.scripts')
 @endsection
