@@ -284,7 +284,7 @@ td {
 .container {
   margin-top: 20px;
   width: 900px;
-  height: 700px;
+  height: 600px;
   background: #f1f1f1;
   border-radius: 2px;
 }
@@ -327,7 +327,7 @@ td {
   padding-left: 20px;
   padding-bottom: 20px;
   width: 900px;
-  height: 600px;
+  height: 530px;
   position: absolute;
   overflow: auto;
   z-index: 0;
