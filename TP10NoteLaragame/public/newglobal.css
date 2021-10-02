@@ -478,7 +478,7 @@ td {
   animation: load 3s normal forwards;
   box-shadow: 0 10px 40px -10px #fff;
   border-radius: 100px;
-  background: #00ff00;
+  background: #00C000;
   height: 30px;
   width: 0;
 }
@@ -493,7 +493,7 @@ td {
   animation: load 3s normal forwards;
   box-shadow: 0 10px 40px -10px #fff;
   border-radius: 100px;
-  background: #00ff00;
+  background: #00C000;
   height: 30px;
   width: 0;
 }
