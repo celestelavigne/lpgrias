@@ -26,6 +26,29 @@
             }); 
         });
 
+        $(function() {
+            $(document).ready(function() {
+                var bar = $('.barsecond');
+                var percent = $('.percentsecond');
+
+                $('form').ajaxForm({
+                    beforeSend: function() {
+                        var percentVal = '0%';
+                        bar.width(percentVal)
+                        percent.html(percentVal);
+                    },
+                    uploadProgress: function(event, position, total, percentComplete) {
+                        var percentVal = percentComplete + '%';
+                        bar.width(percentVal)
+                        percent.html(percentVal);
+                    },
+                    complete: function(xhr) {
+                        window.location.href = "welcome";
+                    }
+                });
+            }); 
+        });
+
       onglets.forEach(onglet => {
             onglet.addEventListener('click', () => {
                 if(onglet.classList.contains('active')){

@@ -115,8 +115,8 @@
                   <input class="custom-file-input" type="file" name="fichier"/></br>
                   <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p></br>
                   <div class="progress">
-                      <div class="bar"></div >
-                      <div class="percent"></div >
+                      <div class="barsecond"></div >
+                      <div class="percentsecond"></div >
                   </div>
                   </br>
                   <input class="formcontact" value="Importer" type="submit">
@@ -217,8 +217,8 @@
                   <input class="custom-file-input" type="file" name="fichier"/></br>
                   <p><i>* Champs obligatoires à saisir pour importer le mémoire.</i></p></br>
                   <div class="progress">
-                      <div class="bar"></div >
-                      <div class="percent"></div >
+                      <div class="barsecond"></div >
+                      <div class="percentsecond"></div >
                   </div>
                   </br>
                   <input class="formcontact" value="Importer" type="submit">
@@ -302,5 +302,5 @@
 @endsection
 
 @section('footer-scripts')
- @include('scripts.scripts')
+ @include('scripts.script')
 @endsection
