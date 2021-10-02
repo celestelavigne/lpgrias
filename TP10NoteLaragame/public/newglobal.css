@@ -492,21 +492,6 @@ td {
   color: #040608;
 }
 
-.barsecond {
-  animation: load 3s normal forwards;
-  box-shadow: 0 10px 40px -10px #fff;
-  border-radius: 100px;
-  background: #00C000;
-  height: 30px;
-  width: 0;
-}
-.percentsecond { 
-  position:absolute; 
-  display:inline-block; 
-  left:50%; 
-  color: #040608;
-}
-
 .link:hover {
   text-decoration: underline !important;
   font-weight: bold !important;
