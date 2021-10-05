@@ -2,8 +2,8 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <link rel="shortcut icon" type="image/x-icon" href="https://w31.skyoblique.fr/image/microbe.ico">
-    <link rel="icon" type="image/png" href="https://w31.skyoblique.fr/image/microbe.png">
+    <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
+    <link rel="icon" type="image/png" href="../image/microbe.png">
     <link rel="stylesheet" href="../newglobal.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.js"></script>

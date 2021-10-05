@@ -2,8 +2,8 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <link rel="shortcut icon" type="image/x-icon" href="https://w31.skyoblique.fr/image/microbe.ico">
-    <link rel="icon" type="image/png" href="https://w31.skyoblique.fr/image/microbe.png">
+    <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
+    <link rel="icon" type="image/png" href="../image/microbe.png">
     <link rel="stylesheet" href="../newglobal.css">
     <title>@yield('title-page')</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
