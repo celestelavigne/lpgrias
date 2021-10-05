@@ -2,7 +2,8 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
-    <link rel="stylesheet" href="../newglobal.css">
+    <link rel="stylesheet" href="https://w31.skyoblique.fr/image/microbe.png">
+    <link rel="shortcut icon" href="{{{ asset('img/favicon.png') }}}">
     <title>@yield('title-page')</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   </head>
