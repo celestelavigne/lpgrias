@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="../newglobal.css">
-    <link rel="icon" href="https://w31.skyoblique.fr/image/microbe.png" sizes="16x16" type="image/png">
+    <link rel="shortcut icon" href="https://w31.skyoblique.fr/image/microbe.ico">
     <title>@yield('title-page')</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   </head>

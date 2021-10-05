@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <link rel="stylesheet" href="../newglobal.css">
-    <link rel="icon" href="https://w31.skyoblique.fr/image/microbe.png" sizes="16x16" type="image/png">
+    <link rel="shortcut icon" href="https://w31.skyoblique.fr/image/microbe.ico">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.js"></script>
     <title>@yield('title-page')</title>
