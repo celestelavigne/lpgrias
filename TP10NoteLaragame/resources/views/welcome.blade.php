@@ -7,7 +7,7 @@
     <div class="backbox">
       <form action="signout" method="post">
         @csrf
-        <label><img class="leftarrow" src="https://w31.skyoblique.fr/image/leftarrow.png" alt="Back arrow"><input value="Déconnexion" type="submit"></label>
+        <label><img class="leftarrow" src="../image/leftarrow.png" alt="Back arrow"><input value="Déconnexion" type="submit"></label>
       </form>
     </div>
 @endsection
