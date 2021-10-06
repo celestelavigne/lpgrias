@@ -49,7 +49,7 @@
       @section('main-content')
       @show
 
-      <a href="#top"><img class="toparrow" src="https://w31.skyoblique.fr/image/toparrow.png" alt="Back to top arrow"></a>
+      <a href="#top"><img class="toparrow" src="../image/toparrow.png" alt="Back to top arrow"></a>
     </main>
 
     <footer>

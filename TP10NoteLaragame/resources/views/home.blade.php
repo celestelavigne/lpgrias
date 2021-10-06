@@ -19,7 +19,7 @@
 
 @section('main-content')
   @parent
-    <img class="little-logo" src="https://w31.skyoblique.fr/image/formationcontinue.png" alt="Formation Continue">
+    <img class="little-logo" src="../image/formationcontinue.png" alt="Formation Continue">
     <p>Le service d’Hygiène hospitalière et de Médecine préventive des Hôpitaux Universitaires de Strasbourg
        a établi depuis de longues années un partenariat avec le Service de Formation continue (SFC)
        de l’Université de Strasbourg (Université Louis Pasteur Strasbourg, avant 2009).</p>
