@@ -40,7 +40,7 @@
           <td><p><a href="ue6" class="link">UE 6 : Communication et management de projets</a></p></td>
         </tr>
         <tr class="greyboxfortable">
-          <td><p><a href="ue7" class="link" class="link">UE 7 : Responsabilité médicale en matière d’infection associée aux soins</a></p></td>
+          <td><p><a href="ue7" class="link">UE 7 : Responsabilité médicale en matière d’infection associée aux soins</a></p></td>
         </tr>
         <tr>
           <td><p><a href="ue8" class="link">UE 8 : Qualité et gestion des risques dans les établissements de santé</a></p></td>
@@ -79,15 +79,15 @@
                   <label><b>Unité d'enseignement *</b></label></br>
                   <select name="ues" id="ue-select">
                       <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
-                      <option value="ue1">UE 1</option>
-                      <option value="ue2">UE 2</option>
-                      <option value="ue3">UE 3</option>
-                      <option value="ue4">UE 4</option>
-                      <option value="ue5">UE 5</option>
-                      <option value="ue6">UE 6</option>
-                      <option value="ue7">UE 7</option>
-                      <option value="ue8">UE 8</option>
-                      <option value="ue9">UE 9</option>
+                      <option value="ue1">UE 1 : Microbiologie des infections associées aux soins</option>
+                      <option value="ue2">UE 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque</option>
+                      <option value="ue3">UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</option>
+                      <option value="ue4">UE 4 : Prévention des infections associées aux soins</option>
+                      <option value="ue5">UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers</option>
+                      <option value="ue6">UE 6 : Communication et management de projets</option>
+                      <option value="ue7">UE 7 : Responsabilité médicale en matière d’infection associée aux soins</option>
+                      <option value="ue8">UE 8 : Qualité et gestion des risques dans les établissements de santé</option>
+                      <option value="ue9">UE 9 : Pédagogie, informatique et anglais médical</option>
                   </select></br></br>
                   <label><b>Fichier *</b></label></br>
                   <input class="custom-file-input" type="file" name="fichier"/></br></br>
@@ -180,16 +180,16 @@
                   <label for="annales">Annales</label></br></br>
                   <label><b>Unité d'enseignement *</b></label></br>
                   <select name="ues" id="ue-select">
-                      <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
-                      <option value="ue1">UE 1</option>
-                      <option value="ue2">UE 2</option>
-                      <option value="ue3">UE 3</option>
-                      <option value="ue4">UE 4</option>
-                      <option value="ue5">UE 5</option>
-                      <option value="ue6">UE 6</option>
-                      <option value="ue7">UE 7</option>
-                      <option value="ue8">UE 8</option>
-                      <option value="ue9">UE 9</option>
+                  <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
+                      <option value="ue1">UE 1 : Microbiologie des infections associées aux soins</option>
+                      <option value="ue2">UE 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque</option>
+                      <option value="ue3">UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</option>
+                      <option value="ue4">UE 4 : Prévention des infections associées aux soins</option>
+                      <option value="ue5">UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers</option>
+                      <option value="ue6">UE 6 : Communication et management de projets</option>
+                      <option value="ue7">UE 7 : Responsabilité médicale en matière d’infection associée aux soins</option>
+                      <option value="ue8">UE 8 : Qualité et gestion des risques dans les établissements de santé</option>
+                      <option value="ue9">UE 9 : Pédagogie, informatique et anglais médical</option>
                   </select></br></br>
                   <label><b>Fichier *</b></label></br>
                   <input class="custom-file-input" type="file" name="fichier"/></br></br>
