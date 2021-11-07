@@ -94,7 +94,7 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addmemoire( Request $request ){
-    //error_log("\n Enter the addMemoire Function");
+    error_log("\n Enter the addMemoire Function");
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
