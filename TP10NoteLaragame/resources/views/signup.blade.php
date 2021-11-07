@@ -23,7 +23,11 @@
       <div class="form">
         <form action="adduser" method="post">
           @csrf
-          <p class="alertinfo"><b>Inscrivez-vous et obtenez un accès à la section privée Cours et Annales</b></p>
+          <p class="alertinfo">Inscrivez-vous et obtenez un accès à la section privée Cours et Annales. 
+            </br> <b>Pour cela, veuillez utiliser ce modèle pour créer votre login : 
+            </br> DUPONT_Pierre </b> 
+            </br> <i>Accents, espaces et caractères spéciaux sont à éviter</i>
+          </p>
           <label for="name"><input id="name" type="text" name="name" placeholder="Identifiant"></label>
           <label for="password"><input id="password" type="password" name="password" placeholder="Mot de passe"></label>
           <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmer le mot de passe"></label>
