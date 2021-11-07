@@ -122,7 +122,7 @@ class FileController extends Controller
     catch (\Illuminate\Database\QueryException $e) {
         return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
     }
-    
+
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
     return redirect('admin/welcome');
 
@@ -136,7 +136,7 @@ class FileController extends Controller
     }
 
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/welcome');
+    return redirect('admin/welcome');*/
   }
 
   /**
