@@ -138,13 +138,13 @@ class FileController extends Controller
     error_log("addMemoire: File name: " . $name . " is going to be uploaded on IK");
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
-      error_log("addMemoire: File name: " . $name . " is not uploaded on IK");
+      error_log("addMemoire: File name: " . $name . " is not uploaded on IK: " . $ok);
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       return redirect('admin/welcome');
     }
 
     
-    error_log("addMemoire: File name: " . $name . " is uploaded on IK");
+    error_log("addMemoire: File name: " . $name . " is uploaded on IK: " . $ok);
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
     return redirect('admin/welcome');
   }
