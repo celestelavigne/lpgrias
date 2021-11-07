@@ -16,11 +16,9 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addfile( Request $request ){
-    echo "<script>console.log('Debug addFile Cours');</script>"
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
-        echo "<script>console.log('addFile Cours: File name is " . $name . "');</script>"
     }
 
 
@@ -35,21 +33,31 @@ class FileController extends Controller
       return redirect('admin/welcome');
     }
 
-    
-    echo "<script>console.log('addFile Cours: all File data received " . $name . "');</script>"
-
     if (!isset($video,$videoname)) {
       $video=null;
       $videoname=null;
+    }
+    else{
+      $videos = new Videos;
+      $videos->name = $videoname;
+      $videos->link = $video;
+      $videos->type = $type;
+      $videos->ue = $ue;
+      $videos->poster = $poster;
+
+      try {
+          // On crée le fichier dans la BDD
+          $videos->save();
+      }
+      catch (\Illuminate\Database\QueryException $e) {
+          return redirect('admin/welcome')->with('message','Ce nom de video est déjà utilisé.');
+      }
     }
 
     if($name==null && $video==null){
       session(['message' => 'Veuillez renseigner toutes les données.']);
       return redirect('admin/welcome');
     }
-
-    
-    echo "<script>console.log('addFile Cours: File " . $name . " is going to be created in DB');</script>"
 
     //On crée le fichier
     $file = new Files;
@@ -61,10 +69,8 @@ class FileController extends Controller
     try {
         // On crée le fichier dans la BDD
         $file->save();
-        echo "<script>console.log('addFile Cours: File " . $name . " has been added in DB');</script>"
     }
     catch (\Illuminate\Database\QueryException $e) {
-      echo "<script>console.log('addFile Cours: File " . $name . " cant be saved in DB');</script>"
         return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
@@ -74,11 +80,9 @@ class FileController extends Controller
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      echo "<script>console.log('addFile Cours: File " . $name . " cant be saved on IK');</script>"
       return redirect('admin/welcome');
     }
 
-    echo "<script>console.log('addFile Cours: File " . $name . " everthing got well');</script>"
     session(['message' => 'Le fichier / La vidéo a été téléchargé avec succès.']);
     return redirect('admin/welcome');
   }
@@ -90,11 +94,9 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addmemoire( Request $request ){
-    echo "<script>console.log('Debug addFile Memoire');</script>"
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
-        echo "<script>console.log('addFile Memoire: File name is " . $name . "');</script>"
     }
     
     $type='memoires';
@@ -106,8 +108,6 @@ class FileController extends Controller
       return redirect('admin/welcome');
     }
 
-    echo "<script>console.log('addFile Memoire: all File data received " . $name . "');</script>"
-    echo "<script>console.log('addFile Memoire: File " . $name . " is going to be created in DB');</script>"
     //On crée le fichier
     $file = new Files;
     $file->name = $name;
@@ -118,10 +118,8 @@ class FileController extends Controller
     try {
         // On crée le fichier dans la BDD
         $file->save();
-        echo "<script>console.log('addFile Memoire: File " . $name . " has been added in DB');</script>"
     }
     catch (\Illuminate\Database\QueryException $e) {
-        echo "<script>console.log('addFile Memoire: File " . $name . " cant be saved in DB');</script>"
         return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
@@ -131,11 +129,9 @@ class FileController extends Controller
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      echo "<script>console.log('addFile Memoire: File " . $name . " cant be saved on IK');</script>"
       return redirect('admin/welcome');
     }
 
-    echo "<script>console.log('addFile Memoire: File " . $name . " everthing got well');</script>"
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
     return redirect('admin/welcome');
   }
