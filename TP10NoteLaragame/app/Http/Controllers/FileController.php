@@ -98,7 +98,7 @@ class FileController extends Controller
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
-        //error_log("\n addMemoire: File name: " . $name);
+        error_log("\n addMemoire: File name: " . $name);
     }
     
     $type='memoires';
