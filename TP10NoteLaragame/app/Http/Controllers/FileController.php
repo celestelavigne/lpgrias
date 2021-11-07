@@ -127,7 +127,7 @@ class FileController extends Controller
         error_log("addMemoire: File name: " . $name . " was correctly uploaded in DB");
     }
     catch (\Illuminate\Database\QueryException $e) {
-        error_log("addMemoire: File name: " . $name . " cant be uploaded to DB");
+        error_log("addMemoire: File name: " . $name . " cant be uploaded to DB: " . $e);
         return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
