@@ -107,11 +107,11 @@ class FileController extends Controller
 
     if (!isset($name, $type, $ue, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
-      //error_log("\n addMemoire: File name: " . $name . " cant get all data");
+      error_log("\n addMemoire: File name: " . $name . " cant get all data");
       return redirect('admin/welcome');
-    } //else {
-      //error_log("\n addMemoire: File name: " . $name . " all data were get");
-    //}
+    }
+
+    error_log("\n addMemoire: File name: " . $name . " all data were get");
 
     //On crée le fichier
     $file = new Files;
