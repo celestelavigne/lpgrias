@@ -94,9 +94,11 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addmemoire( Request $request ){
+    error_log("Enter the addMemoire Function");
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
+        error_log("addMemoire: File name: " . $name);
     }
     
     $type='memoires';
@@ -105,7 +107,10 @@ class FileController extends Controller
 
     if (!isset($name, $type, $ue, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
+      error_log("addMemoire: File name: " . $name . " cant get all data");
       return redirect('admin/welcome');
+    } else {
+      error_log("addMemoire: File name: " . $name . " all data were get");
     }
 
     //On crée le fichier
@@ -114,29 +119,34 @@ class FileController extends Controller
     $file->type = $type;
     $file->ue = $ue;
     $file->poster = $poster;
+    error_log("addMemoire: File name: " . $name . " file instance created");
 
     try {
         // On crée le fichier dans la BDD
         $file->save();
+        error_log("addMemoire: File name: " . $name . " was correctly uploaded in DB");
     }
     catch (\Illuminate\Database\QueryException $e) {
+        error_log("addMemoire: File name: " . $name . " cant be uploaded to DB");
         return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
-    session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/welcome');
-
     // Ajout du fichier sur Infomaniak
-    /*$destination=$type.'/'.$ue.'/';
+    $destination=$type.'/'.$ue.'/';
 
+    
+    error_log("addMemoire: File name: " . $name . " is going to be uploaded on IK");
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
+      error_log("addMemoire: File name: " . $name . " is not uploaded on IK");
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       return redirect('admin/welcome');
     }
 
+    
+    error_log("addMemoire: File name: " . $name . " is uploaded on IK");
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/welcome');*/
+    return redirect('admin/welcome');
   }
 
   /**
