@@ -80,7 +80,7 @@ class FileController extends Controller
 
     echo "<script>console.log('addFile Cours: File " . $name . " everthing got well');</script>"
     session(['message' => 'Le fichier / La vidéo a été téléchargé avec succès.']);
-    return redirect('admin/welcome');
+    //return redirect('admin/welcome');
   }
 
   /**
@@ -137,7 +137,7 @@ class FileController extends Controller
 
     echo "<script>console.log('addFile Memoire: File " . $name . " everthing got well');</script>"
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/welcome');
+    //return redirect('admin/welcome');
   }
 
   /**
