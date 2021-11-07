@@ -75,7 +75,7 @@ class FileController extends Controller
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       echo "<script>console.log('addFile Cours: File " . $name . " cant be saved on IK');</script>"
-      return redirect('admin/welcome');
+      //return redirect('admin/welcome');
     }
 
     echo "<script>console.log('addFile Cours: File " . $name . " everthing got well');</script>"
@@ -132,7 +132,7 @@ class FileController extends Controller
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
       echo "<script>console.log('addFile Memoire: File " . $name . " cant be saved on IK');</script>"
-      return redirect('admin/welcome');
+      //return redirect('admin/welcome');
     }
 
     echo "<script>console.log('addFile Memoire: File " . $name . " everthing got well');</script>"
