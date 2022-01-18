@@ -24,8 +24,8 @@
         <form action="authenticate" method="post">
           @csrf
           <p class="alertinfo"><b>Accès réservé aux enseignants et aux étudiants</b></p>
-          <label for="name"><input id="name" value="{{ old('name') }}" type="text" name="name" placeholder="Identifiant"></label>
-          <label for="password"><input id="password" value="{{ old('password') }}" type="password" name="password" placeholder="Mot de passe"></label>
+          <label for="name"><input id="name" value="{{ old('name') }}" type="text" name="name" placeholder="Identifiant" onkeydown="if(event.keyCode==32) return false;"></label>
+          <label for="password"><input id="password" value="{{ old('password') }}" type="password" name="password" placeholder="Mot de passe" onkeydown="if(event.keyCode==32) return false;"></label>
           <input value="Connexion" type="submit">
           <p>Vous n'avez pas de compte ? <u><a href="signup">Inscrivez-vous !</a></u></p>
           @include('shared.message')

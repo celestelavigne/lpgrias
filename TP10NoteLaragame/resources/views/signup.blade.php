@@ -27,9 +27,9 @@
             </br></br> <b style="font-size: 20px;"> DUPONT_Pierre </b> 
             </br></br> <i style="color: #ff0000;">Accents, espaces et caractères spéciaux sont à éviter</i>
           </p>
-          <label for="name"><input id="name" type="text" name="name" placeholder="Identifiant"></label>
-          <label for="password"><input id="password" type="password" name="password" placeholder="Mot de passe"></label>
-          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmer le mot de passe"></label>
+          <label for="name"><input id="name" type="text" name="name" placeholder="Identifiant" onkeydown="if(event.keyCode==32) return false;"></label>
+          <label for="password"><input id="password" type="password" name="password" placeholder="Mot de passe" onkeydown="if(event.keyCode==32) return false;"></label>
+          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmer le mot de passe" onkeydown="if(event.keyCode==32) return false;"></label>
           <input value="Inscription" type="submit">
           <p>Vous avez un compte ? <u><a href="admin/welcome">Connectez-vous ici !</a></u></p>
           @include('shared.message')
