@@ -24,7 +24,7 @@
         <form action="adduser" method="post">
           @csrf
           <p class="alertinfo">Inscrivez-vous et obtenez un accès à la section privée Cours et Annales. Pour cela, veuillez utiliser ce modèle pour créer votre login : 
-            </br></br> <b> DUPONT_Pierre </b> 
+            </br></br> <b style="font-size: 15px;"> DUPONT_Pierre </b> 
             </br></br> <i style="color: #ff0000;">Accents, espaces et caractères spéciaux sont à éviter</i>
           </p>
           <label for="name"><input id="name" type="text" name="name" placeholder="Identifiant"></label>
