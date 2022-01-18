@@ -25,7 +25,7 @@
           @csrf
           <p class="alertinfo">Inscrivez-vous et obtenez un accès à la section privée Cours et Annales. Pour cela, veuillez utiliser ce modèle pour créer votre login : 
             </br></br> <b> DUPONT_Pierre </b> 
-            </br></br> <i>Accents, espaces et caractères spéciaux sont à éviter</i>
+            </br></br> <i style="color: #ff0000;">Accents, espaces et caractères spéciaux sont à éviter</i>
           </p>
           <label for="name"><input id="name" type="text" name="name" placeholder="Identifiant"></label>
           <label for="password"><input id="password" type="password" name="password" placeholder="Mot de passe"></label>
