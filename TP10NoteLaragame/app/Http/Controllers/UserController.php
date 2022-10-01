@@ -384,7 +384,7 @@ class UserController extends Controller
            return redirect('contact');
          }
 
-         $secretKey = "6LfNXzEcAAAAAPviCXZTV-NSQ4rLIIxG18xgm110";
+         $secretKey = "6Lc3pkciAAAAAO8PWNHAKB5m4LY9Rr4aL-jfIiYs";
          $ip = $_SERVER['REMOTE_ADDR'];
          // post request to server
          $url = 'https://www.google.com/recaptcha/api/siteverify?secret=' . urlencode($secretKey) .  '&response=' . urlencode($captcha);
