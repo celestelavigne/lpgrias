@@ -401,7 +401,7 @@ class UserController extends Controller
            'Reply-To' => $email,
            'X-Mailer' => 'PHP/' . phpversion()
          );
-         $to='jacques.debruges57820@gmail.com';
+         $to='contactpcigrias@gmail.com';
 
          try{
            mail($to, $sujet, $content, $headers);
