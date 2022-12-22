@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
     <link rel="icon" type="image/png" href="../image/microbe.png">
-    <link rel="stylesheet" href="../newglobal.css">
+    <link rel="stylesheet" href="../global1.css">
     <title>@yield('title-page')</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   </head>
@@ -18,11 +18,9 @@
       </div>
 
       <nav role="navigation">
-          <div class="main-menu">
-            <ul>
-              @section('main-menu')
-              @show
-            </ul>
+        <div class="navbar">
+            @section('main-menu')
+            @show
           </div>
        </nav>
     </header>

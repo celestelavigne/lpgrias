@@ -4,15 +4,20 @@
 
 @section('main-menu')
   @parent
-      <li><a href="home">Accueil</a></li>
-      <li><a href="infospratiques">Informations pratiques</a></li>
-      <li><a href="descriptiongrias">Description générale de la licence pro. GRIAS</a></li>
-      <li><a href="accompagnementetudiants">Dispositif d'accompagnement des étudiants</a></li>
-      <li class="actual-page"><a href="amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
-      <li><a href="unitesenseignements">Unités d'enseignements</a></li>
-      <li><a href="enseignants">Equipe enseignante</a></li>
-      <li><a href="admin/welcome">Cours et annales</a></li>
-      <li><a href="contact">Contact</a></li>
+    <a href="home">Accueil</a>
+      <div class="dropdown">
+        <button class="dropbtn">La Licence Professionnelle GRIAS</button>
+        <div class="dropdown-content">
+          <a href="infospratiques">Informations pratiques</a>
+          <a href="descriptiongrias">Description générale de la licence pro. GRIAS</a>
+          <a href="accompagnementetudiants">Dispositif d'accompagnement des étudiants</a>
+          <a href="amenagementspedagogiques" class="actual-page">Dispositif d'aménagements pédagogiques</a>
+          <a href="unitesenseignements">Unités d'enseignements</a>
+          <a href="enseignants">Equipe enseignante</a>
+        </div>  
+      </div>
+    <a href="admin/welcome">Cours et annales</a>
+    <a href="contact">Contact</a>
 @endsection
 
 @section('title-content',"Dispositif d'aménagements pédagogiques")

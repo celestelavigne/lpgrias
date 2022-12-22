@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
     <link rel="icon" type="image/png" href="../image/microbe.png">
-    <link rel="stylesheet" href="../newglobal.css">
+    <link rel="stylesheet" href="../global1.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.js"></script>
     <title>@yield('title-page')</title>
@@ -19,19 +19,22 @@
       </div>
 
       <nav role="navigation">
-          <div class="main-menu">
-            <ul>
-              <li><a href="../home">Accueil</a></li>
-              <li><a href="../infospratiques">Informations pratiques</a></li>
-              <li><a href="../descriptiongrias">Description générale de la licence pro. GRIAS</a></li>
-              <li><a href="../accompagnementetudiants">Dispositif d'accompagnement des étudiants</a></li>
-              <li><a href="../amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
-              <li><a href="../unitesenseignements">Unités d'enseignements</a></li>
-              <li><a href="../enseignants">Equipe enseignante</a></li>
-              <li class="actual-page"><a href="welcome">Cours et annales</a></li>
-              <li><a href="../contact">Contact</a></li>
-            </ul>
-          </div>
+        <div class="navbar">
+          <a href="../home">Accueil</a>
+            <div class="dropdown">
+              <button class="dropbtn">La Licence Professionnelle GRIAS</button>
+              <div class="dropdown-content">
+                <a href="../infospratiques">Informations pratiques</a>
+                <a href="../descriptiongrias">Description générale de la licence pro. GRIAS</a>
+                <a href="../accompagnementetudiants">Dispositif d'accompagnement des étudiants</a>
+                <a href="../amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a>
+                <a href="../unitesenseignements">Unités d'enseignements</a>
+                <a href="../enseignants">Equipe enseignante</a>
+              </div>  
+            </div>
+          <a href="welcome" class="actual-page">Cours et annales</a>
+          <a href="../contact">Contact</a>
+        </div>
        </nav>
     </header>
 
