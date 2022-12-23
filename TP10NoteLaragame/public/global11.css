@@ -291,7 +291,7 @@ p {
 input[type=submit] {
   padding: 15px;
   border-radius: 5px;
-  background: #2769c0;
+  background: #2769c0 !important;
   text-transform: uppercase;
   outline: 0;
   border: 0;
