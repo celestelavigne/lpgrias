@@ -303,7 +303,7 @@ input[type=submit] {
   cursor: pointer;
 }
 input[type=submit]:hover,input[type=submit]:active,input[type=submit]:focus {
-  background: #1e5194;
+  background: #1e5194 !important;
 }
 
 
