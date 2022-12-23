@@ -14,7 +14,7 @@
 
       <div class="topTitlePage" style="background-image: url(../image/bgvirusvert.jpg);">
         <div>
-            <h1><a class="topTitlePageA" href="home">Licence professionnelle</a></h1>
+            <h1><a class="topTitlePageA" href="../home">Licence professionnelle</a></h1>
             <h2>Gestion du risque infectieux associé aux soins (GRIAS)</h2>
         </div>
         <p>
