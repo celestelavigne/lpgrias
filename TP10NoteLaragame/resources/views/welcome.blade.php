@@ -2,6 +2,13 @@
 
 @section('title-page','Cours et annales')
 
+@section('breadcrum')
+  @parent
+    <a class="actualBreadcrum" href="welcome">
+      Cours et annales
+    </a>
+@endsection
+
 @section('back')
   @parent
     <div class="backbox">

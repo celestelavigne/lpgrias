@@ -2,6 +2,11 @@
 
 @section('title-page','Cours et Annales')
 
+@section('breadcrum')
+  @parent
+    <a href="home">Accueil</a> / <a class="actualBreadcrum" href="admin/welcome">Cours et annales</a>
+@endsection
+
 @section('main-menu')
   @parent
     <a href="home">Accueil</a>

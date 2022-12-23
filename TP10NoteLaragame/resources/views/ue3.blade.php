@@ -2,6 +2,14 @@
 
 @section('title-page','UE 3')
 
+@section('breadcrum')
+  @parent
+    <a href="welcome">Cours et annales</a> / 
+    <a class="actualBreadcrum" href="ue3">
+      UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS
+    </a>
+@endsection
+
 @section('back')
   @parent
     <p class="backbox"><img class="leftarrow" src="../image/leftarrow.png" alt="Back arrow"><a href="welcome" class="linkback">Retour à la liste des cours</a></p>

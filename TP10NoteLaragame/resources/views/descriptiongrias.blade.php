@@ -2,6 +2,11 @@
 
 @section('title-page','Description générale de la licence pro. GRIAS')
 
+@section('breadcrum')
+  @parent
+    <a href="home">Accueil</a> / <a class="actualBreadcrum" href="descriptiongrias">Description générale de la licence pro. GRIAS</a>
+@endsection
+
 @section('main-menu')
   @parent
     <a href="home">Accueil</a>

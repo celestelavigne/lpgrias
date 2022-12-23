@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
     <link rel="icon" type="image/png" href="../image/microbe.png">
-    <link rel="stylesheet" href="../global7.css">
+    <link rel="stylesheet" href="../global8.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.js"></script>
     <title>@yield('title-page')</title>
@@ -18,6 +18,7 @@
             <h2>Gestion du risque infectieux associé aux soins (GRIAS)</h2>
         </div>
         <p>
+          <a href="../home">Accueil</a> / 
           @section('breadcrum')
           @show
         </p>

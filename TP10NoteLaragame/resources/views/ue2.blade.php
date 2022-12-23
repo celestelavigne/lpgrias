@@ -2,6 +2,14 @@
 
 @section('title-page','UE 2')
 
+@section('breadcrum')
+  @parent
+    <a href="welcome">Cours et annales</a> / 
+    <a class="actualBreadcrum" href="ue2">
+      UE 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque
+    </a>
+@endsection
+
 @section('back')
   @parent
     <p class="backbox"><img class="leftarrow" src="../image/leftarrow.png" alt="Back arrow"><a href="welcome" class="linkback">Retour à la liste des cours</a></p>

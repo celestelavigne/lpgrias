@@ -2,6 +2,14 @@
 
 @section('title-page','UE 8')
 
+@section('breadcrum')
+  @parent 
+    <a href="welcome">Cours et annales</a> / 
+    <a class="actualBreadcrum" href="ue8">
+      UE 8 : Qualité et gestion des risques dans les établissements de santé
+    </a>
+@endsection
+
 @section('back')
   @parent
     <p class="backbox"><img class="leftarrow" src="../image/leftarrow.png" alt="Back arrow"><a href="welcome" class="linkback">Retour à la liste des cours</a></p>

@@ -2,6 +2,11 @@
 
 @section('title-page',"Dispositif d'aménagements pédagogiques")
 
+@section('breadcrum')
+  @parent
+    <a href="home">Accueil</a> / <a class="actualBreadcrum" href="amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a>
+@endsection
+
 @section('main-menu')
   @parent
     <a href="home">Accueil</a>

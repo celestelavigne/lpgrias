@@ -2,6 +2,14 @@
 
 @section('title-page','UE 9')
 
+@section('breadcrum')
+  @parent
+    <a href="welcome">Cours et annales</a> / 
+    <a class="actualBreadcrum" href="ue9">
+      UE 9 : Pédagogie, informatique et anglais médical
+    </a>
+@endsection
+
 @section('back')
   @parent
     <p class="backbox"><img class="leftarrow" src="../image/leftarrow.png" alt="Back arrow"><a href="welcome" class="linkback">Retour à la liste des cours</a></p>

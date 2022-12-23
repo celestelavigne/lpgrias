@@ -2,6 +2,11 @@
 
 @section('title-page',"Contact")
 
+@section('breadcrum')
+  @parent
+    <a href="home">Accueil</a> / <a class="actualBreadcrum" href="contact">Contact</a>
+@endsection
+
 @section('main-menu')
   @parent
     <a href="home">Accueil</a>
@@ -27,10 +32,10 @@
   <p class="alertinfo">Cet espace est à votre disposition pour nous contacter, nous faire part de vos remarques ou de vos suggestions ou encore pour obtenir une information.</p>
   <form class="formcontact" action="contactservice" method="post">
     @csrf
-    <label for="nomprenom"><b>Nom et Prénom *</b><input id="nomprenom" type="text" name="nomprenom"></label>
-    <label for="email"><b>E-mail *</b><input id="email" type="text" name="email"></label>
-    <label for="sujet"><b>Sujet *</b><input id="sujet" type="text" name="sujet"></label>
-    <label for="content"><b>Message *</b><textarea id="content" name="content" style="height:200px"></textarea></label>
+    <label for="nomprenom"><input id="nomprenom" type="text" name="nomprenom" placeholder="Nom et Prénom*"></label>
+    <label for="email"><input id="email" type="text" name="email" placeholder="Email*"></label>
+    <label for="sujet"><input id="sujet" type="text" name="sujet" placeholder="Sujet*"></label>
+    <label for="content"><textarea id="content" name="content" style="height:200px" placeholder="Message*"></textarea></label>
     <div class="g-recaptcha" data-sitekey="6Lc3pkciAAAAAH5NrJmroy3VUNu5_gcMt2irljKT"></div>
     <p><i>* Champs obligatoire à saisir pour contacter le service.</i></p>
     <input value="Envoi" type="submit">

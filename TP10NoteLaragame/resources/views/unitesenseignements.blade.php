@@ -2,6 +2,11 @@
 
 @section('title-page',"Unités d'enseignements")
 
+@section('breadcrum')
+  @parent
+    <a href="home">Accueil</a> / <a class="actualBreadcrum" href="unitesenseignements">Unités d'enseignements</a>
+@endsection
+
 @section('main-menu')
   @parent
     <a href="home">Accueil</a>

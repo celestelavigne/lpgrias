@@ -2,6 +2,14 @@
 
 @section('title-page','UE 5')
 
+@section('breadcrum')
+  @parent 
+    <a href="welcome">Cours et annales</a> / 
+    <a class="actualBreadcrum" href="ue5">
+      UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers
+    </a>
+@endsection
+
 @section('back')
   @parent
     <p class="backbox"><img class="leftarrow" src="../image/leftarrow.png" alt="Back arrow"><a href="welcome" class="linkback">Retour à la liste des cours</a></p>
