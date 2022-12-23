@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
     <link rel="icon" type="image/png" href="../image/microbe.png">
-    <link rel="stylesheet" href="../global4.css">
+    <link rel="stylesheet" href="../global5.css">
     <title>@yield('title-page')</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   </head>
@@ -40,8 +40,30 @@
     </main>
 
     <footer>
-			<p>Service de Formation Continue - 21, rue du Maréchal Lefebvre - 67100 Strasbourg - Fax : 03 68 85 49 29</p>
-      <p>Copyright © <span id="spanDate"></span> Céleste Lavigne</p>
+      <div class="footerMenus">
+        <div>
+          <a href="home"><p class="footerLogo">LP GRIAS</a>
+          <div class="footerIconAligment">
+            <p><a class="footerContacter" href="contact">Nous contacter</a></p>
+          </div>
+        </div>
+        <div>
+          <h8>Service de Formation Continue</h8>
+          <div class="footerIconAligment">
+            <img class="footerIcon" src="../image/icoLocation.png" alt="Icon Location">
+            <p style="text-align: left;">21 rue du Maréchal Lefebvre<br>67100 Strasbourg</p>
+          </div>
+          <div class="footerIconAligment">
+            <img class="footerIcon" src="../image/icoFax.png" alt="Icon Fax">
+            <p>03 68 85 49 29</p>
+          </div>  
+        </div>
+      </div>
+      <p>
+        <a style="color: white;" href="plandusite">Plan du site</a> | 
+        <a style="color: white;" href="mentionslegales">Mentions légales</a> | 
+        Copyright © 2022 Céleste Lavigne
+      </p>
 		</footer>
     
     @include('scripts.dateScript')

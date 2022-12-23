@@ -26,14 +26,53 @@ main {
 }
 
 footer {
-  border-top: 3px solid #999999;
-  color: #999999;
+  background: #2E333C;
+  margin-top: 35px;
+  color: white;
   font-family: 'Lato', sans-serif;
   font-weight: 500;
   font-size: 15px;
   text-align: center;
-  margin-top: 50px;
-  padding-bottom: 30px;
+}
+
+.footerMenus{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  padding: 25px;
+}
+
+.footerMenus > div {
+  margin-left: 70px;
+  margin-right: 70px;  
+}
+
+.footerImage {
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+.footerContacter {
+  margin-right: 10px;
+  padding: 7px;
+  border-radius: 5px;
+  background-color: #C70039;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+a.footerContacter:hover,a.footerContacter:active,a.footerContacter:focus {
+  background: #900C3F;
+}
+
+.footerIconAligment {
+  display: flex;
+  align-items: center;
+}
+
+.footerIcon {
+  height: 25px;
+  margin: 5px;
 }
 
 
@@ -72,7 +111,7 @@ footer {
 h1 {
   margin: 0px;
   padding-top: 150px;
-  font-size: 50px;
+  font-size: 80px;
   font-weight: 450;
   text-align: center;
   font-family: 'Lato', sans-serif;
