@@ -12,10 +12,15 @@
   <body>
     <header role="header">
 
-	    <div>
-        <a name="top"></a>
-		    <h1><a href="../home">Licence professionnelle</a></h1>
-      	<h2>Gestion du risque infectieux associé aux soins (GRIAS)</h2>
+      <div class="topTitlePage" style="background-image: url(../image/bgvirusvert.jpg);">
+        <div>
+            <h1><a class="topTitlePageA" href="home">Licence professionnelle</a></h1>
+            <h2>Gestion du risque infectieux associé aux soins (GRIAS)</h2>
+        </div>
+        <p>
+          @section('breadcrum')
+          @show
+        </p>
       </div>
 
       <nav role="navigation">
@@ -51,8 +56,6 @@
 
       @section('main-content')
       @show
-
-      <a href="#top"><img class="toparrow" src="../image/toparrow.png" alt="Back to top arrow"></a>
     </main>
 
     <footer>

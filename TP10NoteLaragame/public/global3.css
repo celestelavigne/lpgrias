@@ -43,6 +43,32 @@ footer {
 
 
 /* - - - - - - Les Titres - - - - - - */
+
+.topTitlePage {
+  height: 400px;
+  background-position: center top;
+  background-size: auto;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+}
+.topTitlePage > p, .topTitlePage > p > a {
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+.actualBreadcrum {
+  color: #63a7ff !important;
+}
+
+.topTitlePageA {
+  color:white;
+}
+
 h1 {
   font-family: 'Lato', sans-serif;
   text-align: center;
@@ -51,6 +77,9 @@ h1 {
   font-weight: 450;
   margin: 0px;
   padding-top: 70px;
+}
+h1 > a:hover,a:active,a:focus {
+  text-decoration: none;
 }
 
 h2 {
@@ -183,7 +212,10 @@ nav{
 /* - - - - - - - Le Texte - - - - - - */
 a {
   text-decoration: none;
-  color: black;
+  color: #1692DA;
+}
+a:hover,a:active,a:focus {
+  text-decoration: underline;
 }
 
 p {
