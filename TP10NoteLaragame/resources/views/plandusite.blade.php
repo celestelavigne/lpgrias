@@ -33,14 +33,12 @@
 		<li><a href="home">Accueil</a></li>
         <li>La Licence Professionnelle GRIAS</li>
         <ul>
-			    <li><a href="infospratiques">Informations pratiques</a></li>
-			    <li><a href="descriptiongrias">Description générale de la licence pro. GRIAS</a></li>
-			    <li><a href="accompagnementetudiants">Dispositif d'accompagnement des étudiants</a></li>
-			    <li><a href="amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
-			    <li><a href="unitesenseignements">Unités d'enseignements</a></a></li>
-			    <li><a href="enseignants">Equipe enseignante</a></li>
-          <li><a style="color: #1692DA;" href="hebergement">Hébergement</a></li>
-          <li><a style="color: #1692DA;" href="exposants">Exposants</a></li>
+            <li><a href="infospratiques">Informations pratiques</a></li>
+            <li><a href="descriptiongrias">Description générale de la licence pro. GRIAS</a></li>
+            <li><a href="accompagnementetudiants">Dispositif d'accompagnement des étudiants</a></li>
+            <li><a href="amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a></li>
+            <li><a href="unitesenseignements">Unités d'enseignements</a></a></li>
+            <li><a href="enseignants">Equipe enseignante</a></li>
         </ul>
 		<li><a href="admin/welcome">Cours et annales</a></li>
 		<li><a href="contact">Contact</a></li>
