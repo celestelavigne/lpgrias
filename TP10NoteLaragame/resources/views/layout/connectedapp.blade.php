@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
     <link rel="icon" type="image/png" href="../image/microbe.png">
-    <link rel="stylesheet" href="../global5.css">
+    <link rel="stylesheet" href="../global6.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.js"></script>
     <title>@yield('title-page')</title>
@@ -61,7 +61,7 @@
     <footer>
       <div class="footerMenus">
         <div>
-          <a href="../home"><p class="footerLogo">LP GRIAS</a>
+          <a href="../home" class="footerLogo">LP GRIAS</a>
           <div class="footerIconAligment">
             <p><a class="footerContacter" href="../contact">Nous contacter</a></p>
           </div>

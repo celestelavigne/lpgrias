@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
     <link rel="icon" type="image/png" href="../image/microbe.png">
-    <link rel="stylesheet" href="../global5.css">
+    <link rel="stylesheet" href="../global6.css">
     <title>@yield('title-page')</title>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
   </head>
@@ -42,7 +42,7 @@
     <footer>
       <div class="footerMenus">
         <div>
-          <a href="home"><p class="footerLogo">LP GRIAS</a>
+          <a href="home" class="footerLogo">LP GRIAS</a>
           <div class="footerIconAligment">
             <p><a class="footerContacter" href="contact">Nous contacter</a></p>
           </div>
