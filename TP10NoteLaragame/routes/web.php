@@ -52,3 +52,5 @@
   Route::post('contactservice','UserController@contactservice');
   Route::get('signin','UserController@signin');
   Route::get('signup','UserController@signup');
+  Route::get('plandusite','UserController@plandusite');
+  Route::get('mentionslegales','UserController@mentionslegales');

@@ -71,6 +71,24 @@ class UserController extends Controller
     return view('enseignants');
   }
   /**
+  * Show the plandusite page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function plandusite( Request $request ){
+    return view('plandusite');
+  }
+  /**
+  * Show the mentionslegales page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function mentionslegales( Request $request ){
+    return view('mentionslegales');
+  }
+  /**
   * Show the contact page
   *
   * @param  \Illuminate\Http\Request  $request
