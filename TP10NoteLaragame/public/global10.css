@@ -288,6 +288,24 @@ p {
   border-radius: 5px;
 }
 
+input[type=submit] {
+  padding: 15px;
+  border-radius: 5px;
+  background: #2769c0;
+  text-transform: uppercase;
+  outline: 0;
+  border: 0;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-family: "Roboto", sans-serif;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+input[type=submit]:hover,input[type=submit]:active,input[type=submit]:focus {
+  background: #1e5194;
+}
+
 
 
 
@@ -521,27 +539,11 @@ td {
   background: #f2f2f2;
   width: 100%;
   border: 0;
+  border-radius: 5px;
   margin: 0 0 15px;
   padding: 15px;
   box-sizing: border-box;
   font-size: 14px;
-}
-.form input[type=submit] {
-  font-family: "Roboto", sans-serif;
-  text-transform: uppercase;
-  outline: 0;
-  background: #2769c0;
-  width: 100%;
-  border: 0;
-  padding: 15px;
-  color: #FFFFFF;
-  font-size: 14px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-  cursor: pointer;
-}
-.form input[type=submit]:hover,.form input[type=submit]:active,.form input[type=submit]:focus {
-  background: #1e5194;
 }
 
 .formcontact {
@@ -553,25 +555,11 @@ td {
   background: #FFFFFF;
   width: 100%;
   border: 0;
+  border-radius: 5px;
   margin: 0 0 15px;
   padding: 15px;
   box-sizing: border-box;
   font-size: 14px;
-}
-.formcontact input[type=submit] {
-  text-transform: uppercase;
-  outline: 0;
-  background: #2769c0;
-  border: 0;
-  padding: 15px;
-  color: #FFFFFF;
-  font-size: 14px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-  cursor: pointer;
-}
-.formcontact input[type=submit]:hover,.form input[type=submit]:active,.form input[type=submit]:focus {
-  background: #1e5194;
 }
 
 .backbox {
@@ -643,20 +631,4 @@ select:focus,select:hover {
 }
 option.darkred{
   color: darkred;
-}
-
-.fileinput input[type=submit] {
-  text-transform: uppercase;
-  outline: 0;
-  background: #2769c0;
-  border: 0;
-  padding: 15px;
-  color: #FFFFFF;
-  font-size: 14px;
-  -webkit-transition: all 0.3 ease;
-  transition: all 0.3 ease;
-  cursor: pointer;
-}
-.fileinput input[type=submit]:hover,.fileinput input[type=submit]:active,.fileinput input[type=submit]:focus {
-  background: #1e5194;
 }
