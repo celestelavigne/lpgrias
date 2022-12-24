@@ -42,19 +42,16 @@
             <a href="welcome" class="actual-page">Cours et annales</a>
             <a href="../contact">Contact</a>
           </div>
-          <div class="dropdown">
-            <button class="dropbtn" style="padding: 6px; margin: 0px;">
-              <img src="../image/icoMenu.png" style="width: 32px; height: 32px">
-            </button>
-            <div class="dropdown-content">
-              <form action="signout" method="post">
-                @csrf
-                <label><input value="Déconnexion" type="submit"></label>
-              </form>
-              <?php if(session('role') === 'admin') : ?>
-                <a href="../descriptiongrias">Gestion des utilisateurs</a>
-              <?php endif; ?>
-            </div>  
+          <div style="display: flex; flex-direction: row;">
+            <?php if(session('role') === 'admin') : ?>
+              <a href="utilisateurs">
+                <img src="../image/icoUtilisateurs.png" style="width: 30px; height: 30px;">
+              </a>
+            <?php endif; ?>
+            <form action="signout" method="post">
+              @csrf               
+                <label><input type="image" src="../image/icoDeconnexion.png" alt="Submit" style="float:right" width="48" height="48"></label>             
+            </form>
           </div>
         </div>
       </nav>
