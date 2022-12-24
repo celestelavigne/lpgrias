@@ -16,39 +16,46 @@
   <?php if(session('role') === 'public') : ?>
     @include('shared.message')
   <?php else: ?>  
-    <div class="center">
-      <table class="center">
-        <tr class="greyboxfortable">
-          <td><p><a href="ue1" class="link">UE 1 : Microbiologie des infections associées aux soins</a></p></td>
-        </tr>
-        <tr>
-          <td><p><a href="ue2" class="link">UE 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque</a></p></td>
-        </tr>
-        <tr class="greyboxfortable">
-          <td><p><a href="ue3" class="link">UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</a></p></td>
-        </tr>
-        <tr>
-          <td><p><a href="ue4" class="link">UE 4 : Prévention des infections associées aux soins</a></p></td>
-        </tr>
-        <tr class="greyboxfortable">
-          <td><p><a href="ue5" class="link">UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers</a></p></td>
-        </tr>
-        <tr>
-          <td><p><a href="ue6" class="link">UE 6 : Communication et management de projets</a></p></td>
-        </tr>
-        <tr class="greyboxfortable">
-          <td><p><a href="ue7" class="link">UE 7 : Responsabilité médicale en matière d’infection associée aux soins</a></p></td>
-        </tr>
-        <tr>
-          <td><p><a href="ue8" class="link">UE 8 : Qualité et gestion des risques dans les établissements de santé</a></p></td>
-        </tr>
-        <tr class="greyboxfortable">
-          <td><p><a href="ue9" class="link">UE 9 : Pédagogie, informatique et anglais médical</a></p></td>
-        </tr>
-        <tr>
-          <td><p><a href="memoires" class="link">Mémoires</a></p></td>
-        </tr>
-      </table>
+    <div class="coursEtAnnales">
+      <a href="ue1">
+        <span>UE 1</span>
+        <p>Microbiologie des infections associées aux soins</p>
+      </a>
+      <a href="ue2">
+        <span>UE 2</span>
+        <p>Infections associées aux soins : définitions, épidémiologie, facteurs de risque</p>
+      </a>
+      <a href="ue3">
+        <span>UE 3</span>
+        <p>Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</p>
+      </a>
+      <a href="ue4">
+        <span>UE 4</span>
+        <p>Prévention des infections associées aux soins</p>
+      </a>
+      <a href="ue5">
+        <span>UE 5</span>
+        <p>Gestion des dispositifs médicaux et des locaux hospitaliers</p>
+      </a>
+      <a href="ue6">
+        <span>UE 6</span>
+        <p>Communication et management de projets</p>
+      </a>
+      <a href="ue7">
+        <span>UE 7</span>
+        <p>Responsabilité médicale en matière d’infection associée aux soins</p>
+      </a>
+      <a href="ue8">
+        <span>UE 8</span>
+        <p>Qualité et gestion des risques dans les établissements de santé</p>
+      </a>
+      <a href="ue9">
+        <span>UE 9</span>
+        <p>Pédagogie, informatique et anglais médical</p>
+      </a>
+      <a href="memoires">
+        <p>Mémoires</p>
+      </a>
     </div>
     
     <?php if(session('role') === 'professeur') : ?>
