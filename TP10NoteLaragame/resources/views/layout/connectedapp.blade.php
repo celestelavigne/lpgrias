@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
     <link rel="icon" type="image/png" href="../image/microbe.png">
-    <link rel="stylesheet" href="../global14.css">
+    <link rel="stylesheet" href="../global15.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.js"></script>
     <title>@yield('title-page')</title>
@@ -26,22 +26,38 @@
 
       <nav role="navigation">
         <div class="navbar">
-          <a href="../home">Accueil</a>
-            <div class="dropdown">
-              <button class="dropbtn">La Licence Professionnelle GRIAS</button>
-              <div class="dropdown-content">
-                <a href="../infospratiques">Informations pratiques</a>
-                <a href="../descriptiongrias">Description générale de la licence pro. GRIAS</a>
-                <a href="../accompagnementetudiants">Dispositif d'accompagnement des étudiants</a>
-                <a href="../amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a>
-                <a href="../unitesenseignements">Unités d'enseignements</a>
-                <a href="../enseignants">Equipe enseignante</a>
-              </div>  
-            </div>
-          <a href="welcome" class="actual-page">Cours et annales</a>
-          <a href="../contact">Contact</a>
+          <div>
+            <a href="../home">Accueil</a>
+              <div class="dropdown">
+                <button class="dropbtn">La Licence Professionnelle GRIAS</button>
+                <div class="dropdown-content">
+                  <a href="../infospratiques">Informations pratiques</a>
+                  <a href="../descriptiongrias">Description générale de la licence pro. GRIAS</a>
+                  <a href="../accompagnementetudiants">Dispositif d'accompagnement des étudiants</a>
+                  <a href="../amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a>
+                  <a href="../unitesenseignements">Unités d'enseignements</a>
+                  <a href="../enseignants">Equipe enseignante</a>
+                </div>  
+              </div>
+            <a href="welcome" class="actual-page">Cours et annales</a>
+            <a href="../contact">Contact</a>
+          </div>
+          <div class="dropdown">
+            <button class="dropbtn" style="padding: 6px; margin: 0px;">
+              <img src="../image/icoMenu.png" style="width: 32px; height: 32px">
+            </button>
+            <div class="dropdown-content">
+              <form action="signout" method="post">
+                @csrf
+                <label><input value="Déconnexion" type="submit"></label>
+              </form>
+              <?php if(session('role') === 'admin') : ?>
+                <a href="../descriptiongrias">Gestion des utilisateurs</a>
+              <?php endif; ?>
+            </div>  
+          </div>
         </div>
-       </nav>
+      </nav>
     </header>
 
     <main>
