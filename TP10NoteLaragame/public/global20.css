@@ -611,9 +611,8 @@ td {
 }
 
 .coursEtAnnales > a > span {
-  font-size: 40px;
+  font-size: 30px;
   font-weight: bold;
-  font-style: italic;
 }
 .coursEtAnnales > a > p {
   background-color: transparent;
