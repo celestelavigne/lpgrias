@@ -16,7 +16,7 @@
   <?php if(session('role') === 'public') : ?>
     @include('shared.message')
   <?php else: ?>
-    <p>Vous trouverez ci-dessous les liens d'accès aux différents cours, annales et mémoire de la licence pro. GRIAS :</p>  
+    <p style="text-align: center;">Vous trouverez ci-dessous les liens d'accès aux différents cours, annales et mémoires de la licence pro. GRIAS :</p>  
     <div class="coursEtAnnales">
       <a href="ue1">
         <span>UE 1</span>
