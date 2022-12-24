@@ -196,9 +196,14 @@ nav{
   overflow: hidden;
   width: 960px;
   margin: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  justify-content: space-between;
 }
 
-.navbar > div >a {
+.navbar > div > a {
   float: left;
   font-size: 16px;
   color: white;
