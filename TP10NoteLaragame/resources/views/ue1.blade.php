@@ -10,11 +10,6 @@
     </a>
 @endsection
 
-@section('back')
-  @parent
-    <p class="backbox"><img class="leftarrow" src="../image/leftarrow.png" alt="Back arrow"><a href="welcome" class="linkback">Retour à la liste des cours</a></p>
-@endsection
-
 @section('title-content',"Microbiologie des infections associées aux soins")
 
 @section('main-content')

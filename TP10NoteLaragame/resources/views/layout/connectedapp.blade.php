@@ -60,10 +60,6 @@
     </header>
 
     <main>
-      <div>
-          @section('back')
-          @show
-      </div>
       <div class="title">
 		    <h3>@yield('title-content')</h3>
       </div>
