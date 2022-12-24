@@ -54,7 +54,7 @@
         <p>Pédagogie, informatique et anglais médical</p>
       </a>
       <a href="memoires">
-        <p>Mémoires</p>
+        <span>Mémoires</span>
       </a>
     </div>
     
