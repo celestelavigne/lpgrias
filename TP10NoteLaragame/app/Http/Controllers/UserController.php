@@ -230,6 +230,16 @@ class UserController extends Controller
   }
 
   /**
+  * Show the utilisateurs page
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function utilisateurs( Request $request ){
+    return view('utilisateurs');
+  }
+
+  /**
   * Show the signout page
   *
   * @param  \Illuminate\Http\Request  $request
