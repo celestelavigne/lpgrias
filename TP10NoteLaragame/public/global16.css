@@ -408,6 +408,14 @@ ol {
   padding-right: 15px;
 }
 
+.oppacityAnim {
+  opacity: 1;
+  transition: .1s;
+}
+.oppacityAnim:hover,.oppacityAnim:active,.oppacityAnim:focus {
+  opacity: 0.3;
+}
+
 
 
 

@@ -44,14 +44,14 @@
           </div>
           <div style="display: flex; flex-direction: row;">
             <?php if(session('role') === 'admin') : ?>
-              <a style="padding: 4px;" href="utilisateurs">
+              <a class="oppacityAnim" style="padding: 4px;" href="utilisateurs">
                 <img src="../image/icoUtilisateurs.png" style="width: 36px; height: 36px;">
               </a>
             <?php endif; ?>
             <form action="signout" method="post">
               @csrf             
                 <label>
-                  <input type="image" src="../image/icoDeconnexion.png" alt="Submit" style="padding: 3px;float:right;width: 42px;height: 42px;">
+                  <input type="image" src="../image/icoDeconnexion.png" alt="Submit" class="oppacityAnim" style="padding: 3px;float:right;width: 42px;height: 42px;">
                 </label>             
             </form>
           </div>
@@ -61,10 +61,8 @@
 
     <main>
       <div>
-
           @section('back')
           @show
-
       </div>
       <div class="title">
 		    <h3>@yield('title-content')</h3>

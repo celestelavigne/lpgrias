@@ -9,16 +9,6 @@
     </a>
 @endsection
 
-@section('back')
-  @parent
-    <div class="backbox">
-      <form action="signout" method="post">
-        @csrf
-        <label><img class="leftarrow" src="../image/leftarrow.png" alt="Back arrow"><input value="Déconnexion" type="submit"></label>
-      </form>
-    </div>
-@endsection
-
 @section('title-content','Cours et Annales')
 
 @section('main-content')
