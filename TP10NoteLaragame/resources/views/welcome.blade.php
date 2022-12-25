@@ -66,8 +66,7 @@
 
         <div class="container-onglets">
             <div class="onglets active" data-anim="1">Ajout cours / annale</div>
-            <div class="onglets" data-anim="2">Ajout mémoire</div>
-            <div class="onglets" data-anim="3">Suppression fichier</div>
+            <div class="onglets" data-anim="2">Suppression fichier</div>
         </div>
 
         <div class="contenu activeContenu" data-anim="1">
