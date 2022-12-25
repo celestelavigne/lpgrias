@@ -44,7 +44,7 @@
           </div>
           <div style="display: flex; flex-direction: row;">
             <?php if(session('role') === 'admin') : ?>
-              <a class="oppacityAnim" style="padding: 4px;" href="utilisateurs">
+              <a class="oppacityAnim" style="margin-right: 10px; padding: 4px;" href="utilisateurs">
                 <img src="../image/icoUtilisateurs.png" style="width: 36px; height: 36px;">
               </a>
             <?php endif; ?>

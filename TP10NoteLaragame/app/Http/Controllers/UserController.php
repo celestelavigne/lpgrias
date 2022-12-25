@@ -236,7 +236,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function utilisateurs( Request $request ){
-    return view('utilisateurs');
+    if(session('role') === 'admin') 
+      return view('utilisateurs');
+    else
+      return view('welcome');  
   }
 
   /**
