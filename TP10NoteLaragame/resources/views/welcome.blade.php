@@ -59,7 +59,7 @@
       </a>
     </div>
     
-    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+    <?php if(session('role') === 'professeur') : ?>
       <h4>Panneau de gestion cours, annales et mémoires</h4>
       @include('shared.message')
       <div class="container">
