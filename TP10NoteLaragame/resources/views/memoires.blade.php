@@ -16,6 +16,7 @@
   @parent
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
       @include('shared.message')
+      <?php if(session('message') === 'professeur' || session('role') === 'admin') : ?>
       <p>Ajouter un mémoire :</p>
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addmemoire" method="post">
