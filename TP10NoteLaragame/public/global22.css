@@ -665,3 +665,11 @@ select:focus,select:hover {
 option.darkred{
   color: darkred;
 }
+
+.accessFile > input[type=submit] {
+  margin: 2px;
+  text-transform: none;
+  border-radius: 0px;
+  background-color: #ccebff !important;
+  color: black;
+}
