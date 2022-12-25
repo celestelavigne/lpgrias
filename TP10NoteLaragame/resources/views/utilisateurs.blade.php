@@ -16,8 +16,6 @@
   @parent
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs pour lesquels vous avez le pouvoir d'effectuer des actions sur leur rôle :</p>
     <?php if(session('role') === 'admin') : ?>
-      <h4>Gestion des utilisateurs</h4>
-      <hr>
       <div class="fileinput">
         <form action='updateUserDatabase' method='post'>
         @csrf

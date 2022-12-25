@@ -136,7 +136,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue1( Request $request ){
-    return view('ue1');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue1');
   }
 
   /**
@@ -146,7 +149,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue2( Request $request ){
-    return view('ue2');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue2');
   }
 
   /**
@@ -156,7 +162,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue3( Request $request ){
-    return view('ue3');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue3');
   }
 
   /**
@@ -166,7 +175,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue4( Request $request ){
-    return view('ue4');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue4');
   }
 
   /**
@@ -176,7 +188,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue5( Request $request ){
-    return view('ue5');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue5');
   }
 
   /**
@@ -186,7 +201,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue6( Request $request ){
-    return view('ue6');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue6');
   }
 
   /**
@@ -196,7 +214,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue7( Request $request ){
-    return view('ue7');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue7');
   }
 
   /**
@@ -206,7 +227,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue8( Request $request ){
-    return view('ue8');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue8');
   }
 
   /**
@@ -216,7 +240,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue9( Request $request ){
-    return view('ue9');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+    else
+      return view('ue9');
   }
 
   /**
@@ -226,7 +253,10 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function memoires( Request $request ){
-    return view('memoires');
+    if(session('role') === 'public')
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder aux mémoires !");
+    else
+      return view('memoires');
   }
 
   /**
@@ -239,7 +269,7 @@ class UserController extends Controller
     if(session('role') === 'admin') 
       return view('utilisateurs');
     else
-      return view('welcome');  
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à la liste des utilisateurs !");  
   }
 
   /**
