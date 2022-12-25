@@ -14,6 +14,7 @@
 
 @section('main-content')
   @parent
+    @include('shared.message')
     <p>Ajouter un mémoire :</p>
     <div class="fileinput">
       <form enctype="multipart/form-data" action="addmemoire" method="post">
