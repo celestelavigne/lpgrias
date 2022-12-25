@@ -111,25 +111,6 @@
         </div>
 
         <div class="contenu" data-anim="2">
-            <h4>Ajouter un mémoire</h4>
-            <hr>
-            <div class="fileinput">
-              <form enctype="multipart/form-data" action="addmemoire" method="post">
-                @csrf
-                  </br><label><b>Fichier *</b></label></br>
-                  <input class="custom-file-input" type="file" name="fichier"/></br>
-                  <p><i>* Champs obligatoire à saisir pour importer le mémoire.</i></p></br>
-                  <div class="progress">
-                      <div class="bar"></div >
-                      <div class="percent"></div >
-                  </div>
-                  </br>
-                  <input class="formcontact" value="Importer" type="submit">
-              </form>
-            </div>
-        </div>
-
-        <div class="contenu" data-anim="3">
             <h4>Supprimer un fichier</h4>
             <hr>
             <div class="fileinput">

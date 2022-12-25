@@ -14,6 +14,17 @@
 
 @section('main-content')
   @parent
+  <div class="fileinput">
+    <form enctype="multipart/form-data" action="addmemoire" method="post">
+      @csrf
+        <input class="custom-file-input" type="file" name="fichier"/></br>
+        <div class="progress">
+            <div class="bar"></div >
+            <div class="percent"></div >
+        </div></br>
+        <input class="formcontact" value="Importer" type="submit">
+    </form>
+  </div>
   <ul>
       <?php
       $files = App\Files::where('type','memoires')->where('ue','memoires')->get();

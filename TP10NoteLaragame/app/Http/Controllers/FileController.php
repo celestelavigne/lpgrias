@@ -105,7 +105,7 @@ class FileController extends Controller
 
     if (!isset($name, $type, $ue, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/welcome');
+      return redirect('memoires');
     }
 
     //On crée le fichier
@@ -120,7 +120,7 @@ class FileController extends Controller
         $file->save();
     }
     catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
+        return redirect('memoires')->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
     // Ajout du fichier sur Infomaniak
@@ -130,12 +130,23 @@ class FileController extends Controller
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      return redirect('admin/welcome');
+      return redirect('memoires');
     }
 
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/welcome');
+    return redirect('memoires');
   }
+
+
+
+
+
+
+
+
+
+
+
 
   /**
   * Télécharger un fichier
