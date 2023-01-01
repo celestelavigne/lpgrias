@@ -83,8 +83,6 @@
                   <label><b>Unité d'enseignement *</b></label></br>
                   <select name="ues" id="ue-select">
                       <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
-                      <option value="ue1">UE 1 : Microbiologie des infections associées aux soins</option>
-                      <option value="ue2">UE 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque</option>
                       <option value="ue3">UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</option>
                       <option value="ue4">UE 4 : Prévention des infections associées aux soins</option>
                       <option value="ue5">UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers</option>
@@ -164,8 +162,6 @@
                   <label><b>Unité d'enseignement *</b></label></br>
                   <select name="ues" id="ue-select">
                   <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
-                      <option value="ue1">UE 1 : Microbiologie des infections associées aux soins</option>
-                      <option value="ue2">UE 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque</option>
                       <option value="ue3">UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</option>
                       <option value="ue4">UE 4 : Prévention des infections associées aux soins</option>
                       <option value="ue5">UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers</option>
