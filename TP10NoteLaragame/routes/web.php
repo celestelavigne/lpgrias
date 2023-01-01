@@ -38,6 +38,18 @@
    Route::post('adda2','FileController@adda2');
    Route::post('addc3','FileController@addc3');
    Route::post('adda3','FileController@adda3');
+   Route::post('addc4','FileController@addc4');
+   Route::post('adda4','FileController@adda4');
+   Route::post('addc5','FileController@addc5');
+   Route::post('adda5','FileController@adda5');
+   Route::post('addc6','FileController@addc6');
+   Route::post('adda6','FileController@adda6');
+   Route::post('addc7','FileController@addc7');
+   Route::post('adda7','FileController@adda7');
+   Route::post('addc8','FileController@addc8');
+   Route::post('adda8','FileController@adda8');
+   Route::post('addc9','FileController@addc9');
+   Route::post('adda9','FileController@adda9');
    Route::post('downloadfiles','FileController@downloadfiles');
    Route::post('deletefiles','FileController@deletefiles');
    Route::get('utilisateurs','UserController@utilisateurs');

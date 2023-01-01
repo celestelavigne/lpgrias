@@ -10,95 +10,6 @@ use App\Videos;
 class FileController extends Controller
 {
   /**
-  * Ajouter un fichier
-  *
-  * @param  \Illuminate\Http\Request  $request
-  * @return \Illuminate\Http\Response
-  */
-  public function addfile( Request $request ){
-    $name=null;
-    if($request->hasFile('fichier')){
-        $name=$request->fichier->getClientOriginalName();
-    }
-
-
-    $type=$request->input('type');
-    $ue=$request->input('ues');
-    $poster=session('name');
-    $videoname=$request->input('videoname');
-    $video=$request->input('video');
-
-    if (!isset($type, $ue, $poster)) {
-      session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/welcome');
-    }
-
-    if (!isset($video,$videoname)) {
-      $video=null;
-      $videoname=null;
-    }
-    else{
-      $videos = new Videos;
-      $videos->name = $videoname;
-      $videos->link = $video;
-      $videos->type = $type;
-      $videos->ue = $ue;
-      $videos->poster = $poster;
-
-      try {
-          // On crée le fichier dans la BDD
-          $videos->save();
-      }
-      catch (\Illuminate\Database\QueryException $e) {
-          return redirect('admin/welcome')->with('message','Ce nom de video est déjà utilisé.');
-      }
-    }
-
-    if($name==null && $video==null){
-      session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/welcome');
-    }
-
-    //On crée le fichier
-    $file = new Files;
-    $file->name = $name;
-    $file->type = $type;
-    $file->ue = $ue;
-    $file->poster = $poster;
-
-    try {
-        // On crée le fichier dans la BDD
-        $file->save();
-    }
-    catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/welcome')->with('message','Ce nom de fichier est déjà utilisé.');
-    }
-
-    // Ajout du fichier sur Infomaniak
-    $destination=$type.'/'.$ue.'/';
-
-    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
-    if(!$ok){
-      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      return redirect('admin/welcome');
-    }
-
-    session(['message' => 'Le fichier / La vidéo a été téléchargé avec succès.']);
-    return redirect('admin/welcome');
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-  /**
   * Télécharger un fichier
   *
   * @param  \Illuminate\Http\Request  $request
@@ -124,7 +35,7 @@ class FileController extends Controller
   }
 
   /**
-  * Supprime un ou plusieurs fichiers
+  * Supprimer un ou plusieurs fichiers
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
@@ -260,6 +171,8 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addc1( Request $request ){
+    $type='cours';
+    $ue='ue1';
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
@@ -268,12 +181,9 @@ class FileController extends Controller
 
     if (!isset($name, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/ue1');
+      return redirect('admin/'.$ue);
     }
 
-    
-    $type='cours';
-    $ue='ue1';
     //On crée le fichier
     $file = new Files;
     $file->name = $name;
@@ -286,7 +196,7 @@ class FileController extends Controller
         $file->save();
     }
     catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/ue1')->with('message','Ce nom de fichier est déjà utilisé.');
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
     // Ajout du fichier sur Infomaniak
@@ -296,11 +206,11 @@ class FileController extends Controller
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      return redirect('admin/ue1');
+      return redirect('admin/'.$ue);
     }
 
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/ue1');
+    return redirect('admin/'.$ue);
   }
 
   /**
@@ -310,6 +220,8 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function adda1( Request $request ){
+    $type='annales';
+    $ue='ue1';
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
@@ -318,12 +230,9 @@ class FileController extends Controller
 
     if (!isset($name, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/ue1');
+      return redirect('admin/'.$ue);
     }
 
-    
-    $type='annales';
-    $ue='ue1';
     //On crée le fichier
     $file = new Files;
     $file->name = $name;
@@ -336,7 +245,7 @@ class FileController extends Controller
         $file->save();
     }
     catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/ue1')->with('message','Ce nom de fichier est déjà utilisé.');
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
     // Ajout du fichier sur Infomaniak
@@ -346,11 +255,11 @@ class FileController extends Controller
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      return redirect('admin/ue1');
+      return redirect('admin/'.$ue);
     }
 
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/ue1');
+    return redirect('admin/'.$ue);
   }
 
   /**
@@ -360,6 +269,8 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addc2( Request $request ){
+    $type='cours';
+    $ue='ue2';
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
@@ -368,12 +279,9 @@ class FileController extends Controller
 
     if (!isset($name, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/ue2');
+      return redirect('admin/'.$ue);
     }
 
-    
-    $type='cours';
-    $ue='ue2';
     //On crée le fichier
     $file = new Files;
     $file->name = $name;
@@ -386,7 +294,7 @@ class FileController extends Controller
         $file->save();
     }
     catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/ue2')->with('message','Ce nom de fichier est déjà utilisé.');
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
     // Ajout du fichier sur Infomaniak
@@ -396,11 +304,11 @@ class FileController extends Controller
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      return redirect('admin/ue2');
+      return redirect('admin/'.$ue);
     }
 
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/ue2');
+    return redirect('admin/'.$ue);
   }
 
   /**
@@ -410,6 +318,8 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function adda2( Request $request ){
+    $type='annales';
+    $ue='ue2';
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
@@ -418,12 +328,9 @@ class FileController extends Controller
 
     if (!isset($name, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/ue2');
+      return redirect('admin/'.$ue);
     }
 
-    
-    $type='annales';
-    $ue='ue2';
     //On crée le fichier
     $file = new Files;
     $file->name = $name;
@@ -436,7 +343,7 @@ class FileController extends Controller
         $file->save();
     }
     catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/ue2')->with('message','Ce nom de fichier est déjà utilisé.');
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
     // Ajout du fichier sur Infomaniak
@@ -446,11 +353,11 @@ class FileController extends Controller
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      return redirect('admin/ue2');
+      return redirect('admin/'.$ue);
     }
 
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/ue2');
+    return redirect('admin/'.$ue);
   }
 
   /**
@@ -460,6 +367,8 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function addc3( Request $request ){
+    $type='cours';
+    $ue='ue3';
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
@@ -468,12 +377,9 @@ class FileController extends Controller
 
     if (!isset($name, $poster)) {
       session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/ue3');
+      return redirect('admin/'.$ue);
     }
 
-    
-    $type='cours';
-    $ue='ue3';
     //On crée le fichier
     $file = new Files;
     $file->name = $name;
@@ -486,7 +392,7 @@ class FileController extends Controller
         $file->save();
     }
     catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/ue3')->with('message','Ce nom de fichier est déjà utilisé.');
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
     }
 
     // Ajout du fichier sur Infomaniak
@@ -496,11 +402,11 @@ class FileController extends Controller
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
       session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      return redirect('admin/ue3');
+      return redirect('admin/'.$ue);
     }
 
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/ue3');
+    return redirect('admin/'.$ue);
   }
 
   /**
@@ -512,6 +418,594 @@ class FileController extends Controller
   public function adda3( Request $request ){
     $type='annales';
     $ue='ue3';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un cours dans l'ue4
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addc4( Request $request ){
+    $type='cours';
+    $ue='ue4';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un annale dans l'ue4
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function adda4( Request $request ){
+    $type='annales';
+    $ue='ue4';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un cours dans l'ue5
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addc5( Request $request ){
+    $type='cours';
+    $ue='ue5';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un annale dans l'ue5
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function adda5( Request $request ){
+    $type='annales';
+    $ue='ue5';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un cours dans l'ue6
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addc6( Request $request ){
+    $type='cours';
+    $ue='ue6';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un annale dans l'ue6
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function adda6( Request $request ){
+    $type='annales';
+    $ue='ue6';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un cours dans l'ue7
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addc7( Request $request ){
+    $type='cours';
+    $ue='ue7';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un annale dans l'ue7
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function adda7( Request $request ){
+    $type='annales';
+    $ue='ue7';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un cours dans l'ue8
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addc8( Request $request ){
+    $type='cours';
+    $ue='ue8';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un annale dans l'ue8
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function adda8( Request $request ){
+    $type='annales';
+    $ue='ue8';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un cours dans l'ue9
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addc9( Request $request ){
+    $type='cours';
+    $ue='ue9';
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/'.$ue);
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/'.$ue)->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/'.$ue);
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/'.$ue);
+  }
+
+  /**
+  * Ajouter un annale dans l'ue9
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function adda9( Request $request ){
+    $type='annales';
+    $ue='ue9';
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();

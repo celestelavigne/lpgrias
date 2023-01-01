@@ -60,159 +60,60 @@
     </div>
     
     <?php if(session('role') === 'professeur') : ?>
-      <h4>Panneau de gestion cours, annales et mémoires</h4>
+      <h4>Panneau de suppression cours, annales et mémoires</h4>
       @include('shared.message')
-      <div class="container">
-
-        <div class="container-onglets">
-            <div class="onglets active" data-anim="1">Ajout cours / annale</div>
-            <div class="onglets" data-anim="3">Suppression fichier</div>
-        </div>
-
-        <div class="contenu activeContenu" data-anim="1">
-            <h4>Ajouter un cours ou un annale</h4>
-            <hr>
-            <div class="fileinput">
-              <form enctype="multipart/form-data" action="addfile" method="post">
-                @csrf
-              </br><label><b>Catégorie *</b></label></br>
-                  <input type="radio" id="cours" name="type" value="cours">
-                  <label for="cours">Cours</label></br>
-                  <input type="radio" id="annales" name="type" value="annales">
-                  <label for="annales">Annales</label></br></br>
-                  <label><b>Unité d'enseignement *</b></label></br>
-                  <select name="ues" id="ue-select">
-                      <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
-                      <option value="ue3">UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</option>
-                      <option value="ue4">UE 4 : Prévention des infections associées aux soins</option>
-                      <option value="ue5">UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers</option>
-                      <option value="ue6">UE 6 : Communication et management de projets</option>
-                      <option value="ue7">UE 7 : Responsabilité médicale en matière d’infection associée aux soins</option>
-                      <option value="ue8">UE 8 : Qualité et gestion des risques dans les établissements de santé</option>
-                      <option value="ue9">UE 9 : Pédagogie, informatique et anglais médical</option>
-                  </select></br></br>
-                  <label><b>Fichier *</b></label></br>
-                  <input class="custom-file-input" type="file" name="fichier"/></br></br>
-                  <!--<label><b>Ou cours vidéo *</b></label></br>
-                  <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
-                  <input type="text" name="video" placeholder="Lien vers le cours video"></br>-->
-                  <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p></br>
-                  <div class="progress">
-                      <div class="bar"></div >
-                      <div class="percent"></div >
-                  </div>
-                  </br>
-                  <input class="formcontact" value="Importer" type="submit">
-              </form>
-            </div>
-        </div>
-
-        <div class="contenu" data-anim="2">
-            <h4>Supprimer un fichier</h4>
-            <hr>
-            <div class="fileinput">
-              <form action='deletefiles' method='post'>
-              @csrf
-                <ul>
-                  <?php
-                    $files = App\Files::where('poster', session('name'))->get();
-                    foreach ($files as $file) : ?>
-                      <li>
-                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') <b>'. $file->name.'</b></label></br>' ?>
-                      </li>
-                  <?php endforeach; ?>
-                  <?php
-                    $videos = App\Videos::where('poster', session('name'))->get();
-                    foreach ($videos as $video) : ?>
-                      <li>
-                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') <b>'. $video->name.'</b></label></br>' ?>
-                      </li>
-                  <?php endforeach; ?>
-                </ul>
-                <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
-                <input class="formcontact" value="Supprimer" type="submit">
-              </form>
-            </div>
-        </div>
-
+      <p class="alertinfo">Vous pouvez supprimer uniquement les fichiers que <b>vous</b> avez mis en ligne.</p>
+      <div class="fileinput">
+        <form action='deletefiles' method='post'>
+        @csrf
+          <ul>
+            <?php
+              $files = App\Files::where('poster', session('name'))->get();
+              foreach ($files as $file) : ?>
+                <li>
+                    <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') <b>'. $file->name.'</b></label></br>' ?>
+                </li>
+            <?php endforeach; ?>
+            <?php
+              $videos = App\Videos::where('poster', session('name'))->get();
+              foreach ($videos as $video) : ?>
+                <li>
+                    <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') <b>'. $video->name.'</b></label></br>' ?>
+                </li>
+            <?php endforeach; ?>
+          </ul>
+          <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+          <input class="formcontact" value="Supprimer" type="submit">
+        </form>
       </div>
     <?php endif; ?>
 
     <?php if(session('role') === 'admin') : ?>
-      <h4>Panneau de gestion cours, annales et mémoires</h4>
+      <h4>Panneau de suppression cours, annales et mémoires</h4>
       @include('shared.message')
-      <div class="container">
-
-        <div class="container-onglets">
-            <div class="ongletsfour active" data-anim="1">Ajout cours / annale</div>
-            <div class="ongletsfour" data-anim="2">Suppression fichier</div>
-        </div>
-
-        <div class="contenu activeContenu" data-anim="1">
-            <h4>Ajouter un cours ou un annale</h4>
-            <hr>
-            <div class="fileinput">
-              <form enctype="multipart/form-data" action="addfile" method="post">
-                @csrf
-              </br><label><b>Catégorie *</b></label></br>
-                  <input type="radio" id="cours" name="type" value="cours">
-                  <label for="cours">Cours</label></br>
-                  <input type="radio" id="annales" name="type" value="annales">
-                  <label for="annales">Annales</label></br></br>
-                  <label><b>Unité d'enseignement *</b></label></br>
-                  <select name="ues" id="ue-select">
-                  <option value="" disabled selected hidden>-- Aucune UE sélectionnée --</option>
-                      <option value="ue3">UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</option>
-                      <option value="ue4">UE 4 : Prévention des infections associées aux soins</option>
-                      <option value="ue5">UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers</option>
-                      <option value="ue6">UE 6 : Communication et management de projets</option>
-                      <option value="ue7">UE 7 : Responsabilité médicale en matière d’infection associée aux soins</option>
-                      <option value="ue8">UE 8 : Qualité et gestion des risques dans les établissements de santé</option>
-                      <option value="ue9">UE 9 : Pédagogie, informatique et anglais médical</option>
-                  </select></br></br>
-                  <label><b>Fichier *</b></label></br>
-                  <input class="custom-file-input" type="file" name="fichier"/></br></br>
-                  <!--<label><b>Ou cours vidéo *</b></label></br>
-                  <input type="text" name="videoname" placeholder="Nom de la vidéo"></br>
-                  <input type="text" name="video" placeholder="Lien vers le cours video"></br>-->
-                  <p><i>* Champs obligatoire à saisir pour ajouter un cours.</i></p></br>
-                  <div class="progress">
-                      <div class="bar"></div >
-                      <div class="percent"></div >
-                  </div>
-                  </br>
-                  <input class="formcontact" value="Importer" type="submit">
-              </form>
-            </div>
-        </div>
-
-        <div class="contenu" data-anim="2">
-            <h4>Supprimer un fichier</h4>
-            <hr>
-            <div class="fileinput">
-              <form action='deletefiles' method='post'>
-              @csrf
-                <ul>
-                  <?php
-                    $files = App\Files::get();
-                    foreach ($files as $file) : ?>
-                      <li>
-                          <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') <b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
-                      </li>
-                  <?php endforeach; ?>
-                  <?php
-                    $videos = App\Videos::get();
-                    foreach ($videos as $video) : ?>
-                      <li>
-                          <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') <b>'. $video->name.'</b> posté par <i>'. $video->poster .'</i></label></br>' ?>
-                      </li>
-                  <?php endforeach; ?>
-                </ul>
-                <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
-                <input class="formcontact" value="Supprimer" type="submit">
-              </form>
-            </div>
-        </div>
+      <p class="alertinfo">Vous pouvez supprimer tous les fichiers peut importe l'auteur.</p>
+      <div class="fileinput">
+        <form action='deletefiles' method='post'>
+        @csrf
+          <ul>
+            <?php
+              $files = App\Files::get();
+              foreach ($files as $file) : ?>
+                <li>
+                    <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') <b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                </li>
+            <?php endforeach; ?>
+            <?php
+              $videos = App\Videos::get();
+              foreach ($videos as $video) : ?>
+                <li>
+                    <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') <b>'. $video->name.'</b> posté par <i>'. $video->poster .'</i></label></br>' ?>
+                </li>
+            <?php endforeach; ?>
+          </ul>
+          <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+          <input class="formcontact" value="Supprimer" type="submit">
+        </form>
       </div>
     <?php endif; ?>
   <?php endif; ?>

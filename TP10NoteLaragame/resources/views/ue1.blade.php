@@ -66,7 +66,7 @@
 
     <h4>Annales</h4>
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
-      <p>Ajouter un cours :</p>
+      <p>Ajouter un annale :</p>
       <div class="fileinput">
         <form enctype="multipart/form-data" action="adda1" method="post">
           @csrf
