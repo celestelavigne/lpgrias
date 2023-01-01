@@ -194,7 +194,6 @@ class FileController extends Controller
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
     }
-    
     $poster=session('name');
 
     if (!isset($name, $poster)) {
@@ -202,11 +201,14 @@ class FileController extends Controller
       return redirect('admin/memoires');
     }
 
+    
+    $type='memoires';
+    $ue='memoires';
     //On crée le fichier
     $file = new Files;
     $file->name = $name;
-    $file->type = 'memoires';
-    $file->ue = 'memoires';
+    $file->type = $type;
+    $file->ue = $ue;
     $file->poster = $poster;
 
     try {
