@@ -256,7 +256,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder aux mémoires !");
     else
-      return view('memoires');
+      return view('memoires')->with('message', session('message') ?? null);;
   }
 
   /**
