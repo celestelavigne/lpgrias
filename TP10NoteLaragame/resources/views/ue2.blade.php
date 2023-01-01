@@ -14,6 +14,9 @@
 
 @section('main-content')
   @parent
+    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+      @include('shared.message')
+    <?php endif; ?>
     <h4>Responsable de l’UE :</h4>
     <p>Dr Céline HERNANDEZ</p>
     <p>Praticien hospitalier, médecin biologiste hygiéniste</p>
@@ -45,7 +48,6 @@
             <form action='downloadfiles' method='post'>
             @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
-              @include('shared.message')
             </form>
           </li>
         <?php endforeach; ?>
@@ -74,7 +76,6 @@
             <form action='downloadfiles' method='post'>
             @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
-              @include('shared.message')
             </form>
           </li>
         <?php endforeach; ?>
