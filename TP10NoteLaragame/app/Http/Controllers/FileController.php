@@ -259,7 +259,7 @@ class FileController extends Controller
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
   */
-  public function addcoursue1( Request $request ){
+  public function addc1( Request $request ){
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
@@ -309,7 +309,7 @@ class FileController extends Controller
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
   */
-  public function addannaleue1( Request $request ){
+  public function adda1( Request $request ){
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
@@ -322,7 +322,7 @@ class FileController extends Controller
     }
 
     
-    $type='annale';
+    $type='annales';
     $ue='ue1';
     //On crée le fichier
     $file = new Files;

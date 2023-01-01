@@ -29,7 +29,7 @@
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
       <p>Ajouter un cours :</p>
       <div class="fileinput">
-        <form enctype="multipart/form-data" action="addcoursue1" method="post">
+        <form enctype="multipart/form-data" action="addc1" method="post">
           @csrf
             <input class="custom-file-input" type="file" name="fichier">
             <input class="formcontact" value="Importer" type="submit">
@@ -68,7 +68,7 @@
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
       <p>Ajouter un cours :</p>
       <div class="fileinput">
-        <form enctype="multipart/form-data" action="addannaleue1" method="post">
+        <form enctype="multipart/form-data" action="adda1" method="post">
           @csrf
             <input class="custom-file-input" type="file" name="fichier">
             <input class="formcontact" value="Importer" type="submit">
