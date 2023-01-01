@@ -14,6 +14,9 @@
 
 @section('main-content')
   @parent
+    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+      @include('shared.message')
+    <?php endif; ?>
     <h4>Responsable de l’UE :</h4>
     <p>Dr Céline MENARD</p>
     <p>Praticien hospitalier, pharmacien biologiste hygiéniste</p>
@@ -23,6 +26,20 @@
     <p><u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
 
     <h4>Cours</h4>
+    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+      <p>Ajouter un cours :</p>
+      <div class="fileinput">
+        <form enctype="multipart/form-data" action="addcoursue1" method="post">
+          @csrf
+            <input class="custom-file-input" type="file" name="fichier">
+            <input class="formcontact" value="Importer" type="submit">
+            <div class="progress">
+                <div class="bar"></div>
+                <div class="percent"></div>
+            </div>
+        </form>
+      </div>
+    <?php endif; ?>
     <ul>
         <?php
         $files = App\Files::where('type','cours')->where('ue','ue1')->get();
