@@ -87,56 +87,6 @@ class FileController extends Controller
     return redirect('admin/welcome');
   }
 
-  /**
-  * Ajouter un mémoire
-  *
-  * @param  \Illuminate\Http\Request  $request
-  * @return \Illuminate\Http\Response
-  */
-  public function addmemoire( Request $request ){
-    $name=null;
-    if($request->hasFile('fichier')){
-        $name=$request->fichier->getClientOriginalName();
-    }
-    
-    $type='memoires';
-    $ue='memoires';
-    $poster=session('name');
-
-    if (!isset($name, $type, $ue, $poster)) {
-      session(['message' => 'Veuillez renseigner toutes les données.']);
-      return redirect('admin/memoires');
-    }
-
-    //On crée le fichier
-    $file = new Files;
-    $file->name = $name;
-    $file->type = $type;
-    $file->ue = $ue;
-    $file->poster = $poster;
-
-    try {
-        // On crée le fichier dans la BDD
-        $file->save();
-    }
-    catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/memoires')->with('message','Ce nom de fichier est déjà utilisé.');
-    }
-
-    // Ajout du fichier sur Infomaniak
-    $destination=$type.'/'.$ue.'/';
-
-    
-    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
-    if(!$ok){
-      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
-      return redirect('admin/memoires');
-    }
-
-    session(['message' => 'Le fichier a été téléchargé avec succès.']);
-    return redirect('admin/memoires');
-  }
-
 
 
 
@@ -230,5 +180,54 @@ class FileController extends Controller
 
     session(['message' => 'Fichier(s) supprimé(s) / vidéo(s) avec succès!']);
     return redirect('admin/welcome');
+  }
+
+
+  /**
+  * Ajouter un mémoire
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addmemoire( Request $request ){
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/memoires');
+    }
+
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = 'memoires';
+    $file->ue = 'memoires';
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/memoires')->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/memoires');
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/memoires');
   }
 }
