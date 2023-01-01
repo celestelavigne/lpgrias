@@ -32,6 +32,7 @@
    Route::get('memoires','UserController@memoires');
    Route::post('addfile','FileController@addfile');
    Route::post('addmemoire','FileController@addmemoire');
+   Route::post('addcoursue1','FileController@addcoursue1');
    Route::post('downloadfiles','FileController@downloadfiles');
    Route::post('deletefiles','FileController@deletefiles');
    Route::get('utilisateurs','UserController@utilisateurs');
