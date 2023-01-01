@@ -302,4 +302,54 @@ class FileController extends Controller
     session(['message' => 'Le fichier a été téléchargé avec succès.']);
     return redirect('admin/ue1');
   }
+
+  /**
+  * Ajouter un annale dans l'ue1
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function addannaleue1( Request $request ){
+    $name=null;
+    if($request->hasFile('fichier')){
+        $name=$request->fichier->getClientOriginalName();
+    }
+    $poster=session('name');
+
+    if (!isset($name, $poster)) {
+      session(['message' => 'Veuillez renseigner toutes les données.']);
+      return redirect('admin/ue1');
+    }
+
+    
+    $type='annale';
+    $ue='ue1';
+    //On crée le fichier
+    $file = new Files;
+    $file->name = $name;
+    $file->type = $type;
+    $file->ue = $ue;
+    $file->poster = $poster;
+
+    try {
+        // On crée le fichier dans la BDD
+        $file->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/ue1')->with('message','Ce nom de fichier est déjà utilisé.');
+    }
+
+    // Ajout du fichier sur Infomaniak
+    $destination=$type.'/'.$ue.'/';
+
+    
+    $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
+    if(!$ok){
+      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      return redirect('admin/ue1');
+    }
+
+    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    return redirect('admin/ue1');
+  }
 }
