@@ -188,7 +188,7 @@ class FileController extends Controller
 
 
 
-  
+
 
 
 
@@ -259,7 +259,7 @@ class FileController extends Controller
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
   */
-  public function addcoursue1( Request $request ){
+  public function addcoursueone( Request $request ){
     $name=null;
     if($request->hasFile('fichier')){
         $name=$request->fichier->getClientOriginalName();
