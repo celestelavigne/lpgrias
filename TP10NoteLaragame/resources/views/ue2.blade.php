@@ -23,6 +23,20 @@
     <p><u><a href="mailto:celine.hernandez@chru-strasbourg.fr">celine.hernandez@chru-strasbourg.fr</a></u></p>
 
     <h4>Cours</h4>
+    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+      <p>Ajouter un cours :</p>
+      <div class="fileinput">
+        <form enctype="multipart/form-data" action="addc2" method="post">
+          @csrf
+            <input class="custom-file-input" type="file" name="fichier">
+            <input class="formcontact" value="Importer" type="submit">
+            <div class="progress">
+                <div class="bar"></div>
+                <div class="percent"></div>
+            </div>
+        </form>
+      </div>
+    <?php endif; ?>
     <ul>
         <?php
         $files = App\Files::where('type','cours')->where('ue','ue2')->get();
@@ -38,7 +52,20 @@
     </ul>
 
     <h4>Annales</h4>
-    <p>Les sujets d’examen de l’année précédente vous ont été envoyés par mail.</p>
+    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+      <p>Ajouter un cours :</p>
+      <div class="fileinput">
+        <form enctype="multipart/form-data" action="adda2" method="post">
+          @csrf
+            <input class="custom-file-input" type="file" name="fichier">
+            <input class="formcontact" value="Importer" type="submit">
+            <div class="progress">
+                <div class="bar"></div>
+                <div class="percent"></div>
+            </div>
+        </form>
+      </div>
+    <?php endif; ?>
     <ul>
         <?php
         $files = App\Files::where('type','annales')->where('ue','ue2')->get();
