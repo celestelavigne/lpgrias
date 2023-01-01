@@ -15,6 +15,7 @@
 @section('main-content')
   @parent
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+      @include('shared.message')
       <p>Ajouter un mémoire :</p>
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addmemoire" method="post">
@@ -27,7 +28,6 @@
             </div>
         </form>
       </div>
-      @include('shared.message')
     <?php endif; ?>
     <p>Vous pouvez parcourir la liste des mémoires ci-dessous :</p>
     <ul>
@@ -38,7 +38,6 @@
             <form action='downloadfiles' method='post' class="accessFile">
             @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
-              @include('shared.message')
             </form>
           </li>
         <?php endforeach; ?>
