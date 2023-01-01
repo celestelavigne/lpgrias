@@ -139,7 +139,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue1');
+      return view('ue1')->with('message', session('message') ?? null);
   }
 
   /**
@@ -152,7 +152,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue2');
+      return view('ue2')->with('message', session('message') ?? null);
   }
 
   /**
@@ -165,7 +165,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue3');
+      return view('ue3')->with('message', session('message') ?? null);
   }
 
   /**
@@ -178,7 +178,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue4');
+      return view('ue4')->with('message', session('message') ?? null);
   }
 
   /**
@@ -191,7 +191,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue5');
+      return view('ue5')->with('message', session('message') ?? null);
   }
 
   /**
@@ -204,7 +204,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue6');
+      return view('ue6')->with('message', session('message') ?? null);
   }
 
   /**
@@ -217,7 +217,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue7');
+      return view('ue7')->with('message', session('message') ?? null);
   }
 
   /**
@@ -230,7 +230,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue8');
+      return view('ue8')->with('message', session('message') ?? null);
   }
 
   /**
@@ -243,7 +243,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
-      return view('ue9');
+      return view('ue9')->with('message', session('message') ?? null);
   }
 
   /**
@@ -256,7 +256,7 @@ class UserController extends Controller
     if(session('role') === 'public')
       return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder aux mémoires !");
     else
-      return view('memoires')->with('message', session('message') ?? null);;
+      return view('memoires')->with('message', session('message') ?? null);
   }
 
   /**
