@@ -619,6 +619,20 @@ td {
   background-color: transparent;
 }
 
+div.flexue {
+  display: flex; 
+  flex-direction: row; 
+  flew-wrap: wrap; 
+  flew-grow: 1; 
+  justify-content: space-between;
+}
+div.responsableue{
+  margin-left: 10px;
+  padding: 10px;
+  border-radius: 5px;
+  box-shadow: 0 0 20px 0 rgb(0 0 0 / 20%), 0 5px 5px 0 rgb(0 0 0 / 24%);
+}
+
 .progress { 
   background: rgba(255,255,255,0.1);
   justify-content: flex-start;
