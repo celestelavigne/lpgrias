@@ -36,18 +36,18 @@
         <?php endif; ?>
         <p>Vous pouvez parcourir la liste des cours ci-dessous :</p>
         <div class="downloadfiles">
-            <?php
-            $files = App\Files::where('type','cours')->where('ue','ue3')->get();
-            foreach ($files as $file) : ?>
-              <div>
-                <p><?php echo "<b>- $file->name</b>"?></p>
-                <form action='downloadfiles' method='post'>
-                @csrf
-                  <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
-                  <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
-                </form>
-              </div>
-            <?php endforeach; ?>
+          <?php
+          $files = App\Files::where('type','cours')->where('ue','ue3')->get();
+          foreach ($files as $file) : ?>
+            <div>
+              <p><?php echo "<b>- $file->name</b>"?></p>
+              <form action='downloadfiles' method='post'>
+              @csrf
+                <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
+              </form>
+            </div>
+          <?php endforeach; ?>
         </div>
 
         <h4>Annales</h4>
@@ -67,18 +67,18 @@
         <?php endif; ?>
         <p>Vous pouvez parcourir la liste des annales ci-dessous :</p>
         <div class="downloadfiles">
-            <?php
-            $files = App\Files::where('type','annales')->where('ue','ue3')->get();
-            foreach ($files as $file) : ?>
-              <div>
-                <p><?php echo "<b>- $file->name</b>"?></p>
-                <form action='downloadfiles' method='post'>
-                @csrf
-                  <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
-                  <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
-                </form>
-              </div>
-            <?php endforeach; ?>
+          <?php
+          $files = App\Files::where('type','annales')->where('ue','ue3')->get();
+          foreach ($files as $file) : ?>
+            <div>
+              <p><?php echo "<b>- $file->name</b>"?></p>
+              <form action='downloadfiles' method='post'>
+              @csrf
+                <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
+              </form>
+            </div>
+          <?php endforeach; ?>
         </div>
       </div>  
       <div style="margin-left: 10px;">
