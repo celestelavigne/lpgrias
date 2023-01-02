@@ -17,63 +17,73 @@
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
       @include('shared.message')
     <?php endif; ?>
-    <h4>Responsable de l’UE :</h4>
-    <p>Mme Martine KAJOCH</p>
-    <p><u><a href="mailto:mkajoch@yahoo.fr">mkajoch@yahoo.fr</a></u></p>
-
-    <h4>Cours</h4>
-    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
-      <p>Ajouter un cours :</p>
-      <div class="fileinput">
-        <form enctype="multipart/form-data" action="addc6" method="post">
-          @csrf
-            <input class="custom-file-input" type="file" name="fichier">
-            <input class="formcontact" value="Importer" type="submit">
-            <div class="progress">
-                <div class="bar"></div>
-                <div class="percent"></div>
-            </div>
-        </form>
-      </div>
-    <?php endif; ?>
-    <ul>
-        <?php
-        $files = App\Files::where('type','cours')->where('ue','ue6')->get();
-        foreach ($files as $file) : ?>
-          <li>
-            <form action='downloadfiles' method='post'>
-            @csrf
-              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
+    <div class="flexue">
+      <div>
+        <h4>Cours</h4>
+        <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+          <p>Ajouter un cours :</p>
+          <div class="fileinput">
+            <form enctype="multipart/form-data" action="addc6" method="post">
+              @csrf
+                <input class="custom-file-input" type="file" name="fichier">
+                <input class="formcontact" value="Importer" type="submit">
+                <div class="progress">
+                    <div class="bar"></div>
+                    <div class="percent"></div>
+                </div>
             </form>
-          </li>
-        <?php endforeach; ?>
-    </ul>
-
-    <h4>Annales</h4>
-    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
-      <p>Ajouter un annale :</p>
-      <div class="fileinput">
-        <form enctype="multipart/form-data" action="adda6" method="post">
-          @csrf
-            <input class="custom-file-input" type="file" name="fichier">
-            <input class="formcontact" value="Importer" type="submit">
-            <div class="progress">
-                <div class="bar"></div>
-                <div class="percent"></div>
+          </div>
+        <?php endif; ?>
+        <p>Vous pouvez parcourir la liste des cours ci-dessous :</p>
+        <div class="downloadfiles">
+          <?php
+          $files = App\Files::where('type','cours')->where('ue','ue6')->get();
+          foreach ($files as $file) : ?>
+            <div>
+              <p><?php echo "<b>- $file->name</b>"?></p>
+              <form action='downloadfiles' method='post'>
+              @csrf
+              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
+              </form>
             </div>
-        </form>
-      </div>
-    <?php endif; ?>
-    <ul>
-        <?php
-        $files = App\Files::where('type','annales')->where('ue','ue6')->get();
-        foreach ($files as $file) : ?>
-          <li>
-            <form action='downloadfiles' method='post'>
-            @csrf
-              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
+          <?php endforeach; ?>
+        </div>
+
+        <h4>Annales</h4>
+        <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+          <p>Ajouter un annale :</p>
+          <div class="fileinput">
+            <form enctype="multipart/form-data" action="adda6" method="post">
+              @csrf
+                <input class="custom-file-input" type="file" name="fichier">
+                <input class="formcontact" value="Importer" type="submit">
+                <div class="progress">
+                    <div class="bar"></div>
+                    <div class="percent"></div>
+                </div>
             </form>
-          </li>
-        <?php endforeach; ?>
-    </ul>
+          </div>
+        <?php endif; ?>
+        <p>Vous pouvez parcourir la liste des annales ci-dessous :</p>
+        <div class="downloadfiles">
+          <?php
+          $files = App\Files::where('type','annales')->where('ue','ue6')->get();
+          foreach ($files as $file) : ?>
+            <div>
+              <p><?php echo "<b>- $file->name</b>"?></p>
+              <form action='downloadfiles' method='post'>
+              @csrf
+              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
+              </form>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+      <div style="margin-left: 10px;">
+        <h4>Responsable de l’UE</h4>
+        <p><b>Mme Martine KAJOCH</b></br>
+        <u><a href="mailto:mkajoch@yahoo.fr">mkajoch@yahoo.fr</a></u></p>
+      </div>
 @endsection

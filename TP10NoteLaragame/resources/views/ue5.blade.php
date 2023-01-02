@@ -82,8 +82,8 @@
         </div>
       </div>
       <div style="margin-left: 10px;">
-        <h4>Responsable de l’UE :</h4>
-        <p>Dr Julie SCHOLLER</br>
+        <h4>Responsable de l’UE</h4>
+        <p><b>Dr Julie SCHOLLER</b></br>
         Praticien hospitalier, pharmacien responsable de l’unité de stérilisation</br>
         Pharmacie – Stérilisation</br>
         Hôpitaux Universitaires de Strasbourg</br>
