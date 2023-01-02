@@ -48,7 +48,7 @@
                 </form>
               </div>
             <?php endforeach; ?>
-        </ul>
+        </div>
 
         <h4>Annales</h4>
         <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
@@ -79,7 +79,7 @@
                 </form>
               </div>
             <?php endforeach; ?>
-        </ul>
+        </div>
       </div>  
       <div style="margin-left: 10px;">
         <h4>Responsable de l’UE :</h4>
