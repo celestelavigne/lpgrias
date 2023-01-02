@@ -30,16 +30,18 @@
       </div>
     <?php endif; ?>
     <p>Vous pouvez parcourir la liste des mémoires ci-dessous :</p>
-    <ul>
-        <?php
-        $files = App\Files::where('type','memoires')->where('ue','memoires')->get();
-        foreach ($files as $file) : ?>
-          <li>
-            <form action='downloadfiles' method='post' class="accessFile">
-            @csrf
-              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
-            </form>
-          </li>
-        <?php endforeach; ?>
-    </ul>
+    <div class="downloadfiles">
+      <?php
+      $files = App\Files::where('type','memoires')->where('ue','memoires')->get();
+      foreach ($files as $file) : ?>
+        <div>
+          <p><?php echo "<b>- $file->name</b>"?></p>
+          <form action='downloadfiles' method='post'>
+          @csrf
+          <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+            <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
+          </form>
+        </div>
+      <?php endforeach; ?>
+    </div>
 @endsection
