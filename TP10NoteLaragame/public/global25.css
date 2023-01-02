@@ -626,6 +626,23 @@ div.flexue {
   flew-grow: 1; 
   justify-content: space-between;
 }
+div.downloadfiles {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  justify-content: center;
+}
+div.downloadfiles > div {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  flex-grow: 1;
+  justify-content: start;
+}
+div.downloadfiles > div > form {
+  margin-left: 5px;
+}
 
 .progress { 
   background: rgba(255,255,255,0.1);

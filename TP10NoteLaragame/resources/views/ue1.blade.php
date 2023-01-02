@@ -64,20 +64,20 @@
           </div>
         <?php endif; ?>
         <p>Vous pouvez parcourir la liste des annales ci-dessous :</p>
-        <ul>
+        <div class="downloadfiles">
           <?php
           $files = App\Files::where('type','annales')->where('ue','ue1')->get();
           foreach ($files as $file) : ?>
-            <li>
+            <div>
+              <p>".$file->name."</p>
               <form action='downloadfiles' method='post'>
-              @csrf
+                @csrf
                 <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
-                <p>".$file->name."</p>
                 <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;float:right;width: 42px;height: 42px;'>"?>
               </form>
-            </li>
+            </div>
           <?php endforeach; ?>
-        </ul>
+          </div>
       </div>
       <div style="margin-left: 10px;">
         <h4>Responsable de l’UE :</h4>
