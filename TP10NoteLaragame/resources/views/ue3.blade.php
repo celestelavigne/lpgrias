@@ -82,7 +82,7 @@
         </div>
       </div>  
       <div style="margin-left: 10px;">
-        <h4>Responsable de l’UE :</h4>
+        <h4>Responsable de l’UE</h4>
         <p><b>Dr Jacinthe FOEGLE</b></br>
         Praticien hospitalier, médecin épidémiologiste hygiéniste</br>
         Equipe Opérationnelle d’Hygiène</br>

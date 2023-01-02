@@ -82,7 +82,7 @@
           </div>
       </div>
       <div style="margin-left: 10px;">
-        <h4>Responsable de l’UE :</h4>
+        <h4>Responsable de l’UE</h4>
         <p><b>Dr Céline MENARD</b></br>
         Praticien hospitalier, pharmacien biologiste hygiéniste</br>
         Laboratoire de Microbiologie Environnementale</br>

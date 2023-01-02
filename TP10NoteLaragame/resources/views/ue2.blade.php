@@ -82,7 +82,7 @@
         </div>
       </div>
       <div style="margin-left: 10px;">
-        <h4>Responsable de l’UE :</h4>
+        <h4>Responsable de l’UE</h4>
         <p><b>Dr Céline HERNANDEZ</b></br>
         Praticien hospitalier, médecin biologiste hygiéniste</br>
         Equipe Opérationnelle d’Hygiène</br>

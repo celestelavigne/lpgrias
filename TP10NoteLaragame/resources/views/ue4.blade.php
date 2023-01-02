@@ -82,7 +82,7 @@
         </div>
       </div>
       <div style="margin-left: 10px;">
-        <h4>Responsable de l’UE :</h4>
+        <h4>Responsable de l’UE</h4>
         <p><b>Béatrice TURCAN</b></br>
         Cadre supérieur de santé hygiéniste</br>
         Equipe Opérationnelle d’Hygiène</br>
