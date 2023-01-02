@@ -69,7 +69,7 @@
           $files = App\Files::where('type','annales')->where('ue','ue1')->get();
           foreach ($files as $file) : ?>
             <div>
-              <p>".$file->name."</p>
+              <p><?php echo ".$file->name."?></p>
               <form action='downloadfiles' method='post'>
                 @csrf
                 <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
