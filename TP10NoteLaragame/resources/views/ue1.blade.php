@@ -35,18 +35,20 @@
           </div>
         <?php endif; ?>
         <p>Vous pouvez parcourir la liste des cours ci-dessous :</p>
-        <ul>
+        <div class="downloadfiles">
           <?php
           $files = App\Files::where('type','cours')->where('ue','ue1')->get();
           foreach ($files as $file) : ?>
-            <li>
+            <div>
+              <p><?php echo "<b>- $file->name</b>"?></p>
               <form action='downloadfiles' method='post'>
               @csrf
-                <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
+                <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
               </form>
-            </li>
+            </div>
           <?php endforeach; ?>
-        </ul>
+          </div>
 
         <h4>Annales</h4>
         <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
