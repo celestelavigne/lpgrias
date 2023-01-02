@@ -34,6 +34,7 @@
             </form>
           </div>
         <?php endif; ?>
+        <p>Vous pouvez parcourir la liste des cours ci-dessous :</p>
         <ul>
           <?php
           $files = App\Files::where('type','cours')->where('ue','ue1')->get();
@@ -62,6 +63,7 @@
             </form>
           </div>
         <?php endif; ?>
+        <p>Vous pouvez parcourir la liste des annales ci-dessous :</p>
         <ul>
           <?php
           $files = App\Files::where('type','annales')->where('ue','ue1')->get();
@@ -69,13 +71,14 @@
             <li>
               <form action='downloadfiles' method='post'>
               @csrf
-                <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'><input value='". $file->name . "' type='submit'>"?>
+                <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;float:right;width: 42px;height: 42px;'>"?>
               </form>
             </li>
           <?php endforeach; ?>
         </ul>
       </div>
-      <div class="responsableue">
+      <div style="margin-left: 10px;">
         <h4>Responsable de l’UE :</h4>
         <p><b>Dr Céline MENARD</b></br>
         Praticien hospitalier, pharmacien biologiste hygiéniste</br>
