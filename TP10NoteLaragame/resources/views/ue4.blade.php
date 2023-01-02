@@ -90,4 +90,5 @@
         Tél. : 03.69.55.15.14</br>
         <u><a href="mailto:beatrice.turcan@chru-strasbourg.fr">beatrice.turcan@chru-strasbourg.fr</a></u></p>
       </div>
+    </div>  
 @endsection

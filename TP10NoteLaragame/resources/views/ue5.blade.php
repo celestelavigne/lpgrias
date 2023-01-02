@@ -89,5 +89,6 @@
         Hôpitaux Universitaires de Strasbourg</br>
         Tél. : 03.69.55.11.49</br>
         <u><a href="mailto:julie.scholler@chru-strasbourg.fr">julie.scholler@chru-strasbourg.fr </a></u></p>
-      </div>    
+      </div> 
+    </div>     
 @endsection

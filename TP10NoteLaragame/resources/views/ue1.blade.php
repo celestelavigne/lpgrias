@@ -90,4 +90,5 @@
         Tél. : 03.69.55.14.29</br>
         <u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
       </div>
+    </div>  
 @endsection

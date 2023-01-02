@@ -86,4 +86,5 @@
         <p><b>Mme Martine KAJOCH</b></br>
         <u><a href="mailto:mkajoch@yahoo.fr">mkajoch@yahoo.fr</a></u></p>
       </div>
+    </div>  
 @endsection

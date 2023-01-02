@@ -90,4 +90,5 @@
         Tél. : 03.69.55.15.11</br>
         <u><a href="mailto:celine.hernandez@chru-strasbourg.fr">celine.hernandez@chru-strasbourg.fr</a></u></p>
       </div>
+    </div>  
 @endsection

@@ -90,4 +90,5 @@
         Tél. : 03.69.55.15.12</br>
         <u><a href="mailto:jacinthe.foegle@chru-strasbourg.fr">jacinthe.foegle@chru-strasbourg.fr</a></u></p>
       </div>
+    </div>  
 @endsection
