@@ -73,7 +73,7 @@
               <form action='downloadfiles' method='post'>
                 @csrf
                 <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
-                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;float:right;width: 42px;height: 42px;'>"?>
+                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
               </form>
             </div>
           <?php endforeach; ?>
