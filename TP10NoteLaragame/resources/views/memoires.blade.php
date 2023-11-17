@@ -17,6 +17,7 @@
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
       @include('shared.message')
       <p>Ajouter un mémoire :</p>
+      <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
       <div class="fileinput">
         <form enctype="multipart/form-data" action="addmemoire" method="post">
           @csrf
