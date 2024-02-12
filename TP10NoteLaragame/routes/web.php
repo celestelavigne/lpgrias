@@ -33,8 +33,6 @@
    Route::get('memoires','UserController@memoires');
    Route::post('addfile','FileController@addfile');
    Route::post('addmemoire','FileController@addmemoire');
-   Route::post('addc1','FileController@addc1');
-   Route::post('adda1','FileController@adda1');
    Route::post('addc2','FileController@addc2');
    Route::post('adda2','FileController@adda2');
    Route::post('addc3','FileController@addc3');
