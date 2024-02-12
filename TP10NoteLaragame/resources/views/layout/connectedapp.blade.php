@@ -91,7 +91,7 @@
       <p>
         <a style="color: white;" href="../plandusite">Plan du site</a> | 
         <a style="color: white;" href="../mentionslegales">Mentions légales</a> | 
-        Copyright © 2022 Céleste Lavigne
+        Copyright © 2024 Céleste Lavigne
       </p>
 		</footer>
 

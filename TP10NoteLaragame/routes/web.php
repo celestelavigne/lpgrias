@@ -20,6 +20,7 @@
    Route::get('deleteuser','UserController@deleteuser');
    Route::get('formpassword','UserController@formpassword');
    Route::get('welcome','UserController@welcome');
+   Route::post('addcoursannalememoire','FileController@addcoursannalememoire');
    Route::get('ue1','UserController@ue1');
    Route::get('ue2','UserController@ue2');
    Route::get('ue3','UserController@ue3');
