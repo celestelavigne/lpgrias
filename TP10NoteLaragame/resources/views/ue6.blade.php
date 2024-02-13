@@ -24,8 +24,10 @@
           <p>Ajouter un cours :</p>
           <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
           <div class="fileinput">
-            <form enctype="multipart/form-data" action="addc6" method="post">
+            <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
               @csrf
+                <input id="ue" name="ue" value="ue6" type="hidden">
+                <input id="type" name="type" value="cours" type="hidden">
                 <input class="custom-file-input" type="file" name="fichier">
                 <input class="formcontact" value="Importer" type="submit">
                 <div class="progress">
@@ -56,8 +58,10 @@
           <p>Ajouter un annale :</p>
           <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
           <div class="fileinput">
-            <form enctype="multipart/form-data" action="adda6" method="post">
+            <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
               @csrf
+                <input id="ue" name="ue" value="ue6" type="hidden">
+                <input id="type" name="type" value="annales" type="hidden">
                 <input class="custom-file-input" type="file" name="fichier">
                 <input class="formcontact" value="Importer" type="submit">
                 <div class="progress">
