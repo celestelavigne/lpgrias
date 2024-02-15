@@ -621,8 +621,8 @@ td {
 div.flexue {
   display: flex; 
   flex-direction: row; 
-  flew-wrap: wrap; 
-  flew-grow: 1; 
+  flex-wrap: wrap; 
+  flex-grow: 1; 
   justify-content: space-between;
 }
 div.downloadfiles {
