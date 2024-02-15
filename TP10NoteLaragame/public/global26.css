@@ -596,11 +596,9 @@ td {
 }
 .coursEtAnnales > a {
   margin: 4px;
-  padding: 5px;
   width: 250px;
   border: 1px solid;
   color: #15615d;
-  border-radius: 5px;
   background-size: 100% 200%;
   background-image: linear-gradient(to top, #15615d 50%, transparent 50%);
   transition: background-position 0.3s;
@@ -610,13 +608,14 @@ td {
   color: white;
   text-decoration: none;
 }
-
-.coursEtAnnales > a > span {
-  font-size: 30px;
-  font-weight: bold;
+.coursEtAnnales > a > div {
+  height: 90px;
 }
 .coursEtAnnales > a > p {
   background-color: transparent;
+  margin: 2px;
+  padding-left: 3px;
+  padding-right: 3px;
 }
 
 div.flexue {
