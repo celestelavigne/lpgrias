@@ -19,43 +19,43 @@
     <p style="text-align: center;">Vous trouverez ci-dessous les liens d'accès aux différents cours, annales et mémoires de la licence pro. GRIAS :</p>  
     <div class="coursEtAnnales">
       <a href="ue1">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/brunabstract.jpg);"></div>
         <p><b>UE 1 :</b> Microbiologie des infections associées aux soins</p>
       </a>
       <a href="ue2">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/vertfabstract.jpg);"></div>
         <p><b>UE 2 :</b> Infections associées aux soins : définitions, épidémiologie, facteurs de risque</p>
       </a>
       <a href="ue3">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/violetabstract.jpg);"></div>
         <p><b>UE 3 :</b> Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS</p>
       </a>
       <a href="ue4">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/bleuabstract.jpg);"></div>
         <p><b>UE 4 :</b> Prévention des infections associées aux soins</p>
       </a>
       <a href="ue5">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/jauneabstract.jpg);"></div>
         <p><b>UE 5 :</b> Gestion des dispositifs médicaux et des locaux hospitaliers</p>
       </a>
       <a href="ue6">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/rougeabstract.jpg);"></div>
         <p><b>UE 6 :</b> Communication et management de projets</p>
       </a>
       <a href="ue7">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/vertabstract.jpg);"></div>
         <p><b>UE 7 :</b> Responsabilité médicale en matière d’infection associée aux soins</p>
       </a>
       <a href="ue8">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/cyanabstract.jpg);"></div>
         <p><b>UE 8 :</b> Qualité et gestion des risques dans les établissements de santé</p>
       </a>
       <a href="ue9">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/orangeabstract.jpg);"></div>
         <p><b>UE 9 :</b> Pédagogie, informatique et anglais médical</p>
       </a>
       <a href="memoires">
-        <div style="background-image: url(../image/bgvirusvert.jpg);"></div>
+        <div style="background-image: url(../image/grisabstract.jpg);"></div>
         <p><b>Mémoires</b></p>
       </a>
     </div>
