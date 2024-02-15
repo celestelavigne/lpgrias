@@ -598,9 +598,9 @@ td {
   margin: 3px;
   width: 280px;
   border: 1px solid;
-  color: #15615d;
+  color: #1e5194;
   background-size: 100% 200%;
-  background-image: linear-gradient(to top, #15615d 50%, transparent 50%);
+  background-image: linear-gradient(to top, #1e5194 50%, transparent 50%);
   transition: background-position 0.3s;
 }
 .coursEtAnnales > a:hover,.coursEtAnnales > a:active,.coursEtAnnales > a:focus {
