@@ -43,7 +43,6 @@
           $files = App\Files::where('type','cours')->where('ue','ue6')->get();
           foreach ($files as $file) : ?>
             <div>
-              <p><?php echo "<b>- $file->name</b>"?></p>
               <form action='downloadfiles' method='post'>
               @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
