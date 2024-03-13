@@ -43,12 +43,14 @@
           $files = App\Files::where('type','cours')->where('ue','ue2')->get();
           foreach ($files as $file) : ?>
             <div>
-            <p><?php echo "<b>- $file->name</b>"?></p>
-            <form action='downloadfiles' method='post'>
-            @csrf
+              <form action='downloadfiles' method='post'>
+              @csrf
               <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
-              <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
-            </form>
+                <button type='submit' class='download-file-submit'>
+                  <img src='../image/icoDownload.png' alt='Icone' class='download-file-icon'>
+                  ". $file->name . "
+                </button>"?>
+              </form>
           </div>
           <?php endforeach; ?>
         </div>
@@ -77,11 +79,13 @@
           $files = App\Files::where('type','annales')->where('ue','ue2')->get();
           foreach ($files as $file) : ?>
             <div>
-              <p><?php echo "<b>- $file->name</b>"?></p>
               <form action='downloadfiles' method='post'>
               @csrf
-                <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
-                <input type='image' src='../image/icoDownload.png' alt='Submit' value='". $file->name . "' class='oppacityAnim' style='padding: 3px;width: 35px;height: 35px;'>"?>
+              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                <button type='submit' class='download-file-submit'>
+                  <img src='../image/icoDownload.png' alt='Icone' class='download-file-icon'>
+                  ". $file->name . "
+                </button>"?>
               </form>
             </div>
           <?php endforeach; ?>
