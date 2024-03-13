@@ -642,6 +642,22 @@ div.downloadfiles > div {
 div.downloadfiles > div > form {
   margin-left: 5px;
 }
+.download-file-submit {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: 1px solid #ccc;
+  margin: 2px;
+  padding: 10px 20px;
+  border-radius: 3px;
+  font-size: 15px;
+  color: #333;
+}
+.download-file-icon {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+}
 
 .progress { 
   background: rgba(255,255,255,0.1);
