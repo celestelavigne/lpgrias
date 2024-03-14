@@ -50,6 +50,7 @@
    Route::post('addc9','FileController@addc9');
    Route::post('adda9','FileController@adda9');
    Route::post('downloadfiles','FileController@downloadfiles');
+   /*Route::post('deletefile','FileController@deletefile');*/
    Route::post('deletefiles','FileController@deletefiles');
    Route::get('utilisateurs','UserController@utilisateurs');
    Route::post('updateUserDatabase','UserController@updateUserDatabase');
