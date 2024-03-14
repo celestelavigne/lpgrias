@@ -97,5 +97,6 @@
 
     @yield('footer-scripts')
     @include('scripts.dateScript')
+    @include('scripts.confirmDeleteScript')
   </body>
 </html>
