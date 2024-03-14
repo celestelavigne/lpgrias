@@ -656,6 +656,7 @@ div.downloadfiles > div > form {
 }
 .download-file-submit:hover {
   background-color: #c5deff;
+  cursor: pointer;
 }
 .download-file-submit:active {
   transform: scale(0.95);
