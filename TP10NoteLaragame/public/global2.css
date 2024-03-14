@@ -667,6 +667,21 @@ div.downloadfiles > div > form {
   height: 35px;
   margin-right: 10px;
 }
+.remove-file-submit {
+  background-color: transparent;
+  border: none;
+  margin: 5px;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+.remove-file-submit:hover, .download-file-submit:active {
+  opacity: 0.3;
+  cursor: pointer;
+}
+.remove-file-icon {
+  width: 40px;
+  height: 40px;
+}
 
 .progress { 
   background: rgba(255,255,255,0.1);

@@ -87,6 +87,16 @@
                   ". $file->name . "
                 </button>"?>
               </form>
+              <?php if((session('name') === $file->poster && session('role') === 'professeur') || session('role') === 'admin') : ?>
+                <form action='deletefile' method='post'>
+                  @csrf
+                  <?php
+                  echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                  <button type='submit' class='remove-file-submit'>
+                    <img src='../image/ic_remove.png' alt='Icone' class='remove-file-icon'>
+                  </button>"?>
+                </form>
+              <?php endif; ?>
             </div>
           <?php endforeach; ?>
         </div>
