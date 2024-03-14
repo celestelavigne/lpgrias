@@ -21,7 +21,7 @@ header {
 
 main {
   background: #f2f2f2;
-  width: 900px;
+  width: 1000px;
   margin:auto;
 }
 
@@ -194,7 +194,7 @@ nav{
 
 .navbar {
   overflow: hidden;
-  width: 960px;
+  width: 1060px;
   margin: auto;
   display: flex;
   flex-direction: row;
