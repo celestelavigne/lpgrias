@@ -652,10 +652,17 @@ div.downloadfiles > div > form {
   border-radius: 3px;
   font-size: 15px;
   color: #333;
+  transition: all 0.3s ease;
+}
+.download-file-submit:hover {
+  background-color: #c5deff;
+}
+.download-file-submit:active {
+  transform: scale(0.95);
 }
 .download-file-icon {
-  width: 30px;
-  height: 30px;
+  width: 35px;
+  height: 35px;
   margin-right: 10px;
 }
 
