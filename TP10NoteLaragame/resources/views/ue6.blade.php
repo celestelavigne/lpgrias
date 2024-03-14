@@ -56,6 +56,7 @@
                     $icone = 'ic_docx.png';
                     break;
                 case 'ppt':
+                case 'pptx':  
                     $icone = 'ic_ppt.png';
                     break;
                 case 'jpg':
@@ -127,6 +128,7 @@
                       $icone = 'ic_docx.png';
                       break;
                   case 'ppt':
+                  case 'pptx':  
                       $icone = 'ic_ppt.png';
                       break;
                   case 'jpg':

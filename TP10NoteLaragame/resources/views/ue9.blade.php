@@ -45,9 +45,45 @@
             <div>
               <form action='downloadfiles' method='post'>
               @csrf
-              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+              <?php
+              $extension = pathinfo($file->name, PATHINFO_EXTENSION);
+              switch ($extension) {
+                case 'pdf':
+                    $icone = 'ic_pdf.png';
+                    break;
+                case 'doc':
+                case 'docx':
+                    $icone = 'ic_docx.png';
+                    break;
+                case 'ppt':
+                case 'pptx':  
+                    $icone = 'ic_ppt.png';
+                    break;
+                case 'jpg':
+                    $icone = 'ic_jpg.png';
+                    break;
+                case 'jpeg':
+                    $icone = 'ic_jpeg.png';
+                    break;
+                case 'png':
+                    $icone = 'ic_png.png';
+                    break;
+                case 'txt':
+                    $icone = 'ic_txt.png';
+                    break;
+                case 'mp3':
+                    $icone = 'ic_mp3.png';
+                    break;
+                case 'mp4':
+                    $icone = 'ic_mp4.png';
+                    break;    
+                default:
+                    $icone = 'icoDownload.png';
+                    break;
+              }
+              echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
                 <button type='submit' class='download-file-submit'>
-                  <img src='../image/icoDownload.png' alt='Icone' class='download-file-icon'>
+                  <img src='../image/". $icone ."' alt='Icone' class='download-file-icon'>
                   ". $file->name . "
                 </button>"?>
               </form>
@@ -81,9 +117,45 @@
             <div>
               <form action='downloadfiles' method='post'>
               @csrf
-              <?php echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+              <?php
+              $extension = pathinfo($file->name, PATHINFO_EXTENSION);
+              switch ($extension) {
+                case 'pdf':
+                    $icone = 'ic_pdf.png';
+                    break;
+                case 'doc':
+                case 'docx':
+                    $icone = 'ic_docx.png';
+                    break;
+                case 'ppt':
+                case 'pptx':  
+                    $icone = 'ic_ppt.png';
+                    break;
+                case 'jpg':
+                    $icone = 'ic_jpg.png';
+                    break;
+                case 'jpeg':
+                    $icone = 'ic_jpeg.png';
+                    break;
+                case 'png':
+                    $icone = 'ic_png.png';
+                    break;
+                case 'txt':
+                    $icone = 'ic_txt.png';
+                    break;
+                case 'mp3':
+                    $icone = 'ic_mp3.png';
+                    break;
+                case 'mp4':
+                    $icone = 'ic_mp4.png';
+                    break;    
+                default:
+                    $icone = 'icoDownload.png';
+                    break;
+              }
+              echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
                 <button type='submit' class='download-file-submit'>
-                  <img src='../image/icoDownload.png' alt='Icone' class='download-file-icon'>
+                  <img src='../image/". $icone ."' alt='Icone' class='download-file-icon'>
                   ". $file->name . "
                 </button>"?>
               </form>
