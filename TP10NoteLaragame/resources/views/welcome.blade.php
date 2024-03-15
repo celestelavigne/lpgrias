@@ -89,7 +89,7 @@
       </div>
     <?php endif; ?>
 
-    <?php if(session('role') === 'admin') : ?>
+    <?php /*if(session('role') === 'admin') : ?>
       <h4>Panneau de suppression cours, annales et mémoires</h4>
       @include('shared.message')
       <p class="alertinfo">Vous pouvez supprimer tous les fichiers peut importe l'auteur.</p>
@@ -116,7 +116,7 @@
           <input class="formcontact" value="Supprimer" type="submit">
         </form>
       </div>
-    <?php endif; ?>
+    <?php endif; */?>
   <?php endif; ?>
 @endsection
 

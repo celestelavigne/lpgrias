@@ -16,21 +16,20 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function downloadfiles( Request $request ){
-    if(!$request->has('filepath')){
-      session(['message' => 'Aucun fichier téléchargeable.']);
-      return;
+    if(!$request->has('filepath', 'page')){
+      redirect('admin/welcome')->with('message','Aucun fichier téléchargeable.');
     }
 
     $filepath=$request->input('filepath');
+    $page=$request->input('page');
 
     //Telechargement du fichier
     try{
-      session(['message' => 'Fichier téléchargé avec succès!']);
+      session(['message' => 'Fichier téléchargé avec succès !']);
       return response()->download(storage_path("app/public/".$filepath));
     }
     catch(Exception $e){
-      session(['message' => 'Aucun fichier téléchargeable : '.$e]);
-      return;
+      redirect('admin/'.$page)->with('message','Aucun fichier téléchargeable : '.$e);
     }
   }
 
@@ -66,7 +65,7 @@ class FileController extends Controller
     catch (\Illuminate\Database\QueryException $e) {
         return redirect('admin/'.$page)->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données.");
     }
-    
+
     return redirect('admin/'.$page)->with('message','Fichier(s) supprimé(s) / vidéo(s) avec succès!');
   }
 
