@@ -89,7 +89,7 @@
       </div>
     <?php endif; ?>
 
-    <?php if(session('role') === 'admin') : ?>
+    <?php if(session('role') === 'admin') : ?> 
       <h4>Panneau de suppression cours, annales et mémoires</h4>
       @include('shared.message')
       <p class="alertinfo">Vous pouvez supprimer tous les fichiers peut importe l'auteur.</p>
@@ -115,6 +115,43 @@
           <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
           <input class="formcontact" value="Supprimer" type="submit">
         </form>
+      </div>
+      <p class="alertinfo">Vous pouvez supprimer tous les fichiers peut importe l'auteur.</p>
+      <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier pour son importation.</p>
+      <button class="hidePannelButton"> UE 1 </button>
+      <div class="pannelUe">
+        <div>
+          <p>Ajouter un cours :</p>
+          <div class="fileinput">
+            <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+              @csrf
+                <input id="ue" name="ue" value="ue1" type="hidden">
+                <input id="type" name="type" value="cours" type="hidden">
+                <input class="custom-file-input" type="file" name="fichier">
+                <input class="formcontact" value="Importer" type="submit">
+                <div class="progress">
+                    <div class="bar"></div>
+                    <div class="percent"></div>
+                </div>
+            </form>
+          </div>
+        </div>
+        <div class="fileinput">
+          <form action='deletefiles' method='post'>
+          @csrf
+            <ul>
+              <?php
+                $files = App\Files::where('type','cours')->where('ue','ue1')->get();
+                foreach ($files as $file) : ?>
+                  <li>
+                      <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                  </li>
+              <?php endforeach; ?>
+            </ul>
+            <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+            <input class="formcontact" value="Supprimer" type="submit">
+          </form>
+        </div>
       </div>
     <?php endif; ?>
   <?php endif; ?>

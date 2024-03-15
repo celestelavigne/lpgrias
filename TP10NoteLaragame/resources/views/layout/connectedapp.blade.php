@@ -98,5 +98,6 @@
     @yield('footer-scripts')
     @include('scripts.dateScript')
     @include('scripts.confirmDeleteScript')
+    @include('scripts.hidePannelsScript')
   </body>
 </html>
