@@ -92,6 +92,7 @@
                   @csrf
                   <?php
                   echo "<input type='hidden' name='filepath' value='".$file->type ."/". $file->ue ."/". $file->name."'>
+                  <input type='hidden' name='fileid' value='".$file->id."'>
                   <button type='submit' class='remove-file-submit'>
                     <img src='../image/ic_remove.png' alt='Icone' class='remove-file-icon'>
                   </button>"?>

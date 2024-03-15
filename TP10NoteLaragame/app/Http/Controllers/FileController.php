@@ -43,63 +43,33 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function deletefile( Request $request ){
-    if(!$request->has('filepath')){
+    if(!$request->has('filepath', 'fileid')){
       session(['message' => 'Aucun fichier à supprimer.']);
       return;
     }
 
     $filepath=$request->input('filepath');
+    $fileid=$request->input('fileid');
 
-    $fichiers=$request->input('fichiers');
-    $videosfiles=$request->input('videosfiles');
-    if((empty($fichiers)) && (empty($videosfiles))){
-      session(['message' => 'Aucun fichier / vidéo à supprimer.']);
-      return redirect('admin/welcome');
+    //Suppression de l'espace de stockage
+    try{
+      Storage::delete($filepath);
     }
-
-    if(!empty($fichiers)){
-      foreach($fichiers as $fichier){
-        //Suppression de la BDD
-        try{
-          $file=Files::where('id',$fichier)->first();
-        }
-        catch (\Illuminate\Database\QueryException $e) {
-            return redirect('admin/welcome')->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données.");
-        }
-
-        //Suppression de l'espace de stockage
-        $filepath=$file->type."/".$file->ue."/".$file->name;
-        try{
-          Storage::delete($filepath);
-        }
-        catch (Exception $e) {
-            return redirect('signup')->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus sur l'espace de stockage.");
-        }
-
-        //Suppression de la BDD
-        try{
-          $file=Files::destroy('id',$fichier);
-        }
-        catch (\Illuminate\Database\QueryException $e) {
-            return redirect('admin/welcome')->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données.");
-        }
-      }
+    catch (Exception $e) {
+        session(['message' => 'message',"Erreur : Le fichier à supprimer n'existe déjà plus sur l'espace de stockage."]);
+        return;
     }
-
-    if(!empty($videosfiles)){
-      foreach($videosfiles as $videosfile){
-        //Suppression de la BDD
-        try{
-          $video=Videos::destroy('id',$videosfile);
-        }
-        catch (\Illuminate\Database\QueryException $e) {
-            return redirect('admin/welcome')->with('message',"Erreur : La vidéo à supprimer n'existe déjà plus dans la base de données.");
-        }
-      }
+    //Suppression de la BDD
+    try{
+      $file=Files::destroy('id',$fichier);
     }
-
+    catch (\Illuminate\Database\QueryException $e) {
+      session(['message' => 'message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données."]);
+      return;
+    }
+    
     session(['message' => 'Fichier(s) supprimé(s) / vidéo(s) avec succès!']);
-    return redirect('admin/welcome');
+    return;
   }
 
   /**
