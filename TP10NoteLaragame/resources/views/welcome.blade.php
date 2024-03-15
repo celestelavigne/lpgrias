@@ -116,7 +116,7 @@
           <input class="formcontact" value="Supprimer" type="submit">
         </form>
       </div>
-      <p class="alertinfo">Vous pouvez supprimer tous les fichiers peut importe l'auteur.</p>
+      <!--<p class="alertinfo">Vous pouvez supprimer tous les fichiers peut importe l'auteur.</p>
       <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier pour son importation.</p>
       <button class="hidePannelButton"> UE 1 </button>
       <div class="pannelUe">
@@ -152,7 +152,7 @@
             <input class="formcontact" value="Supprimer" type="submit">
           </form>
         </div>
-      </div>
+      </div>-->
     <?php endif; ?>
   <?php endif; ?>
 @endsection
