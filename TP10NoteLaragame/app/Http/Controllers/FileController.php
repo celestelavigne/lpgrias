@@ -43,33 +43,31 @@ class FileController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function deletefile( Request $request ){
-    if(!$request->has('filepath', 'fileid')){
-      session(['message' => 'Aucun fichier à supprimer.']);
-      return;
+    if(!$request->has('filepath', 'fileid','page')){
+      return redirect('admin/welcome')->with('message','Aucun fichier à supprimer.');
     }
 
     $filepath=$request->input('filepath');
     $fileid=$request->input('fileid');
+    $page=$request->input('page');
 
     //Suppression de l'espace de stockage
     try{
       Storage::delete($filepath);
     }
     catch (Exception $e) {
-        session(['message' => 'message',"Erreur : Le fichier à supprimer n'existe déjà plus sur l'espace de stockage."]);
-        return;
+        return redirect('admin/'.$page)->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus sur l'espace de stockage.");
     }
+
     //Suppression de la BDD
     try{
       $file=Files::destroy('id',$fileid);
     }
     catch (\Illuminate\Database\QueryException $e) {
-      session(['message' => 'message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données."]);
-      return;
+        return redirect('admin/'.$page)->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données.");
     }
-
-    session(['message' => 'Fichier(s) supprimé(s) / vidéo(s) avec succès!']);
-    return;
+    
+    return redirect('admin/'.$page)->with('message','Fichier(s) supprimé(s) / vidéo(s) avec succès!');
   }
 
   /**
