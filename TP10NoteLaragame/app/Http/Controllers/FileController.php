@@ -61,13 +61,13 @@ class FileController extends Controller
     }
     //Suppression de la BDD
     try{
-      $file=Files::destroy('id',$fichier);
+      $file=Files::destroy('id',$fileid);
     }
     catch (\Illuminate\Database\QueryException $e) {
       session(['message' => 'message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données."]);
       return;
     }
-    
+
     session(['message' => 'Fichier(s) supprimé(s) / vidéo(s) avec succès!']);
     return;
   }
