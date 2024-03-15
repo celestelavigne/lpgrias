@@ -60,7 +60,7 @@
       </a>
     </div>
     
-    <?php if(session('role') === 'professeur') : ?>
+    <?php /*if(session('role') === 'professeur') : ?>
       <h4>Panneau de suppression cours, annales et mémoires</h4>
       @include('shared.message')
       <p class="alertinfo">Vous pouvez supprimer uniquement les fichiers que <b>vous</b> avez mis en ligne.</p>
