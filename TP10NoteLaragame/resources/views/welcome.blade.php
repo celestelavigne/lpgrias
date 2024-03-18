@@ -135,7 +135,7 @@
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
-              <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
                 @csrf
                   <input id="ue" name="ue" value="ue1" type="hidden">
                   <input id="type" name="type" value="cours" type="hidden">
@@ -189,7 +189,7 @@
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
-              <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
                 @csrf
                   <input id="ue" name="ue" value="ue1" type="hidden">
                   <input id="type" name="type" value="annales" type="hidden">

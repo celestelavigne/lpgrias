@@ -662,14 +662,16 @@ div.flexue {
 .pannelRemove {
   border-top: 1px solid #2769c0;
 }
-.pannelAdd > form {
+form.pannelAdd {
   display: flex;
   flex-direction: row;
+  align-items: center;
+  margin-bottom: 10px;
 }
 .button-pannel {
   display: flex;
   align-items: center;
-  padding: 10px;
+  padding: 7px;
   border-radius: 20px;
   background: #2769c0 !important;
   outline: 0;
