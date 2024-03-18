@@ -662,6 +662,10 @@ div.flexue {
 .pannelRemove {
   border-top: 1px solid #2769c0;
 }
+.pannelAdd > form {
+  display: flex;
+  flex-direction: row;
+}
 .button-pannel {
   display: flex;
   align-items: center;
@@ -680,6 +684,11 @@ div.flexue {
 }
 .button-pannel:hover,.button-pannel:active,.button-pannel:focus {
   background: #1e5194 !important;
+}
+.button-pannel-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
 }
 
 
