@@ -651,8 +651,8 @@ div.flexue {
   transition: all 0.9s ease;
 }
 .pannelUe {
-  margin-left: 5px;
-  margin-right: 5px;
+  margin-left: 10px;
+  margin-right: 10px;
   background-color: #fdfdfd;
   transition: all 0.9s ease;
 }
@@ -661,6 +661,25 @@ div.flexue {
 }
 .pannelRemove {
   border-top: 1px solid #2769c0;
+}
+.button-pannel {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 20px;
+  background: #2769c0 !important;
+  outline: 0;
+  border: 0;
+  text-align: left;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-family: "Roboto", sans-serif;
+  -webkit-transition: all 0.3 ease;
+  transition: all 0.3 ease;
+  cursor: pointer;
+}
+.button-pannel:hover,.button-pannel:active,.button-pannel:focus {
+  background: #1e5194 !important;
 }
 
 

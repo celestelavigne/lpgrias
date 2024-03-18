@@ -140,7 +140,10 @@
                   <input id="ue" name="ue" value="ue1" type="hidden">
                   <input id="type" name="type" value="cours" type="hidden">
                   <input class="custom-file-input" type="file" name="fichier">
-                  <input class="formcontact" value="Importer" type="submit">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload' alt='Icone' class='open-pannel-icon'>
+                    Importer
+                  </button>
                   <div class="progress">
                       <div class="bar"></div>
                       <div class="percent"></div>
@@ -169,7 +172,10 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <input class="formcontact" value="Supprimer" type="submit">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash' alt='Icone' class='open-pannel-icon'>
+                    Supprimer
+                  </button>
                 </form>
               </div>
             </div>
