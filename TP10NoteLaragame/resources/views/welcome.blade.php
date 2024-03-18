@@ -131,7 +131,7 @@
           <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div style="display: block;">
+        <div class="pannelCoursAnnales" style="display: block;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
