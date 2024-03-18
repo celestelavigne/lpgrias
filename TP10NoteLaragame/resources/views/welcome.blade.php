@@ -70,15 +70,15 @@
         <?php if(session('role') === 'professeur') : ?>Vous pouvez supprimer uniquement les fichiers que <b>vous</b> avez mis en ligne.<?php endif; ?>
       </p>
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 1 : Microbiologie des infections associées aux soins 
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -129,10 +129,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -184,15 +184,15 @@
         </div>
       </div>
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -243,10 +243,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -298,15 +298,15 @@
         </div>
       </div>      
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -357,10 +357,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -412,15 +412,15 @@
         </div>
       </div>      
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 4 : Prévention des infections associées aux soins
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -471,10 +471,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -526,15 +526,15 @@
         </div>
       </div>      
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -585,10 +585,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -640,15 +640,15 @@
         </div>
       </div>      
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 6 : Communication et management de projets
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -699,10 +699,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -754,15 +754,15 @@
         </div>
       </div>      
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 7 : Responsabilité médicale en matière d’infection associée aux soins
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -813,10 +813,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -868,15 +868,15 @@
         </div>
       </div>      
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 8 : Qualité et gestion des risques dans les établissements de santé
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -927,10 +927,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -982,15 +982,15 @@
         </div>
       </div>      
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         UE 9 : Pédagogie, informatique et anglais médical
       </button>
-      <div class="pannelUe" style="display: block;">
+      <div class="pannelUe" style="display: none;">
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Cours 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un cours :</p>
             <div class="fileinput">
@@ -1041,10 +1041,10 @@
           <?php endif; ?>
         </div>
         <button class="hidePannelButton">
-          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
           Annale(s) 
         </button>
-        <div class="pannelCoursAnnales" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un annale :</p>
             <div class="fileinput">
@@ -1096,11 +1096,11 @@
         </div>
       </div>      
       <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         Mémoires
       </button>
-      <div class="pannelUe" style="display: block;">
-        <div class="pannelCoursAnnales" style="display: block;">
+      <div class="pannelUe" style="display: none;">
+        <div class="pannelCoursAnnales" style="display: none;">
           <div class="pannelAdd">
             <p>Ajouter un mémoire :</p>
             <div class="fileinput">
