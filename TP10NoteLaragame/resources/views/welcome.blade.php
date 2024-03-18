@@ -59,64 +59,11 @@
         <p><b>Mémoires</b></p>
       </a>
     </div>
-    
-    <?php if(session('role') === 'professeur') : ?>
-      <h4>Panneau de suppression cours, annales et mémoires</h4>
-      @include('shared.message')
-      <p class="alertinfo">Vous pouvez supprimer uniquement les fichiers que <b>vous</b> avez mis en ligne.</p>
-      <div class="fileinput">
-        <form action='deletefiles' method='post'>
-        @csrf
-          <ul>
-            <?php
-              $files = App\Files::where('poster', session('name'))->get();
-              foreach ($files as $file) : ?>
-                <li>
-                    <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') <b>'. $file->name.'</b></label></br>' ?>
-                </li>
-            <?php endforeach; ?>
-            <?php
-              $videos = App\Videos::where('poster', session('name'))->get();
-              foreach ($videos as $video) : ?>
-                <li>
-                    <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') <b>'. $video->name.'</b></label></br>' ?>
-                </li>
-            <?php endforeach; ?>
-          </ul>
-          <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
-          <input class="formcontact" value="Supprimer" type="submit">
-        </form>
-      </div>
-    <?php endif; ?>
 
-    <?php if(session('role') === 'admin') : ?> 
-      <h4>Panneau de suppression cours, annales et mémoires</h4>
+    <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?> 
+      <h4>Panneau de gestion cours, annales et mémoires</h4>
       @include('shared.message')
-      <p class="alertinfo">Vous pouvez supprimer tous les fichiers peut importe l'auteur.</p>
-      <div class="fileinput">
-        <form action='deletefiles' method='post'>
-        @csrf
-          <ul>
-            <?php
-              $files = App\Files::get();
-              foreach ($files as $file) : ?>
-                <li>
-                    <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours">('.$file->ue .'/'. $file->type .') <b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
-                </li>
-            <?php endforeach; ?>
-            <?php
-              $videos = App\Videos::get();
-              foreach ($videos as $video) : ?>
-                <li>
-                    <?php echo '<input type="checkbox" id="cours" name="videosfiles[]" value="'.$video->id .'"><label for="cours">('.$video->ue .'/'. $video->type .') <b>'. $video->name.'</b> posté par <i>'. $video->poster .'</i></label></br>' ?>
-                </li>
-            <?php endforeach; ?>
-          </ul>
-          <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
-          <input class="formcontact" value="Supprimer" type="submit">
-        </form>
-      </div>
-      <p class="warninginfo">
+      <p class="alertinfo">
         ATTENTION :</br>
         Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier pour son importation.</br>
         <?php if(session('role') === 'admin') : ?>Vous pouvez supprimer tous les fichiers peut importe l'auteur.<?php endif; ?>
@@ -214,6 +161,974 @@
             if(!$files->isEmpty()) : ?>
             <div class="pannelRemove">
               <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        UE 2 : Infections associées aux soins : définitions, épidémiologie, facteurs de risque
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Cours 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un cours :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue2" type="hidden">
+                  <input id="type" name="type" value="cours" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','cours')->where('ue','ue2')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','cours')->where('ue','ue2')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des cours :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Annale(s) 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue2" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','annales')->where('ue','ue2')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','annales')->where('ue','ue2')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>      
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        UE 3 : Audit clinique ciblé et épidémiologie appliquée à la lutte contre les IAS
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Cours 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un cours :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue3" type="hidden">
+                  <input id="type" name="type" value="cours" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','cours')->where('ue','ue3')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','cours')->where('ue','ue3')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des cours :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Annale(s) 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue3" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','annales')->where('ue','ue3')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','annales')->where('ue','ue3')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>      
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        UE 4 : Prévention des infections associées aux soins
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Cours 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un cours :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue4" type="hidden">
+                  <input id="type" name="type" value="cours" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','cours')->where('ue','ue4')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','cours')->where('ue','ue4')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des cours :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Annale(s) 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue4" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','annales')->where('ue','ue4')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','annales')->where('ue','ue4')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>      
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        UE 5 : Gestion des dispositifs médicaux et des locaux hospitaliers
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Cours 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un cours :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue5" type="hidden">
+                  <input id="type" name="type" value="cours" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','cours')->where('ue','ue5')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','cours')->where('ue','ue5')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des cours :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Annale(s) 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue5" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','annales')->where('ue','ue5')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','annales')->where('ue','ue5')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>      
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        UE 6 : Communication et management de projets
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Cours 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un cours :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue6" type="hidden">
+                  <input id="type" name="type" value="cours" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','cours')->where('ue','ue6')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','cours')->where('ue','ue6')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des cours :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Annale(s) 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue6" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','annales')->where('ue','ue6')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','annales')->where('ue','ue6')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>      
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        UE 7 : Responsabilité médicale en matière d’infection associée aux soins
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Cours 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un cours :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue7" type="hidden">
+                  <input id="type" name="type" value="cours" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','cours')->where('ue','ue7')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','cours')->where('ue','ue7')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des cours :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Annale(s) 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue7" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','annales')->where('ue','ue7')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','annales')->where('ue','ue7')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>      
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        UE 8 : Qualité et gestion des risques dans les établissements de santé
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Cours 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un cours :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue8" type="hidden">
+                  <input id="type" name="type" value="cours" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','cours')->where('ue','ue8')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','cours')->where('ue','ue8')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des cours :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Annale(s) 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue8" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','annales')->where('ue','ue8')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','annales')->where('ue','ue8')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>      
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        UE 9 : Pédagogie, informatique et anglais médical
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Cours 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un cours :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue9" type="hidden">
+                  <input id="type" name="type" value="cours" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','cours')->where('ue','ue9')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','cours')->where('ue','ue9')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des cours :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+        <button class="hidePannelButton">
+          <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+          Annale(s) 
+        </button>
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue9" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','annales')->where('ue','ue9')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','annales')->where('ue','ue9')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des annale(s) :</br>
+              <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <div class="fileinput">
+                <form action='deletefiles' method='post'>
+                @csrf
+                  <ul>
+                    <?php
+                      foreach ($files as $file) : ?>
+                        <li>
+                            <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                        </li>
+                    <?php endforeach; ?>
+                  </ul>
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+                    Supprimer
+                  </button>
+                </form>
+              </div>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>      
+      <button class="hidePannelButton">
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
+        Mémoires
+      </button>
+      <div class="pannelUe" style="display: block;">
+        <div class="pannelCoursAnnales" style="display: block;">
+          <div class="pannelAdd">
+            <p>Ajouter un mémoire :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="memoires" type="hidden">
+                  <input id="type" name="type" value="memoires" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
+          </div>
+          <?php 
+            if(session('role') === 'admin') {
+              $files = App\Files::where('type','memoires')->where('ue','memoires')->get();
+            } else if(session('role') === 'professeur') {
+              $files = App\Files::where('poster', session('name'))->where('type','memoires')->where('ue','memoires')->get();
+            }
+            if(!$files->isEmpty()) : ?>
+            <div class="pannelRemove">
+              <p>Supprimer un/des mémoire(s) :</br>
               <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
               <div class="fileinput">
                 <form action='deletefiles' method='post'>
