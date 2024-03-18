@@ -1100,7 +1100,7 @@
         Mémoires
       </button>
       <div class="pannelUe" style="display: none;">
-        <div class="pannelCoursAnnales" style="display: none;">
+        <div class="pannelCoursAnnales">
           <div class="pannelAdd">
             <p>Ajouter un mémoire :</p>
             <div class="fileinput">
