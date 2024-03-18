@@ -141,7 +141,7 @@
                   <input id="type" name="type" value="cours" type="hidden">
                   <input class="custom-file-input" type="file" name="fichier">
                   <button type='submit' class='button-pannel'>
-                    <img src='../image/ic_file_upload' alt='Icone' class='open-pannel-icon'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='open-pannel-icon'>
                     Importer
                   </button>
                   <div class="progress">
@@ -173,7 +173,7 @@
                     <?php endforeach; ?>
                   </ul>
                   <button type='submit' class='button-pannel'>
-                    <img src='../image/ic_trash' alt='Icone' class='open-pannel-icon'>
+                    <img src='../image/ic_trash.png' alt='Icone' class='open-pannel-icon'>
                     Supprimer
                   </button>
                 </form>
