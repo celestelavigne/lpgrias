@@ -632,6 +632,7 @@ div.flexue {
   align-items: center;
   background-color: white;
   border: 1px solid #2769c0;
+  border-radius: 3px;
   padding: 10px 20px;
   width: 100%;
   text-align: left;
@@ -654,7 +655,8 @@ div.flexue {
   margin-left: 5px;
   margin-right: 5px;
   padding: 10px;
-  background-color: #d4e6ff;
+  background-color: #e6f0ff;
+  transition: all 0.3s ease;
 }
 
 
