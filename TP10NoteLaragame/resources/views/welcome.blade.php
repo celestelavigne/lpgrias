@@ -119,7 +119,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -173,7 +173,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -233,7 +233,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -287,7 +287,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -347,7 +347,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -401,7 +401,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -461,7 +461,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -515,7 +515,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -575,7 +575,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -629,7 +629,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -689,7 +689,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -743,7 +743,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -803,7 +803,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -857,7 +857,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -917,7 +917,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -971,7 +971,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -1031,7 +1031,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -1085,7 +1085,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
@@ -1141,7 +1141,7 @@
                         </li>
                     <?php endforeach; ?>
                   </ul>
-                  <button type='submit' class='button-pannel'>
+                  <button type='submit' class='button-pannel remove-file-button'>
                     <img src='../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
                     Supprimer
                   </button>
