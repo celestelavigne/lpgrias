@@ -126,7 +126,7 @@
         UE 1 : Microbiologie des infections associées aux soins 
       </button>
       <div class="pannelUe">
-        <div>
+        <div class="pannelAdd">
           <p>Ajouter un cours :</p>
           <div class="fileinput">
             <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
@@ -142,21 +142,24 @@
             </form>
           </div>
         </div>
-        <div class="fileinput">
-          <form action='deletefiles' method='post'>
-          @csrf
-            <ul>
-              <?php
-                $files = App\Files::where('type','cours')->where('ue','ue1')->get();
-                foreach ($files as $file) : ?>
-                  <li>
-                      <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
-                  </li>
-              <?php endforeach; ?>
-            </ul>
-            <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
-            <input class="formcontact" value="Supprimer" type="submit">
-          </form>
+        <div class="pannelRemove">
+          <p>Supprimer un/des cours :</p>
+          <div class="fileinput">
+            <form action='deletefiles' method='post'>
+            @csrf
+              <ul>
+                <?php
+                  $files = App\Files::where('type','cours')->where('ue','ue1')->get();
+                  foreach ($files as $file) : ?>
+                    <li>
+                        <?php echo '<input type="checkbox" id="cours" name="fichiers[]" value="'.$file->id .'"><label for="cours"><b>'. $file->name.'</b> posté par <i>'. $file->poster .'</i></label></br>' ?>
+                    </li>
+                <?php endforeach; ?>
+              </ul>
+              <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
+              <input class="formcontact" value="Supprimer" type="submit">
+            </form>
+          </div>
         </div>
       </div>
     <?php endif; ?>

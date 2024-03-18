@@ -638,7 +638,7 @@ div.flexue {
   text-align: left;
   color: #2769c0;
   font-size: 17px;
-  transition: all 0.3s ease;
+  transition: all 0.9s ease;
 }
 .hidePannelButton:hover {
   background-color: #c5deff;
@@ -648,15 +648,18 @@ div.flexue {
   width: 17px;
   height: 17px;
   margin-right: 10px;
-  transition: all 0.3s ease;
+  transition: all 0.9s ease;
 }
 .pannelUe {
   display: none;
   margin-left: 5px;
   margin-right: 5px;
-  padding: 10px;
+  padding: 20px;
   background-color: #e6f0ff;
-  transition: all 0.3s ease;
+  transition: all 0.9s ease;
+}
+.pannelAdd {
+  border-bottom: 1px solid #000;
 }
 
 
