@@ -143,7 +143,8 @@
           </div>
         </div>
         <div class="pannelRemove">
-          <p>Supprimer un/des cours :</p>
+          <p>Supprimer un/des cours :</br>
+          <i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
           <div class="fileinput">
             <form action='deletefiles' method='post'>
             @csrf
@@ -156,7 +157,6 @@
                     </li>
                 <?php endforeach; ?>
               </ul>
-              <p><i>* Cocher au moins un fichier pour pouvoir lancer une suppression.</i></p>
               <input class="formcontact" value="Supprimer" type="submit">
             </form>
           </div>
