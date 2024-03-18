@@ -118,7 +118,10 @@
       </div>
       <p class="alertinfo">Vous pouvez supprimer tous les fichiers peut importe l'auteur.</p>
       <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier pour son importation.</p>
-      <button class="hidePannelButton"> UE 1 </button>
+      <button class="hidePannelButton">
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
+        <b>UE 1 :</b> Microbiologie des infections associées aux soins 
+      </button>
       <div class="pannelUe">
         <div>
           <p>Ajouter un cours :</p>

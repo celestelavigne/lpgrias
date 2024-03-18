@@ -625,6 +625,33 @@ div.flexue {
   flex-grow: 1; 
   justify-content: space-between;
 }
+
+
+.open-pannel-submit {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border: 1px solid #2769c0;
+  padding: 10px 20px;
+  border-radius: 3px;
+  width: 100%;
+  text-align: left;
+  color: #2769c0;
+  transition: all 0.3s ease;
+}
+.open-pannel-submit:hover {
+  background-color: #c5deff;
+  cursor: pointer;
+}
+.open-pannel-icon {
+  width: 35px;
+  height: 35px;
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+
+
 div.downloadfiles {
   display: flex;
   flex-direction: column;
@@ -667,6 +694,9 @@ div.downloadfiles > div > form {
   height: 35px;
   margin-right: 10px;
 }
+
+
+
 .remove-file-submit {
   background-color: transparent;
   border: none;
@@ -683,6 +713,8 @@ div.downloadfiles > div > form {
   width: 45px;
   height: 45px;
 }
+
+
 
 .progress { 
   background: rgba(255,255,255,0.1);
