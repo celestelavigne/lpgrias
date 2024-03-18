@@ -122,7 +122,7 @@
         Vous pouvez supprimer tous les fichiers peut importe l'auteur.
       </p>
       <button class="hidePannelButton">
-        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
         UE 1 : Microbiologie des infections associées aux soins 
       </button>
       <div class="pannelUe">
