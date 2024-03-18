@@ -653,9 +653,11 @@ div.flexue {
 .pannelUe {
   margin-left: 5px;
   margin-right: 5px;
-  padding: 0px 20px 20px 20px;
   background-color: #fdfdfd;
   transition: all 0.9s ease;
+}
+.pannelCoursAnnales {
+  padding: 0px 20px 20px 20px;
 }
 .pannelRemove {
   border-top: 1px solid #2769c0;
