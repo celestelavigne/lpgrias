@@ -18,7 +18,7 @@
 
     Route::post('changepassword','UserController@changepassword');
    Route::get('deleteuser','UserController@deleteuser');
-   Route::get('formpassword','UserController@formpassword');
+   Route::get('myprofil','UserController@myprofil');
    Route::get('welcome','UserController@welcome');
    Route::post('addcoursannalememoire','FileController@addcoursannalememoire');
    Route::get('ue1','UserController@ue1');

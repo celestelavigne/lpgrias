@@ -1,6 +1,16 @@
-@extends('layout.app')
+@extends('layout.connectedapp')
 
-@section('title-page','New Password')
+@section('title-page','Mon profil')
+
+@section('breadcrum')
+  @parent
+    <a href="welcome">Cours et annales</a> / 
+    <a class="actualBreadcrum" href="myprofil">
+      Mon profil
+    </a>
+@endsection
+
+@section('title-content','Mon profil')
 
 @section('main-content')
   @parent

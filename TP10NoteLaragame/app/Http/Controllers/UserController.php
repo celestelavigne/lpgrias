@@ -284,13 +284,13 @@ class UserController extends Controller
   }
 
   /**
-  * Show the formpassword page
+  * Show the myprofil page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
   */
-  public function formpassword( Request $request ){
-    return view('formpassword')
+  public function myprofil( Request $request ){
+    return view('myprofil')
       ->with('message', session('message') ?? null)
       ->with('name', session('name'));
   }
