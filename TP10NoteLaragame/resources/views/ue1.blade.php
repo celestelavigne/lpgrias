@@ -17,12 +17,21 @@
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
       @include('shared.message')
     <?php endif; ?>
-    <div class="flexue">
+    <div>
+      <div>
+        <h4>Responsable de l’UE</h4>
+        <p><b>Dr Céline MENARD</b></br>
+        Praticien hospitalier, pharmacien biologiste hygiéniste</br>
+        Laboratoire de Microbiologie Environnementale</br>
+        Hôpitaux Universitaires de Strasbourg</br>
+        Tél. : 03.69.55.14.29</br>
+        <u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
+      </div>
       <div>
         <h4>Cours</h4>
         <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
-          <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
           <p>Ajouter un cours :</p>
+          <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
           <div class="fileinput">
             <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
               @csrf
@@ -194,15 +203,6 @@
           <?php endforeach; ?>
         </div>
         <?php endif; ?>
-      </div>
-      <div style="margin-left: 5px;">
-        <h4>Responsable de l’UE</h4>
-        <p><b>Dr Céline MENARD</b></br>
-        Praticien hospitalier, pharmacien biologiste hygiéniste</br>
-        Laboratoire de Microbiologie Environnementale</br>
-        Hôpitaux Universitaires de Strasbourg</br>
-        Tél. : 03.69.55.14.29</br>
-        <u><a href="mailto:celine.menard@chru-strasbourg.fr">celine.menard@chru-strasbourg.fr</a></u></p>
       </div>
     </div>  
 @endsection
