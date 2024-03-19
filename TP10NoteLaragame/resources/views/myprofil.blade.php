@@ -26,7 +26,7 @@
         Mot de passe
       </button>
       <div class="pannelUe myprofil" style="display: none;">
-        <form enctype="multipart/form-data" action="changepassword" method="post">
+        <form class="formcontact" enctype="multipart/form-data" action="changepassword" method="post">
           @csrf
           <label for="password"><input id="password" type="password" name="password" placeholder="nouveau mot de passe"></label>
           <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="confirmation du nouveau mot de passe"></label>
