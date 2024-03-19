@@ -28,9 +28,13 @@
       <div class="pannelUe myprofil" style="display: none;">
         <form class="formcontact" enctype="multipart/form-data" action="changepassword" method="post">
           @csrf
-          <label for="password"><input id="password" type="password" name="password" placeholder="nouveau mot de passe"></label>
-          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="confirmation du nouveau mot de passe"></label>
-          <input value="Mettre à jour" type="submit">
+          <p>Sélectionner un nouveau mot de passe :</p>
+          <label for="password"><input id="password" type="password" name="password" placeholder="Nouveau mot de passe"></label>
+          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmation du nouveau mot de passe"></label>
+          <button type='submit' class='button-pannel'>
+            <img src='../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
+            Mettre à jour
+          </button>
         </form>
       </div>  
     </div>
