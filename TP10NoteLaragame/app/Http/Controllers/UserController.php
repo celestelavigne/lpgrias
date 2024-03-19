@@ -292,7 +292,8 @@ class UserController extends Controller
   public function myprofil( Request $request ){
     return view('myprofil')
       ->with('message', session('message') ?? null)
-      ->with('name', session('name'));
+      ->with('name', session('name'))
+      ->with('role', session('role'));
   }
 
   /**htmlspecialchars
@@ -382,7 +383,7 @@ class UserController extends Controller
       //Vérifie l'utilisation des variables password :
       if (!$request->has(['password', 'passwordConfirm'])) {
         session(['message' => 'Veuillez remplir toutes les cases.']);
-        return redirect('admin/formpassword');
+        return redirect('admin/myprofil');
       }
       $name=session('name');
 
@@ -392,7 +393,7 @@ class UserController extends Controller
 
       if($password != $passwordConfirm){
         session(['message' => 'Les deux mot de passes ne correspondent pas.']);
-        return redirect('admin/formpassword');
+        return redirect('admin/myprofil');
       }
       //On crée l'utilisateur
       $user = UserEloquent::where('name',$request->session()->get('name'))->first();
@@ -401,10 +402,10 @@ class UserController extends Controller
         $user->save();
       }
       catch (\Illuminate\Database\QueryException $e) {
-          return redirect('signup')->with('message',"Erreur : Le mot de passe n'a pas pu être changé.");
+          return redirect('admin/myprofil')->with('message',"Erreur : Le mot de passe n'a pas pu être changé.");
       }
       // Si tout est ok, on retourne sur welcome
-      return redirect('admin/welcome')->with('message',"Mot de passe changé avec succès.");
+      return redirect('admin/myprofil')->with('message',"Mot de passe changé avec succès.");
   }
 
   /**
