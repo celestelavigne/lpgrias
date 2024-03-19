@@ -66,7 +66,7 @@ class FileController extends Controller
         return redirect('admin/'.$page)->with('message',"Erreur : Le fichier à supprimer n'existe déjà plus dans la base de données.");
     }
 
-    return redirect('admin/'.$page)->with('message','Fichier(s) supprimé(s) / vidéo(s) avec succès!');
+    return redirect('admin/'.$page)->with('message','Fichier(s) supprimé(s) avec succès!');
   }
 
   /**
@@ -79,7 +79,7 @@ class FileController extends Controller
     $fichiers=$request->input('fichiers');
     $videosfiles=$request->input('videosfiles');
     if((empty($fichiers)) && (empty($videosfiles))){
-      session(['message' => 'Aucun fichier / vidéo à supprimer.']);
+      session(['message' => 'Aucun fichier à supprimer.']);
       return redirect('admin/welcome');
     }
 

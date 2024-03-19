@@ -618,14 +618,6 @@ td {
   padding-right: 3px;
 }
 
-div.flexue {
-  display: flex; 
-  flex-direction: row; 
-  flex-wrap: wrap; 
-  flex-grow: 1; 
-  justify-content: space-between;
-}
-
 
 .hidePannelButton {
   display: flex;

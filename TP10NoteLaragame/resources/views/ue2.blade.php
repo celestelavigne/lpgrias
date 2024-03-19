@@ -14,34 +14,45 @@
 
 @section('main-content')
   @parent
+    <div>
+      <h4>Responsable de l’UE</h4>
+      <p><b>Dr Céline HERNANDEZ</b></br>
+      Praticien hospitalier, médecin biologiste hygiéniste</br>
+      Equipe Opérationnelle d’Hygiène</br>
+      Hôpitaux Universitaires de Strasbourg</br>
+      Tél. : 03.69.55.15.11</br>
+      <u><a href="mailto:celine.hernandez@chru-strasbourg.fr">celine.hernandez@chru-strasbourg.fr</a></u></p>
+    </div>
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
       @include('shared.message')
     <?php endif; ?>
-    <div class="flexue">
-      <div>
-        <h4>Cours</h4>
-        <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
-          <p>Ajouter un cours :</p>
-          <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
-          <div class="fileinput">
-            <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
-              @csrf
-                <input id="ue" name="ue" value="ue2" type="hidden">
-                <input id="type" name="type" value="cours" type="hidden">
-                <input class="custom-file-input" type="file" name="fichier">
-                <input class="formcontact" value="Importer" type="submit">
-                <div class="progress">
-                    <div class="bar"></div>
-                    <div class="percent"></div>
-                </div>
-            </form>
-          </div>
-        <?php endif; ?>
+    <div>
+      <h4>Cours</h4>
+      <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+        <p>Ajouter un cours :</p>
+        <p class="alertinfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
+        <div class="fileinput">
+          <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+            @csrf
+              <input id="ue" name="ue" value="ue2" type="hidden">
+              <input id="type" name="type" value="cours" type="hidden">
+              <input class="custom-file-input" type="file" name="fichier">
+              <button type='submit' class='button-pannel'>
+                <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                Importer
+              </button>
+              <div class="progress">
+                  <div class="bar"></div>
+                  <div class="percent"></div>
+              </div>
+          </form>
+        </div>
+      <?php endif; ?>
+      <?php $files = App\Files::where('type','cours')->where('ue','ue2')->get();
+      if(!$files->isEmpty()) : ?>
         <p>Vous pouvez parcourir la liste des cours ci-dessous :</p>
         <div class="downloadfiles">
-          <?php
-          $files = App\Files::where('type','cours')->where('ue','ue2')->get();
-          foreach ($files as $file) : ?>
+          <?php foreach ($files as $file) : ?>
             <div>
               <form action='downloadfiles' method='post'>
               @csrf
@@ -59,6 +70,9 @@
                 case 'pptx':  
                     $icone = 'ic_ppt.png';
                     break;
+                case 'xlsx':
+                    $icone = 'ic_xlsx.png';   
+                    break; 
                 case 'jpg':
                     $icone = 'ic_jpg.png';
                     break;
@@ -103,30 +117,33 @@
           </div>
           <?php endforeach; ?>
         </div>
-
-        <h4>Annales</h4>
-        <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
-          <p>Ajouter un annale :</p>
-          <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
-          <div class="fileinput">
-            <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
-              @csrf
-                <input id="ue" name="ue" value="ue2" type="hidden">
-                <input id="type" name="type" value="annales" type="hidden">
-                <input class="custom-file-input" type="file" name="fichier">
-                <input class="formcontact" value="Importer" type="submit">
-                <div class="progress">
-                    <div class="bar"></div>
-                    <div class="percent"></div>
-                </div>
-            </form>
-          </div>
-        <?php endif; ?>
+      <?php endif; ?>
+      <h4>Annales</h4>
+      <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
+        <p>Ajouter un annale :</p>
+        <p class="alertinfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
+        <div class="fileinput">
+          <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+            @csrf
+              <input id="ue" name="ue" value="ue2" type="hidden">
+              <input id="type" name="type" value="annales" type="hidden">
+              <input class="custom-file-input" type="file" name="fichier">
+              <button type='submit' class='button-pannel'>
+                <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                Importer
+              </button>
+              <div class="progress">
+                  <div class="bar"></div>
+                  <div class="percent"></div>
+              </div>
+          </form>
+        </div>
+      <?php endif; ?>
+      <?php $files = App\Files::where('type','annales')->where('ue','ue2')->get();
+      if(!$files->isEmpty()) : ?>
         <p>Vous pouvez parcourir la liste des annales ci-dessous :</p>
         <div class="downloadfiles">
-          <?php
-          $files = App\Files::where('type','annales')->where('ue','ue2')->get();
-          foreach ($files as $file) : ?>
+          <?php foreach ($files as $file) : ?>
             <div>
               <form action='downloadfiles' method='post'>
               @csrf
@@ -144,6 +161,9 @@
                 case 'pptx':  
                     $icone = 'ic_ppt.png';
                     break;
+                case 'xlsx':
+                    $icone = 'ic_xlsx.png';   
+                    break; 
                 case 'jpg':
                     $icone = 'ic_jpg.png';
                     break;
@@ -188,15 +208,6 @@
             </div>
           <?php endforeach; ?>
         </div>
-      </div>
-      <div style="margin-left: 10px;">
-        <h4>Responsable de l’UE</h4>
-        <p><b>Dr Céline HERNANDEZ</b></br>
-        Praticien hospitalier, médecin biologiste hygiéniste</br>
-        Equipe Opérationnelle d’Hygiène</br>
-        Hôpitaux Universitaires de Strasbourg</br>
-        Tél. : 03.69.55.15.11</br>
-        <u><a href="mailto:celine.hernandez@chru-strasbourg.fr">celine.hernandez@chru-strasbourg.fr</a></u></p>
-      </div>
-    </div>  
+      <?php endif; ?>
+    </div>
 @endsection
