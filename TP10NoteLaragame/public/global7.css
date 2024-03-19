@@ -805,3 +805,10 @@ option.darkred{
   background-color: #ccebff !important;
   color: black;
 }
+
+div.myprofil {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 10px;
+}
