@@ -575,7 +575,7 @@ td {
   padding-bottom: 30px;
   padding-top: 20px;
 }
-.formcontact input[type=text], textarea {
+.formcontact input[type=text], input[type=password], textarea {
   outline: 0;
   background: #FFFFFF;
   width: 100%;
