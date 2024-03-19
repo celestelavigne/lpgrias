@@ -21,15 +21,18 @@
       <div>
         <h4>Cours</h4>
         <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
-          <p>Ajouter un cours :</p>
           <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
+          <p>Ajouter un cours :</p>
           <div class="fileinput">
-            <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+            <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
               @csrf
                 <input id="ue" name="ue" value="ue1" type="hidden">
                 <input id="type" name="type" value="cours" type="hidden">
                 <input class="custom-file-input" type="file" name="fichier">
-                <input class="formcontact" value="Importer" type="submit">
+                <button type='submit' class='button-pannel'>
+                  <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                  Importer
+                </button>
                 <div class="progress">
                     <div class="bar"></div>
                     <div class="percent"></div>
@@ -37,11 +40,11 @@
             </form>
           </div>
         <?php endif; ?>
+        <?php $files = App\Files::where('type','cours')->where('ue','ue1')->get();
+        if(!$files->isEmpty()) : ?>
         <p>Vous pouvez parcourir la liste des cours ci-dessous :</p>
         <div class="downloadfiles">
-          <?php
-          $files = App\Files::where('type','cours')->where('ue','ue1')->get();
-          foreach ($files as $file) : ?>
+          <?php foreach ($files as $file) : ?>
             <div>
               <form action='downloadfiles' method='post'>
               @csrf
@@ -101,31 +104,34 @@
               <?php endif; ?>
             </div>
           <?php endforeach; ?>
-          </div>
-
+        </div>
+        <?php endif; ?>
         <h4>Annales</h4>
         <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?>
-          <p>Ajouter un annale :</p>
           <p class="warninginfo">ATTENTION : Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier.</p>
-          <div class="fileinput">
-            <form enctype="multipart/form-data" action="addcoursannalememoire" method="post">
-              @csrf
-                <input id="ue" name="ue" value="ue1" type="hidden">
-                <input id="type" name="type" value="annales" type="hidden">
-                <input class="custom-file-input" type="file" name="fichier">
-                <input class="formcontact" value="Importer" type="submit">
-                <div class="progress">
-                    <div class="bar"></div>
-                    <div class="percent"></div>
-                </div>
-            </form>
-          </div>
+          <p>Ajouter un annale :</p>
+            <div class="fileinput">
+              <form class="pannelAdd" enctype="multipart/form-data" action="addcoursannalememoire" method="post">
+                @csrf
+                  <input id="ue" name="ue" value="ue1" type="hidden">
+                  <input id="type" name="type" value="annales" type="hidden">
+                  <input class="custom-file-input" type="file" name="fichier">
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/ic_file_upload.png' alt='Icone' class='button-pannel-icon'>
+                    Importer
+                  </button>
+                  <div class="progress">
+                      <div class="bar"></div>
+                      <div class="percent"></div>
+                  </div>
+              </form>
+            </div>
         <?php endif; ?>
+        <?php $files = App\Files::where('type','annales')->where('ue','ue1')->get();
+        if(!$files->isEmpty()) : ?>
         <p>Vous pouvez parcourir la liste des annales ci-dessous :</p>
         <div class="downloadfiles">
-          <?php
-          $files = App\Files::where('type','annales')->where('ue','ue1')->get();
-          foreach ($files as $file) : ?>
+          <?php foreach ($files as $file) : ?>
             <div>
               <form action='downloadfiles' method='post'>
               @csrf
@@ -188,7 +194,7 @@
           <?php endforeach; ?>
           </div>
       </div>
-      <div style="margin-left: 10px;">
+      <div style="margin-left: 5px;">
         <h4>Responsable de l’UE</h4>
         <p><b>Dr Céline MENARD</b></br>
         Praticien hospitalier, pharmacien biologiste hygiéniste</br>
