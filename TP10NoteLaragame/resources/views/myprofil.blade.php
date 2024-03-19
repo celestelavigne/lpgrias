@@ -19,7 +19,7 @@
       <p><b>{{ $role }}</b></p>
     </div>
     <div>
-      <h4>Modifier mon profil</h4>
+      <h4>Modifier mes informations</h4>
       @include('shared.message')
       <button class="hidePannelButton">
         <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
@@ -28,8 +28,8 @@
       <div class="pannelUe myprofil" style="display: none;">
         <form enctype="multipart/form-data" action="changepassword" method="post">
           @csrf
-          <label for="password"><input id="password" type="password" name="password" placeholder="new password"></label>
-          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="password again"></label>
+          <label for="password"><input id="password" type="password" name="password" placeholder="nouveau mot de passe"></label>
+          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="confirmation du nouveau mot de passe"></label>
           <input value="Mettre à jour" type="submit">
         </form>
       </div>  
