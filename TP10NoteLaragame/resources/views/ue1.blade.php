@@ -192,7 +192,8 @@
               <?php endif; ?>
             </div>
           <?php endforeach; ?>
-          </div>
+        </div>
+        <?php endif; ?>
       </div>
       <div style="margin-left: 5px;">
         <h4>Responsable de l’UE</h4>
