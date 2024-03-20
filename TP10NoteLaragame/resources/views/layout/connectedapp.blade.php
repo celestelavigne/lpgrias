@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <link rel="shortcut icon" type="image/x-icon" href="../image/microbe.ico">
     <link rel="icon" type="image/png" href="../image/microbe.png">
-    <link rel="stylesheet" href="../global7.css">
+    <link rel="stylesheet" href="../global8.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.2.2/jquery.form.js"></script>
     <title>@yield('title-page')</title>
@@ -44,43 +44,21 @@
           </div>
           <div class="dropdown">
             <button class="dropbtn button-pannel" style="border-radius: 0px;">
-              <img src='../image/ic_settings.png' alt='Icone' class="button-pannel-icon">
-              Paramètres
-            </button>
+              <img src='../image/ic_settings.png' alt='Icone' class="button-pannel-icon">Paramètres</button>
             <div class="dropdown-content">
               <a href="myprofil" class="button-pannel" style="border-radius: 0px;">
-                <img src="../image/ic_profile.png" alt="Icone" class="button-pannel-icon">
-                Mon profil
-              </a>
+                <img src="../image/ic_profile.png" alt="Icone" class="button-pannel-icon">Mon profil</a>
               <?php if(session('role') === 'admin') : ?>
               <a href="utilisateurs" class="button-pannel" style="border-radius: 0px;">
-                <img src="../image/icoUtilisateurs.png" alt="Icone" class="button-pannel-icon">
-                Utilisateurs
-              </a>
+                <img src="../image/icoUtilisateurs.png" alt="Icone" class="button-pannel-icon">Utilisateurs</a>
               <?php endif; ?>
               <form action="signout" method="post">
                 @csrf             
                   <button type='submit' class='button-pannel' style="border-radius: 0px; width: 100%; padding: 12px 16px;">
-                    <img src='../image/ic_logout.png' alt='Icone' class='button-pannel-icon'>
-                    Déconnexion
-                  </button>           
+                    <img src='../image/ic_logout.png' alt='Icone' class='button-pannel-icon'>Déconnexion</button>           
               </form>
             </div>  
           </div>
-          <!--<div style="display: flex; flex-direction: row;">
-            <?php if(session('role') === 'admin') : ?>
-              <a class="oppacityAnim" style="margin-right: 10px; padding: 4px;" href="utilisateurs">
-                <img src="../image/icoUtilisateurs.png" style="width: 36px; height: 36px;">
-              </a>
-            <?php endif; ?>
-            <form action="signout" method="post">
-              @csrf             
-                <label>
-                  <input type="image" src="../image/icoDeconnexion.png" alt="Submit" class="oppacityAnim" style="padding: 3px;float:right;width: 42px;height: 42px;">
-                </label>             
-            </form>
-          </div>
-        </div>-->
       </nav>
     </header>
 
