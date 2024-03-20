@@ -43,25 +43,25 @@
             <a href="../contact">Contact</a>
           </div>
           <div class="dropdown">
-            <button class="dropbtn">
+            <button class="dropbtn button-pannel" style="border-radius: 0px;">
               <img src='../image/ic_settings.png' alt='Icone' style="width: 36px; height: 36px;">
               Paramètres
             </button>
             <div class="dropdown-content">
-              <a style="margin-right: 10px; padding: 4px;" href="myprofil">
-                <img src="../image/ic_profile.png" alt="Icone" class="oppacityAnim" style="width: 36px; height: 36px;">
+              <a href="myprofil" class="button-pannel" style="border-radius: 0px;">
+                <img src="../image/ic_profile.png" alt="Icone" class="button-pannel-icon" style="width: 36px; height: 36px;">
                 Mon profil
               </a>
               <?php if(session('role') === 'admin') : ?>
-              <a style="margin-right: 10px; padding: 4px;" href="utilisateurs">
-                <img src="../image/icoUtilisateurs.png" alt="Icone" class="oppacityAnim" style="width: 36px; height: 36px;">
+              <a href="utilisateurs" class="button-pannel" style="border-radius: 0px;">
+                <img src="../image/icoUtilisateurs.png" alt="Icone" class="button-pannel-icon" style="width: 36px; height: 36px;">
                 Utilisateurs
               </a>
               <?php endif; ?>
               <form action="signout" method="post">
                 @csrf             
-                  <button type='submit' class='button-pannel'>
-                    <img src='../image/icoDeconnexion.png' alt='Icone' class='oppacityAnim'>
+                  <button type='submit' class='button-pannel' style="border-radius: 0px;">
+                    <img src='../image/icoDeconnexion.png' alt='Icone' class='button-pannel-icon'>
                     Déconnexion
                   </button>           
               </form>
