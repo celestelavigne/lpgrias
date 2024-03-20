@@ -64,7 +64,7 @@
       <p>
         <a style="color: white;" href="plandusite">Plan du site</a> | 
         <a style="color: white;" href="mentionslegales">Mentions légales</a> | 
-        Copyright © 2024 Céleste Lavigne
+        Copyright © <span class="spanDate"></span> Céleste Lavigne
       </p>
 		</footer>
     
