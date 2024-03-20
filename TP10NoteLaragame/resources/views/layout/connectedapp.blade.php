@@ -44,7 +44,7 @@
           </div>
           <div class="dropdown">
             <button class="dropbtn button-pannel" style="border-radius: 0px;">
-              <img src='../image/ic_settings.png' alt='Icone' style="width: 36px; height: 36px;">
+              <img src='../image/ic_settings.png' alt='Icone' class="button-pannel-icon">
               Paramètres
             </button>
             <div class="dropdown-content">
