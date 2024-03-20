@@ -52,11 +52,25 @@
       </form>
     </div>
     <p style="text-align: center;">Vous trouverez ci-dessous la liste de tous les utilisateurs :</p>
-    <div class="coursEtAnnales">
+    <div class="users">
       <?php
         $users = App\UserEloquent::whereNotIn('role', ['admin'])->get();
         foreach ($users as $user) :
-          echo "<a href='ue1'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+          switch ($user->role) {
+            case 'admin':
+                $class = 'admin';
+                break;
+            case 'professeur':
+                $class = 'prof';
+                break;
+            case 'élève':
+                $class = 'eleve';
+                break;
+            case 'public':
+                $class = 'public';
+                break;
+          }
+          echo "<a href='ue1' class='".$class."'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
         endforeach; ?>
     </div>
 @endsection

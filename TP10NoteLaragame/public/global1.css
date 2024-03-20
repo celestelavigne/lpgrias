@@ -813,3 +813,45 @@ div.myprofil {
   align-items: center;
   padding: 10px;
 }
+
+
+.users {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  flex-wrap: wrap;
+  justify-content: start;
+}
+.users > a {
+  margin: 3px;
+  border: 1px solid;
+  background-size: 100% 200%;
+  transition: background-position 0.3s;
+}
+.users > a.admin {
+  color: #000000;
+  background-image: linear-gradient(to top, #000000 50%, transparent 50%);
+}
+.users > a.prof {
+  color: #7c1e94;
+  background-image: linear-gradient(to top, #7c1e94 50%, transparent 50%);
+}
+.users > a.eleve {
+  color: #1e5194;
+  background-image: linear-gradient(to top, #1e5194 50%, transparent 50%);
+}
+.users > a.public {
+  color: #32941e;
+  background-image: linear-gradient(to top, #32941e 50%, transparent 50%);
+}
+.users > a:hover,.users > a:active,.users > a:focus {
+  background-position: 0 100%;
+  color: white;
+  text-decoration: none;
+}
+.users > a > p {
+  background-color: transparent;
+  margin: 2px;
+  padding-left: 3px;
+  padding-right: 3px;
+}
