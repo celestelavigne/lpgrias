@@ -52,7 +52,7 @@
       </form>
     </div>
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
-    <div class="container">
+    <div>
       <input type="radio" name="typeusers" id="typeusers1" value="all" checked>
       <label for="typeusers1">Tous</label>
       
