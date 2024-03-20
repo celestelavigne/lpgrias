@@ -54,7 +54,7 @@
     <p style="text-align: center;">Vous trouverez ci-dessous la liste de tous les utilisateurs :</p>
     <div class="users">
       <?php
-        $users = App\UserEloquent::whereNotIn('role', ['admin'])->get();
+        $users = App\UserEloquent::get();
         foreach ($users as $user) :
           switch ($user->role) {
             case 'admin':
