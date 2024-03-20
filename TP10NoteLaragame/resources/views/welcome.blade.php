@@ -63,7 +63,7 @@
     <?php if(session('role') === 'professeur' || session('role') === 'admin') : ?> 
       <h4>Panneau de gestion cours, annales et mémoires</h4>
       @include('shared.message')
-      <p class="alertinfo">
+      <p class="warninginfo">
         ATTENTION :</br>
         Pas d'apostrophe (') ou de guillemets verticaux (") dans le nom du fichier pour son importation.</br>
         <?php if(session('role') === 'admin') : ?>Vous pouvez supprimer tous les fichiers peut importe l'auteur.<?php endif; ?>
