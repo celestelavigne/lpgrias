@@ -403,7 +403,8 @@ class UserController extends Controller
     catch (\Illuminate\Database\QueryException $e) {
         return redirect('admin/myprofil')->with('message',"Erreur : Le pseudo n'a pas pu être changé.");
     }
-    // Si tout est ok, on retourne sur welcome
+    // Si tout est ok, on retourne sur notre profil
+    session(['name' => $pseudo]);
     return redirect('admin/myprofil')->with('message',"Pseudo changé avec succès.");
 }
 
@@ -438,7 +439,7 @@ class UserController extends Controller
       catch (\Illuminate\Database\QueryException $e) {
           return redirect('admin/myprofil')->with('message',"Erreur : Le mot de passe n'a pas pu être changé.");
       }
-      // Si tout est ok, on retourne sur welcome
+      // Si tout est ok, on retourne sur notre profil
       return redirect('admin/myprofil')->with('message',"Mot de passe changé avec succès.");
   }
 
