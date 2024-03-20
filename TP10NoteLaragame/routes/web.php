@@ -15,8 +15,8 @@
   return view('welcomeblade');
 });*/
   Route::prefix('admin')->middleware('myuser.auth')->group( function(){
-
-    Route::post('changepassword','UserController@changepassword');
+   Route::post('changepseudo','UserController@changepseudo');
+   Route::post('changepassword','UserController@changepassword');
    Route::get('deleteuser','UserController@deleteuser');
    Route::get('myprofil','UserController@myprofil');
    Route::get('welcome','UserController@welcome');
@@ -31,24 +31,6 @@
    Route::get('ue8','UserController@ue8');
    Route::get('ue9','UserController@ue9');
    Route::get('memoires','UserController@memoires');
-   Route::post('addfile','FileController@addfile');
-   Route::post('addmemoire','FileController@addmemoire');
-   Route::post('addc2','FileController@addc2');
-   Route::post('adda2','FileController@adda2');
-   Route::post('addc3','FileController@addc3');
-   Route::post('adda3','FileController@adda3');
-   Route::post('addc4','FileController@addc4');
-   Route::post('adda4','FileController@adda4');
-   Route::post('addc5','FileController@addc5');
-   Route::post('adda5','FileController@adda5');
-   Route::post('addc6','FileController@addc6');
-   Route::post('adda6','FileController@adda6');
-   Route::post('addc7','FileController@addc7');
-   Route::post('adda7','FileController@adda7');
-   Route::post('addc8','FileController@addc8');
-   Route::post('adda8','FileController@adda8');
-   Route::post('addc9','FileController@addc9');
-   Route::post('adda9','FileController@adda9');
    Route::post('downloadfiles','FileController@downloadfiles');
    Route::post('deletefile','FileController@deletefile');
    Route::post('deletefiles','FileController@deletefiles');

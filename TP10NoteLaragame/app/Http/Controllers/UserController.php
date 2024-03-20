@@ -373,6 +373,40 @@ class UserController extends Controller
     return redirect('signin')->with('message','Nouvel utilisateur créé.');
   }
 
+    /**
+   * Execute the changepseudo function
+   *
+   * @param  \Illuminate\Http\Request  $request
+   * @return \Illuminate\Http\Response
+   */
+  public function changepseudo( Request $request ){
+    //Vérifie l'utilisation de la variable pseudo :
+    if (!$request->has(['pseudo'])) {
+      session(['message' => 'Veuillez remplir la case dédiée au nouveau pseudo.']);
+      return redirect('admin/myprofil');
+    }
+    $name=session('name');
+
+    //Sécurisation des variables password :
+    $pseudo=$request->input('pseudo');
+
+    if($name === $pseudo){
+      session(['message' => "Veuillez choisir un pseudo différent de l'actuel."]);
+      return redirect('admin/myprofil');
+    }
+    //On crée l'utilisateur
+    $user = UserEloquent::where('name',$request->session()->get('name'))->first();
+    $user->name = $pseudo;
+    try{
+      $user->save();
+    }
+    catch (\Illuminate\Database\QueryException $e) {
+        return redirect('admin/myprofil')->with('message',"Erreur : Le pseudo n'a pas pu être changé.");
+    }
+    // Si tout est ok, on retourne sur welcome
+    return redirect('admin/myprofil')->with('message',"Pseudo changé avec succès.");
+}
+
   /**
    * Execute the changepassword function
    *

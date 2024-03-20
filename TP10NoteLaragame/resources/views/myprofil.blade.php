@@ -16,11 +16,32 @@
   @parent
     <div>
       <h4>{{ $name }}</h4>
-      <p><b>{{ $role }}</b></p>
+      <p><b>Statut : {{ $role }}</b>
+      <?php if(session('role') === 'admin' || session('role') === 'professeur') :
+        $nbCours = App\Files::where('poster', session('name'))->where('type','cours')->count();
+        $nbAnnales = App\Files::where('poster', session('name'))->where('type','annales')->count();
+        $nbMemoires = App\Files::where('poster', session('name'))->where('type','memoires')->count();
+        echo '</br>Vous avez posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).'; 
+      endif; ?></p>
     </div>
     <div>
       <h4>Modifier mes informations</h4>
       @include('shared.message')
+      <button class="hidePannelButton">
+        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
+        Pseudo
+      </button>
+      <div class="pannelUe myprofil" style="display: none;">
+        <form class="formcontact" enctype="multipart/form-data" action="changepseudo" method="post">
+          @csrf
+          <p>Sélectionner un nouveau pseudo :</p>
+          <label for="pseudo"><input id="pseudo" type="text" name="pseudo" placeholder="Nouveau pseudo"></label>
+          <button type='submit' class='button-pannel'>
+            <img src='../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
+            Mettre à jour
+          </button>
+        </form>
+      </div> 
       <button class="hidePannelButton">
         <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
         Mot de passe
