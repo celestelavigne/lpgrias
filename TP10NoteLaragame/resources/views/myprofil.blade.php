@@ -35,10 +35,10 @@
         <form class="formcontact" enctype="multipart/form-data" action="changepseudo" method="post">
           @csrf
           <p>Sélectionner un nouveau pseudo selon le modèle suivant : 
-            </br> <b style="font-size: 20px;"> DUPONT_Pierre </b> 
-            </br> <i style="color: #ff0000;">Accents, espaces et caractères spéciaux sont à éviter</i>
+            </br> <b style="font-size: 20px;"> DUPONT_Pierre </b>
           </p>
           <label for="pseudo"><input id="pseudo" type="text" name="pseudo" placeholder="Nouveau pseudo" onkeydown="if(event.keyCode==32) return false;"></label>
+          <p><i style="color: #ff0000;">Accents, espaces et caractères spéciaux sont à éviter</i></p>
           <button type='submit' class='button-pannel'>
             <img src='../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
             Mettre à jour
