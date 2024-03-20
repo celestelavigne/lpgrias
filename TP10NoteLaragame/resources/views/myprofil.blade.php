@@ -28,14 +28,17 @@
       <h4>Modifier mes informations</h4>
       @include('shared.message')
       <button class="hidePannelButton">
-        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
         Pseudo
       </button>
-      <div class="pannelUe myprofil" style="display: none;">
+      <div class="pannelUe myprofil" style="display: block;">
         <form class="formcontact" enctype="multipart/form-data" action="changepseudo" method="post">
           @csrf
-          <p>Sélectionner un nouveau pseudo :</p>
-          <label for="pseudo"><input id="pseudo" type="text" name="pseudo" placeholder="Nouveau pseudo"></label>
+          <p class="alertinfo">Sélectionner un nouveau pseudo selon le modèle suivant : 
+            </br></br> <b style="font-size: 20px;"> DUPONT_Pierre </b> 
+            </br></br> <i style="color: #ff0000;">Accents, espaces et caractères spéciaux sont à éviter</i>
+          </p>
+          <label for="pseudo"><input id="pseudo" type="text" name="pseudo" placeholder="Nouveau pseudo" onkeydown="if(event.keyCode==32) return false;"></label>
           <button type='submit' class='button-pannel'>
             <img src='../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
             Mettre à jour
@@ -43,15 +46,15 @@
         </form>
       </div> 
       <button class="hidePannelButton">
-        <img src='../image/ic_plus.png' alt='Icone' class='open-pannel-icon'>
+        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
         Mot de passe
       </button>
-      <div class="pannelUe myprofil" style="display: none;">
+      <div class="pannelUe myprofil" style="display: block;">
         <form class="formcontact" enctype="multipart/form-data" action="changepassword" method="post">
           @csrf
           <p>Sélectionner un nouveau mot de passe :</p>
           <label for="password"><input id="password" type="password" name="password" placeholder="Nouveau mot de passe"></label>
-          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmation du nouveau mot de passe"></label>
+          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmation du nouveau mot de passe" onkeydown="if(event.keyCode==32) return false;"></label>
           <button type='submit' class='button-pannel'>
             <img src='../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
             Mettre à jour
