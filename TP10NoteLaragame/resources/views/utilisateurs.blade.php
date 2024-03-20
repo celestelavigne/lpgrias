@@ -53,45 +53,46 @@
     </div>
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
     <div class="container">
-      <input type="radio" name="users" id="users1" value="all" checked>
-      <label for="users1">Tous</label>
-
-      <input type="radio" name="users" id="users1" value="admins">
-      <label for="users1">Administrateurs</label>
+      <input type="radio" name="typeusers" id="typeusers1" value="all" checked>
+      <label for="typeusers1">Tous</label>
       
-      <input type="radio" name="users" id="users2" value="profs">
-      <label for="users2">Professeurs</label>
+      <input type="radio" name="typeusers" id="typeusers1" value="admins">
+      <label for="typeusers1">Administrateurs</label>
       
-      <input type="radio" name="users" id="users3" value="eleves">
-      <label for="users3">Élèves</label>
+      <input type="radio" name="typeusers" id="typeusers2" value="profs">
+      <label for="typeusers2">Professeurs</label>
       
-      <input type="radio" name="users" id="users4" value="public">
-      <label for="users4">Public</label>
+      <input type="radio" name="typeusers" id="typeusers3" value="eleves">
+      <label for="typeusers3">Élèves</label>
+      
+      <input type="radio" name="typeusers" id="typeusers4" value="public">
+      <label for="typeusers4">Public</label>
     </div>
     <div class="users">
       <?php
-        if(isset($_POST['users'])) {
-          $users = $_POST['users'];
-          switch($users) {
-              case 'all':
+        if(isset($_POST['typeusers'])) {
+          $typeusers = $_POST['typeusers'];
+          switch($typeusers) {
+            case 'all':
+              $users = App\UserEloquent::get();
+                break;
+            case 'admins':
+              $users = App\UserEloquent::where('role', ['admin'])->get();
+                break;
+            case 'profs':
+              $users = App\UserEloquent::where('role', ['professeur'])->get();
+                break;
+            case 'eleves':
+              $users = App\UserEloquent::where('role', ['élève'])->get();
+                break;
+            case 'public':
+                $users = App\UserEloquent::where('role', ['public'])->get();
+                break;
+            default:
                 $users = App\UserEloquent::get();
-                  break;
-              case 'admins':
-                $users = App\UserEloquent::where('role', ['admin'])->get();
-                  break;
-              case 'profs':
-                $users = App\UserEloquent::where('role', ['professeur'])->get();
-                  break;
-              case 'eleves':
-                $users = App\UserEloquent::where('role', ['élève'])->get();
-                  break;
-              case 'public':
-                  $users = App\UserEloquent::where('role', ['public'])->get();
-                  break;
-              default:
-                  $users = App\UserEloquent::get();
           }
         }
+        $users = App\UserEloquent::get();
         foreach ($users as $user) :
           switch ($user->role) {
             case 'admin':
