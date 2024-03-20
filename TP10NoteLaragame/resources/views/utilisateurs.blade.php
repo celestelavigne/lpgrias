@@ -51,10 +51,47 @@
         <input class="formcontact" value="Mettre à jour" type="submit">
       </form>
     </div>
-    <p style="text-align: center;">Vous trouverez ci-dessous la liste de tous les utilisateurs :</p>
+    <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
+    <div class="container">
+      <input type="radio" name="users" id="users1" value="all" checked>
+      <label for="users1">Tous</label>
+
+      <input type="radio" name="users" id="users1" value="admins">
+      <label for="users1">Administrateurs</label>
+      
+      <input type="radio" name="users" id="users2" value="profs">
+      <label for="users2">Professeurs</label>
+      
+      <input type="radio" name="users" id="users3" value="eleves">
+      <label for="users3">Élèves</label>
+      
+      <input type="radio" name="users" id="users4" value="public">
+      <label for="users4">Public</label>
+    </div>
     <div class="users">
       <?php
-        $users = App\UserEloquent::get();
+        if(isset($_POST['users'])) {
+          $users = $_POST['users'];
+          switch($users) {
+              case 'all':
+                $users = App\UserEloquent::get();
+                  break;
+              case 'admins':
+                $users = App\UserEloquent::where('role', ['admin'])->get();
+                  break;
+              case 'profs':
+                $users = App\UserEloquent::where('role', ['professeur'])->get();
+                  break;
+              case 'eleves':
+                $users = App\UserEloquent::where('role', ['élève'])->get();
+                  break;
+              case 'public':
+                  $users = App\UserEloquent::where('role', ['public'])->get();
+                  break;
+              default:
+                  $users = App\UserEloquent::get();
+          }
+        }
         foreach ($users as $user) :
           switch ($user->role) {
             case 'admin':
