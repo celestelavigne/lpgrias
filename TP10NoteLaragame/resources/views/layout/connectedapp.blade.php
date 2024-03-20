@@ -28,21 +28,46 @@
         <div class="navbar">
           <div>
             <a href="../home">Accueil</a>
-              <div class="dropdown">
-                <button class="dropbtn">La Licence Professionnelle GRIAS</button>
-                <div class="dropdown-content">
-                  <a href="../infospratiques">Informations pratiques</a>
-                  <a href="../descriptiongrias">Description générale de la licence pro. GRIAS</a>
-                  <a href="../accompagnementetudiants">Dispositif d'accompagnement des étudiants</a>
-                  <a href="../amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a>
-                  <a href="../unitesenseignements">Unités d'enseignements</a>
-                  <a href="../enseignants">Equipe enseignante</a>
-                </div>  
-              </div>
+            <div class="dropdown">
+              <button class="dropbtn">La Licence Professionnelle GRIAS</button>
+              <div class="dropdown-content">
+                <a href="../infospratiques">Informations pratiques</a>
+                <a href="../descriptiongrias">Description générale de la licence pro. GRIAS</a>
+                <a href="../accompagnementetudiants">Dispositif d'accompagnement des étudiants</a>
+                <a href="../amenagementspedagogiques">Dispositif d'aménagements pédagogiques</a>
+                <a href="../unitesenseignements">Unités d'enseignements</a>
+                <a href="../enseignants">Equipe enseignante</a>
+              </div>  
+            </div>
             <a href="welcome" class="actual-page">Cours et annales</a>
             <a href="../contact">Contact</a>
           </div>
-          <div style="display: flex; flex-direction: row;">
+          <div class="dropdown">
+            <button class="dropbtn">
+              <img src='../image/ic_settings.png' alt='Icone' style="width: 36px; height: 36px;">
+              Paramètres
+            </button>
+            <div class="dropdown-content">
+              <a style="margin-right: 10px; padding: 4px;" href="myprofil">
+                <img src="../image/ic_profile.png" alt="Icone" class="oppacityAnim" style="width: 36px; height: 36px;">
+                Mon profil
+              </a>
+              <?php if(session('role') === 'admin') : ?>
+              <a style="margin-right: 10px; padding: 4px;" href="utilisateurs">
+                <img src="../image/icoUtilisateurs.png" alt="Icone" class="oppacityAnim" style="width: 36px; height: 36px;">
+                Utilisateurs
+              </a>
+              <?php endif; ?>
+              <form action="signout" method="post">
+                @csrf             
+                  <button type='submit' class='button-pannel'>
+                    <img src='../image/icoDeconnexion.png' alt='Icone' class='oppacityAnim'>
+                    Déconnexion
+                  </button>           
+              </form>
+            </div>  
+          </div>
+          <!--<div style="display: flex; flex-direction: row;">
             <?php if(session('role') === 'admin') : ?>
               <a class="oppacityAnim" style="margin-right: 10px; padding: 4px;" href="utilisateurs">
                 <img src="../image/icoUtilisateurs.png" style="width: 36px; height: 36px;">
@@ -55,7 +80,7 @@
                 </label>             
             </form>
           </div>
-        </div>
+        </div>-->
       </nav>
     </header>
 

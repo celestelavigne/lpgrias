@@ -175,11 +175,11 @@ class FileController extends Controller
     
     $ok=$request->fichier->storeAs($destination, $request->fichier->getClientOriginalName());
     if(!$ok){
-      session(['message' => 'Le fichier a rencontré des problèmes de téléchargements...']);
+      session(['message' => 'Le fichier a rencontré des problèmes de mise en ligne...']);
       return redirect('admin/'.$ue);
     }
 
-    session(['message' => 'Le fichier a été téléchargé avec succès.']);
+    session(['message' => 'Le fichier a été mis en ligne avec succès.']);
     return redirect('admin/'.$ue);
   }
 }
