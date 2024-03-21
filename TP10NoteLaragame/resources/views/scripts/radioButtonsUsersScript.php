@@ -11,7 +11,7 @@
 
         // Fonction pour envoyer une requête AJAX
         function envoyerRequete(formData) {
-            fetch('{{ route("refreshusers") }}', {
+            fetch('refreshusers', {
                 method: 'POST',
                 body: formData,
                 headers: {
