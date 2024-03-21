@@ -54,6 +54,7 @@
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
     <div>
       <form method="post" id="formTypeUsers">
+        @csrf
         <input type="radio" name="typeusers" class="radio" id="typeusers1" value="all" checked>
         <label for="typeusers1">Tous</label>
         
