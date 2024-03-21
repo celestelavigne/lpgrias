@@ -849,8 +849,8 @@ div.typeusers {
   background-image: linear-gradient(to top, #2769c0 50%, transparent 50%);
 }
 .users > a.public {
-  color: #ff7733;
-  background-image: linear-gradient(to top, #ff7733 50%, transparent 50%);
+  color: #c52424;
+  background-image: linear-gradient(to top, #c52424 50%, transparent 50%);
 }
 .users > a:hover,.users > a:active,.users > a:focus {
   background-position: 0 100%;

@@ -77,35 +77,35 @@
               $class = 'public';
               break;
         }
-        echo "<a href='ue1' class='".$class."'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+        echo "<a href='profil/".$user->name."' class='".$class."'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
       endforeach; ?>
     </div>
     <div id="divAdminsUsers" class="users" style="display: none;">
       <?php 
       $users = App\UserEloquent::where('role', ['admin'])->get();
       foreach ($users as $user) :
-        echo "<a href='ue1' class='admin'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+        echo "<a href='profil/".$user->name."' class='admin'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
       endforeach; ?>
     </div>
     <div id="divProfsUsers" class="users" style="display: none;">
       <?php 
       $users = App\UserEloquent::where('role', ['professeur'])->get();
       foreach ($users as $user) :
-        echo "<a href='ue1' class='prof'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+        echo "<a href='profil/".$user->name."' class='prof'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
       endforeach; ?>
     </div>
     <div id="divElevesUsers" class="users" style="display: none;">
       <?php 
       $users = App\UserEloquent::where('role', ['élève'])->get();
       foreach ($users as $user) :
-        echo "<a href='ue1' class='eleve'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+        echo "<a href='profil/".$user->name."' class='eleve'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
       endforeach; ?>
     </div>
     <div id="divPublicUsers" class="users" style="display: none;">
       <?php 
       $users = App\UserEloquent::where('role', ['public'])->get();
       foreach ($users as $user) :
-        echo "<a href='ue1' class='public'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+        echo "<a href='profil/".$user->name."' class='public'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
       endforeach; ?>
     </div>
 @endsection

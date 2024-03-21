@@ -273,6 +273,29 @@ class UserController extends Controller
   }
 
   /**
+  * Show the profil document
+  *
+  * @param  $username
+  * @return \Illuminate\Http\Response
+  */
+  public function profil($username){
+    if(session('role') === 'admin') 
+      return view('profil')->with('username', $username);
+    else
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet utilisateur !"); 
+  }
+
+  /**
+  * Redirect if profil only
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function profilonly( Request $request ){
+    return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cette page !"); 
+  }
+
+  /**
   * Show the signout page
   *
   * @param  \Illuminate\Http\Request  $request
@@ -284,13 +307,13 @@ class UserController extends Controller
   }
 
   /**
-  * Show the myprofil page
+  * Show the monprofil page
   *
   * @param  \Illuminate\Http\Request  $request
   * @return \Illuminate\Http\Response
   */
-  public function myprofil( Request $request ){
-    return view('myprofil')
+  public function monprofil( Request $request ){
+    return view('monprofil')
       ->with('message', session('message') ?? null)
       ->with('name', session('name'))
       ->with('role', session('role'));
@@ -383,7 +406,7 @@ class UserController extends Controller
     //Vérifie l'utilisation de la variable pseudo :
     if (!$request->has(['pseudo'])) {
       session(['message' => 'Veuillez remplir la case dédiée au nouveau pseudo.']);
-      return redirect('admin/myprofil');
+      return redirect('admin/monprofil');
     }
     $name=session('name');
 
@@ -392,7 +415,7 @@ class UserController extends Controller
 
     if($name === $pseudo){
       session(['message' => "Veuillez choisir un pseudo différent de l'actuel."]);
-      return redirect('admin/myprofil');
+      return redirect('admin/monprofil');
     }
     //On crée l'utilisateur
     $user = UserEloquent::where('name',$request->session()->get('name'))->first();
@@ -401,11 +424,11 @@ class UserController extends Controller
       $user->save();
     }
     catch (\Illuminate\Database\QueryException $e) {
-        return redirect('admin/myprofil')->with('message',"Erreur : Le pseudo n'a pas pu être changé.");
+        return redirect('admin/monprofil')->with('message',"Erreur : Le pseudo n'a pas pu être changé.");
     }
     // Si tout est ok, on retourne sur notre profil
     session(['name' => $pseudo]);
-    return redirect('admin/myprofil')->with('message',"Pseudo changé avec succès.");
+    return redirect('admin/monprofil')->with('message',"Pseudo changé avec succès.");
 }
 
   /**
@@ -418,7 +441,7 @@ class UserController extends Controller
       //Vérifie l'utilisation des variables password :
       if (!$request->has(['password', 'passwordConfirm'])) {
         session(['message' => 'Veuillez remplir toutes les cases.']);
-        return redirect('admin/myprofil');
+        return redirect('admin/monprofil');
       }
       $name=session('name');
 
@@ -428,7 +451,7 @@ class UserController extends Controller
 
       if($password != $passwordConfirm){
         session(['message' => 'Les deux mot de passes ne correspondent pas.']);
-        return redirect('admin/myprofil');
+        return redirect('admin/monprofil');
       }
       //On crée l'utilisateur
       $user = UserEloquent::where('name',$request->session()->get('name'))->first();
@@ -437,10 +460,10 @@ class UserController extends Controller
         $user->save();
       }
       catch (\Illuminate\Database\QueryException $e) {
-          return redirect('admin/myprofil')->with('message',"Erreur : Le mot de passe n'a pas pu être changé.");
+          return redirect('admin/monprofil')->with('message',"Erreur : Le mot de passe n'a pas pu être changé.");
       }
       // Si tout est ok, on retourne sur notre profil
-      return redirect('admin/myprofil')->with('message',"Mot de passe changé avec succès.");
+      return redirect('admin/monprofil')->with('message',"Mot de passe changé avec succès.");
   }
 
   /**

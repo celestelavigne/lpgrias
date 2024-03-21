@@ -18,7 +18,7 @@
    Route::post('changepseudo','UserController@changepseudo');
    Route::post('changepassword','UserController@changepassword');
    Route::get('deleteuser','UserController@deleteuser');
-   Route::get('myprofil','UserController@myprofil');
+   Route::get('monprofil','UserController@monprofil');
    Route::get('welcome','UserController@welcome');
    Route::post('addcoursannalememoire','FileController@addcoursannalememoire');
    Route::get('ue1','UserController@ue1');
@@ -35,6 +35,8 @@
    Route::post('deletefile','FileController@deletefile');
    Route::post('deletefiles','FileController@deletefiles');
    Route::get('utilisateurs','UserController@utilisateurs');
+   Route::get('profil/{username}', 'UserController@profil');
+   Route::get('profil', 'UserController@profilonly');
    Route::post('updateUserDatabase','UserController@updateUserDatabase');
    Route::post('signout','UserController@signout');
   });
