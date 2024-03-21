@@ -1,6 +1,6 @@
 @extends('layout.connectedprofilapp')
 
-@section('title-page','Mon profil')
+@section('title-page', $username)
 
 @section('breadcrum')
   @parent
