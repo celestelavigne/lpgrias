@@ -282,8 +282,8 @@ class UserController extends Controller
     if(!$request->has('typeusers')){
       redirect('utilisateurs')->with('message',"Aucun type de liste d'utilisateurs sélectionné");
     }
-    $typeusers = $request->input('typesursers');
-    return view('utilisateurs', compact('typesusers'));
+    $typeusers = $request->input('typeusers');
+    return view('utilisateurs', compact('typeusers'));
   }
 
   /**
