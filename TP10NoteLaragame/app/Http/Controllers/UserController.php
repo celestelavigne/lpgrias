@@ -585,6 +585,14 @@ class UserController extends Controller
       }
       
       $name=$request->input('username');
+
+      //Récupération de la BDD
+      try{
+        $utilisateur=UserEloquent::where('name',$name)->first();
+      }
+      catch (\Illuminate\Database\QueryException $e) {
+          return redirect('admin/profil/'.$name)->with('message',"Erreur : ".$name." ne peut pas être récupéré pour suppression !");
+      }
       
       //Suppression   dans la BDD
       try{
