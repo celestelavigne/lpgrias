@@ -52,66 +52,63 @@
       </form>
     </div>
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
-    <form method="post">
-      <div>
-        <input type="radio" name="typeusers" id="typeusers1" value="all" checked>
-        <label for="typeusers1">Tous</label>
-        
-        <input type="radio" name="typeusers" id="typeusers1" value="admins">
-        <label for="typeusers1">Administrateurs</label>
-        
-        <input type="radio" name="typeusers" id="typeusers2" value="profs">
-        <label for="typeusers2">Professeurs</label>
-        
-        <input type="radio" name="typeusers" id="typeusers3" value="eleves">
-        <label for="typeusers3">Élèves</label>
-        
-        <input type="radio" name="typeusers" id="typeusers4" value="public">
-        <label for="typeusers4">Public</label>
-      </div>
-      <button type="submit">Charger</button>
-      <div id="resultat" class="users">
-        <?php
-          if(isset($_POST['typeusers'])) {
-            $typeusers = $_POST['typeusers'];
-            switch($typeusers) {
-              case 'all':
+    <div>
+      <input type="radio" name="typeusers" class="radio" id="typeusers1" value="all" checked>
+      <label for="typeusers1">Tous</label>
+      
+      <input type="radio" name="typeusers" class="radio" id="typeusers1" value="admins">
+      <label for="typeusers1">Administrateurs</label>
+      
+      <input type="radio" name="typeusers" class="radio" id="typeusers2" value="profs">
+      <label for="typeusers2">Professeurs</label>
+      
+      <input type="radio" name="typeusers" class="radio" id="typeusers3" value="eleves">
+      <label for="typeusers3">Élèves</label>
+      
+      <input type="radio" name="typeusers" class="radio" id="typeusers4" value="public">
+      <label for="typeusers4">Public</label>
+    </div>
+    <div id="resultat" class="users">
+      <?php
+        if(isset($_POST['typeusers'])) {
+          $typeusers = $_POST['typeusers'];
+          switch($typeusers) {
+            case 'all':
+              $users = App\UserEloquent::get();
+                break;
+            case 'admins':
+              $users = App\UserEloquent::where('role', ['admin'])->get();
+                break;
+            case 'profs':
+              $users = App\UserEloquent::where('role', ['professeur'])->get();
+                break;
+            case 'eleves':
+              $users = App\UserEloquent::where('role', ['élève'])->get();
+                break;
+            case 'public':
+                $users = App\UserEloquent::where('role', ['public'])->get();
+                break;
+            default:
                 $users = App\UserEloquent::get();
-                  break;
-              case 'admins':
-                $users = App\UserEloquent::where('role', ['admin'])->get();
-                  break;
-              case 'profs':
-                $users = App\UserEloquent::where('role', ['professeur'])->get();
-                  break;
-              case 'eleves':
-                $users = App\UserEloquent::where('role', ['élève'])->get();
-                  break;
-              case 'public':
-                  $users = App\UserEloquent::where('role', ['public'])->get();
-                  break;
-              default:
-                  $users = App\UserEloquent::get();
-            }
           }
-          $users = App\UserEloquent::get();
-          foreach ($users as $user) :
-            switch ($user->role) {
-              case 'admin':
-                  $class = 'admin';
-                  break;
-              case 'professeur':
-                  $class = 'prof';
-                  break;
-              case 'élève':
-                  $class = 'eleve';
-                  break;
-              case 'public':
-                  $class = 'public';
-                  break;
-            }
-            echo "<a href='ue1' class='".$class."'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
-          endforeach; ?>
-      </div>
-    </form>
+        }
+        $users = App\UserEloquent::get();
+        foreach ($users as $user) :
+          switch ($user->role) {
+            case 'admin':
+                $class = 'admin';
+                break;
+            case 'professeur':
+                $class = 'prof';
+                break;
+            case 'élève':
+                $class = 'eleve';
+                break;
+            case 'public':
+                $class = 'public';
+                break;
+          }
+          echo "<a href='ue1' class='".$class."'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+        endforeach; ?>
+    </div>
 @endsection
