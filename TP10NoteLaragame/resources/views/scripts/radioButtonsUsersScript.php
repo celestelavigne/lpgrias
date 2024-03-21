@@ -11,9 +11,21 @@
 
         // Fonction pour envoyer une requête AJAX
         function envoyerRequete(formData) {
-            axios.post('{{ route("refreshusers") }}', formData)
+            fetch('{{ route("refreshusers") }}', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                }
+            })
             .then(function(response) {
-                document.getElementById("resultat").innerHTML = response.data;
+                if (!response.ok) {
+                    throw new Error('Erreur HTTP, statut ' + response.status);
+                }
+                return response.text();
+            })
+            .then(function(data) {
+                document.getElementById("resultat").innerHTML = data;
             })
             .catch(function(error) {
                 console.error('Une erreur est survenue :', error);
