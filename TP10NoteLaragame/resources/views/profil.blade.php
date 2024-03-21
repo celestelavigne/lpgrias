@@ -14,50 +14,47 @@
 @section('main-content')
   @parent
     <div>
-      <h4>name</h4>
-      <p><b>Statut : role</b>
-      <?php if(session('role') === 'admin' || session('role') === 'professeur') :
-        $nbCours = App\Files::where('poster', session('name'))->where('type','cours')->count();
-        $nbAnnales = App\Files::where('poster', session('name'))->where('type','annales')->count();
-        $nbMemoires = App\Files::where('poster', session('name'))->where('type','memoires')->count();
-        echo '</br>Vous avez posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).'; 
+      <p><b>Statut : {{ $userrole }}</b>
+      <?php if(session('userrole') === 'admin' || session('userrole') === 'professeur') :
+        $nbCours = App\Files::where('poster', session('username'))->where('type','cours')->count();
+        $nbAnnales = App\Files::where('poster', session('username'))->where('type','annales')->count();
+        $nbMemoires = App\Files::where('poster', session('username'))->where('type','memoires')->count();
+        echo '</br>{{ $username }} a posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).'; 
       endif; ?></p>
     </div>
-    <div>
-      <h4>Modifier mes informations</h4>
-      @include('shared.message')
-      <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
-        Pseudo
-      </button>
-      <div class="pannelUe myprofil" style="display: block;">
-        <form class="formcontact" enctype="multipart/form-data" action="changepseudo" method="post">
-          @csrf
-          <p>Sélectionner un nouveau pseudo selon le modèle suivant : <b> DUPONT_Pierre </b> 
-            </br> <i style="color: #ff0000;">Accents, espaces et caractères spéciaux sont à éviter</i>
-          </p>
-          <label for="pseudo"><input id="pseudo" type="text" name="pseudo" placeholder="Nouveau pseudo" onkeydown="if(event.keyCode==32) return false;"></label>
-          <button type='submit' class='button-pannel'>
-            <img src='../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
-            Mettre à jour
-          </button>
-        </form>
-      </div> 
-      <button class="hidePannelButton">
-        <img src='../image/ic_minus.png' alt='Icone' class='open-pannel-icon'>
-        Mot de passe
-      </button>
-      <div class="pannelUe myprofil" style="display: block;">
-        <form class="formcontact" enctype="multipart/form-data" action="changepassword" method="post">
-          @csrf
-          <p>Sélectionner un nouveau mot de passe :</p>
-          <label for="password"><input id="password" type="password" name="password" placeholder="Nouveau mot de passe"></label>
-          <label for="passwordConfirm"><input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="Confirmation du nouveau mot de passe" onkeydown="if(event.keyCode==32) return false;"></label>
-          <button type='submit' class='button-pannel'>
-            <img src='../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
-            Mettre à jour
-          </button>
-        </form>
-      </div>  
-    </div>
+    <?php if(session('userrole') !== 'admin') : ?>
+      <div>
+        <h4>Modifier son statut</h4>
+        @include('shared.message')
+        <div class="pannelUe myprofil" style="display: block;">
+          <form class="formcontact" enctype="multipart/form-data" action="updateUserDatabase" method="post">
+            @csrf
+            <input id="username" name="username" value="{{ $username }}" type="hidden">
+            <p>Sélectionner un nouveau statut : </p>
+            <select name="roles" id="role-select">
+              <option value="{{ $userrole }}" disabled selected hidden>{{ $userrole }}</option>
+              <option value="public">public</option>
+              <option value="élève">élève</option>
+              <option value="professeur">professeur</option>
+            </select>
+            <button type='submit' class='button-pannel'>
+              <img src='../../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
+              Mettre à jour
+            </button>
+          </form>
+        </div> 
+        <h4>Supprimer l'utilisateur</h4>
+        <div class="pannelUe myprofil" style="display: block;">
+          <form class="formcontact" enctype="multipart/form-data" action="deleteanuser" method="post">
+            @csrf
+            <input id="username" name="username" value="{{ $username }}" type="hidden">
+            <p>Si vous souhaitez supprimer {{ $username }}, <i style="color: #ff0000;">cette action est irréversible</i>, cliquez-ici : </p>
+            <button type='submit' class='button-pannel'>
+              <img src='../../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+              Supprimer
+            </button>
+          </form>
+        </div>  
+      </div>
+    <?php endif; ?>
 @endsection

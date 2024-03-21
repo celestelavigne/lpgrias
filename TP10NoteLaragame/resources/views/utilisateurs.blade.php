@@ -51,6 +51,7 @@
         <input class="formcontact" value="Mettre à jour" type="submit">
       </form>
     </div>
+    @include('shared.message')
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
     <div class="typeusers">
       <label for="typeusers1"><input type="radio" class="typeusers" id="typeusers1" value="divAllUsers" checked>Tous</label>

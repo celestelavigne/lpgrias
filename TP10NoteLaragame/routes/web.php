@@ -38,6 +38,7 @@
    Route::get('profil/{username}', 'UserController@profil');
    Route::get('profil', 'UserController@profilonly');
    Route::post('updateUserDatabase','UserController@updateUserDatabase');
+   Route::get('deleteanuser','UserController@deleteanuser');
    Route::post('signout','UserController@signout');
   });
 

@@ -137,7 +137,7 @@ class UserController extends Controller
   */
   public function ue1( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue1')->with('message', session('message') ?? null);
   }
@@ -150,7 +150,7 @@ class UserController extends Controller
   */
   public function ue2( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue2')->with('message', session('message') ?? null);
   }
@@ -163,7 +163,7 @@ class UserController extends Controller
   */
   public function ue3( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue3')->with('message', session('message') ?? null);
   }
@@ -176,7 +176,7 @@ class UserController extends Controller
   */
   public function ue4( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue4')->with('message', session('message') ?? null);
   }
@@ -189,7 +189,7 @@ class UserController extends Controller
   */
   public function ue5( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue5')->with('message', session('message') ?? null);
   }
@@ -202,7 +202,7 @@ class UserController extends Controller
   */
   public function ue6( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue6')->with('message', session('message') ?? null);
   }
@@ -215,7 +215,7 @@ class UserController extends Controller
   */
   public function ue7( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue7')->with('message', session('message') ?? null);
   }
@@ -228,7 +228,7 @@ class UserController extends Controller
   */
   public function ue8( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue8')->with('message', session('message') ?? null);
   }
@@ -241,7 +241,7 @@ class UserController extends Controller
   */
   public function ue9( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue9')->with('message', session('message') ?? null);
   }
@@ -254,7 +254,7 @@ class UserController extends Controller
   */
   public function memoires( Request $request ){
     if(session('role') === 'public')
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder aux mémoires !");
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder aux mémoires !");
     else
       return view('memoires')->with('message', session('message') ?? null);
   }
@@ -269,7 +269,7 @@ class UserController extends Controller
     if(session('role') === 'admin') 
       return view('utilisateurs');
     else
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à la liste des utilisateurs !");  
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à la liste des utilisateurs !");  
   }
 
   /**
@@ -281,9 +281,11 @@ class UserController extends Controller
   public function profil($username){
     $user = UserEloquent::where('name', $username)->first();
     if(session('role') === 'admin' && $user !== null) {
-      return view('profil')->with('username', $username);
+      return view('profil')
+          ->with('username', $username)
+          ->with('userrole', $user->$role);
     } else
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cette page !"); 
+      return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cette page !"); 
   }
 
   /**
@@ -293,7 +295,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function profilonly( Request $request ){
-    return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cette page !"); 
+    return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cette page !"); 
   }
 
   /**
@@ -467,71 +469,56 @@ class UserController extends Controller
       return redirect('admin/monprofil')->with('message',"Mot de passe changé avec succès.");
   }
 
-  /**
-  * Execute the deleteuser function
-  *
-  * @param  \Illuminate\Http\Request  $request
-  * @return \Illuminate\Http\Response
-  */
-  public function deleteuser( Request $request ){
-       // On détruit l'utilisateur de la BDD
-        UserEloquent::destroy($request->session()->get('name'));
+  /**htmlspecialchars
+   * Execute the contactservice function
+   *
+   * @param  \Illuminate\Http\Request  $request
+   * @return \Illuminate\Http\Response
+   */
+  public function contactservice( Request $request ){
+    if (!$request->has(['nomprenom', 'email', 'sujet', 'content','g-recaptcha-response'])) {
+      session(['message' => 'Veuillez remplir toutes les cases.']);
+      return redirect('contact');
+    }
 
-        // Si tout est ok, on détruit la session et retourne sur signin
-        $request->session()->flush();
-        return redirect('signin')->with('message',"Identifiant supprimé avec succès.");
-     }
+    $nomprenom=$request->input('nomprenom');
+    $email=$request->input('email');
+    $sujet=$request->input('sujet');
+    $content=$request->input('content');
+    $captcha=$request->input('g-recaptcha-response');
 
-       /**htmlspecialchars
-       * Execute the contactservice function
-       *
-       * @param  \Illuminate\Http\Request  $request
-       * @return \Illuminate\Http\Response
-       */
-       public function contactservice( Request $request ){
-         if (!$request->has(['nomprenom', 'email', 'sujet', 'content','g-recaptcha-response'])) {
-           session(['message' => 'Veuillez remplir toutes les cases.']);
-           return redirect('contact');
-         }
+    if(!isset($nomprenom, $email, $sujet, $content)){
+      session(['message' => 'Veuillez remplir toutes les cases !']);
+      return redirect('contact');
+    }
 
-         $nomprenom=$request->input('nomprenom');
-         $email=$request->input('email');
-         $sujet=$request->input('sujet');
-         $content=$request->input('content');
-         $captcha=$request->input('g-recaptcha-response');
+    $secretKey = "6Lc3pkciAAAAAO8PWNHAKB5m4LY9Rr4aL-jfIiYs";
+    $ip = $_SERVER['REMOTE_ADDR'];
+    // post request to server
+    $url = 'https://www.google.com/recaptcha/api/siteverify?secret=' . urlencode($secretKey) .  '&response=' . urlencode($captcha);
+    $response = file_get_contents($url);
+    $responseKeys = json_decode($response,true);
+    // should return JSON with success as true
+    if(!$responseKeys["success"]) {
+      session(['message' => 'Captcha invalide, votre mail ne sera pas envoyé.']);
+      return redirect('contact');
+    }
 
-         if(!isset($nomprenom, $email, $sujet, $content)){
-           session(['message' => 'Veuillez remplir toutes les cases !']);
-           return redirect('contact');
-         }
+    $headers = array(
+      'From' => $email,
+      'Reply-To' => $email,
+      'X-Mailer' => 'PHP/' . phpversion()
+    );
+    $to='contactpcigrias@gmail.com';
 
-         $secretKey = "6Lc3pkciAAAAAO8PWNHAKB5m4LY9Rr4aL-jfIiYs";
-         $ip = $_SERVER['REMOTE_ADDR'];
-         // post request to server
-         $url = 'https://www.google.com/recaptcha/api/siteverify?secret=' . urlencode($secretKey) .  '&response=' . urlencode($captcha);
-         $response = file_get_contents($url);
-         $responseKeys = json_decode($response,true);
-         // should return JSON with success as true
-         if(!$responseKeys["success"]) {
-           session(['message' => 'Captcha invalide, votre mail ne sera pas envoyé.']);
-           return redirect('contact');
-         }
+    try{
+      mail($to, $sujet, $content, $headers);
+    }
+    catch ( Exception $e ) {
+        return redirect('contact')->with('message',"Votre mail n'a pas pu être envoyé !");
+    }
 
-         $headers = array(
-           'From' => $email,
-           'Reply-To' => $email,
-           'X-Mailer' => 'PHP/' . phpversion()
-         );
-         $to='contactpcigrias@gmail.com';
-
-         try{
-           mail($to, $sujet, $content, $headers);
-         }
-         catch ( Exception $e ) {
-             return redirect('contact')->with('message',"Votre mail n'a pas pu être envoyé !");
-         }
-
-         return redirect('contact')->with('message','Votre mail a bien été envoyé.');
+    return redirect('contact')->with('message','Votre mail a bien été envoyé.');
   }
 
   /**
@@ -541,52 +528,91 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function updateUserDatabase( Request $request ){
-    $names=$request->input('users');
-    if(empty($names)){
-      session(['message' => "Aucun utilisateur n'a été selectionné."]);
-      return redirect('admin/welcome');
-    }
+    if(session('role') === 'admin') {
+      if (!$request->has(['username', 'roles'])) {
+        session(['message' => "Impossible de mettre à jour le rôle de l'utilisateur."]);
+        return redirect('admin/utilisateurs');
+      }
+      
+      $name=$request->input('username');
+      $roleOfUser=$request->input('roles');
+      if(empty($roleOfUser)){
+        session(['message' => "Aucun rôle n'a été selectionné pour ".$name]);
+        return redirect('admin/profil/'.$name);
+      }
 
-    if(!empty($names)){
-      foreach($names as $name){
-        //Récupération du rôle selectionné
-        $roleOfUser=$request->input('roles'.$name);
-        if(empty($roleOfUser)){
-          session(['message' => "Aucun rôle n'a été selectionné pour l'utilisateur : ".$user]);
-          return redirect('admin/welcome');
-        }
+      //Récupération de la BDD
+      try{
+        $utilisateur=UserEloquent::where('name',$name)->first();
+      }
+      catch (\Illuminate\Database\QueryException $e) {
+          return redirect('admin/profil/'.$name)->with('message',"Erreur : ".$name." ne peut pas être récupéré pour mise à jour !");
+      }
 
-        //Récupération de la BDD
+      if($utilisateur->$role === $roleOfUser) {
+        $message="Veuillez sélectionner un statut différent de celui qu'il possède déjà !";
+      } else {
+        //Mise à jour dans la BDD
         try{
-          $utilisateur=UserEloquent::where('name',$name)->first();
+          $utilisateur->role = $roleOfUser;
+          $utilisateur->save();
         }
         catch (\Illuminate\Database\QueryException $e) {
-            return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être récupéré pour mise à jour !");
+            $message="Erreur : ".$name." ne peut pas changer de statut !";
         }
-
-        if($roleOfUser === "deleted"){
-          //Suppression   dans la BDD
-          try{
-            $utilisateur->role = $roleOfUser;
-            $utilisateur->delete();
-          }
-          catch (\Illuminate\Database\QueryException $e) {
-              return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être supprimé !");
-          }
-        } else {
-          //Mise à jour dans la BDD
-          try{
-            $utilisateur->role = $roleOfUser;
-            $utilisateur->save();
-          }
-          catch (\Illuminate\Database\QueryException $e) {
-              return redirect('admin/welcome')->with('message',"Erreur : L'utilisateur ne peut pas être mis à jour !");
-          }
-        }
+        $message="Statut mis à jour correctement.";
       }
+      return redirect('admin/profil/'.$name)
+        ->with('username', $name)
+        ->with('userrole', $utilisateur->$role)
+        ->with('message', $message);
+    } else {
+      return redirect('admin/welcome')->with('message',"Vous n'êtes pas autorisé à effectuer cette action !");
     }
+  }
 
-    session(['message' => 'Utilisateur(s) mis à jour avec succès!']);
-    return redirect('admin/welcome');
+  /**
+  * Execute the deleteuser function
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function deleteanuser( Request $request ){
+    if(session('role') === 'admin') {
+      if (!$request->has(['username'])) {
+        session(['message' => "Impossible de supprimer l'utilisateur."]);
+        return redirect('admin/utilisateurs');
+      }
+      
+      $name=$request->input('username');
+      
+      //Suppression   dans la BDD
+      try{
+        $utilisateur->delete();
+      }
+      catch (\Illuminate\Database\QueryException $e) {
+          return redirect('admin/utilisateurs')->with('message',"Erreur : L'utilisateur ne peut pas être supprimé !");
+      }
+
+      // Si tout est ok, on retourne sur la page des utilisateurs
+      return redirect('admin/utilisateurs')->with('message',"Utilisateur supprimé avec succès.");
+    } else {
+      return redirect('admin/welcome')->with('message',"Vous n'êtes pas autorisé à effectuer cette action !");
+    }
+  }
+
+  /**
+  * Execute the deleteuser function to delete local user
+  *
+  * @param  \Illuminate\Http\Request  $request
+  * @return \Illuminate\Http\Response
+  */
+  public function deleteuser( Request $request ){
+    // On détruit l'utilisateur de la BDD
+    UserEloquent::destroy($request->session()->get('name'));
+
+    // Si tout est ok, on détruit la session et retourne sur signin
+    $request->session()->flush();
+    return redirect('signin')->with('message',"Identifiant supprimé avec succès.");
   }
 }
