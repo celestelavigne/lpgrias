@@ -20,7 +20,7 @@
                 }
             }
         };
-        xhr.open('POST', 'utilisateurs.blade.php', true);
+        xhr.open('POST', 'utilisateurs', true);
         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
         xhr.send('typeusers=' + option);
     }
