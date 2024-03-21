@@ -16,10 +16,12 @@
     <div>
       <p><b>Statut : {{ $userrole }}</b>
       @if ($userrole == 'admin' || $userrole == 'professeur')
-        <?php $nbCours = App\Files::where('poster', session('username'))->where('type','cours')->count();
-        $nbAnnales = App\Files::where('poster', session('username'))->where('type','annales')->count();
-        $nbMemoires = App\Files::where('poster', session('username'))->where('type','memoires')->count();
-        echo '</br>{{ $username }} a posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).'; ?>
+        @php
+          $nbCours = App\Files::where('poster', session('username'))->where('type','cours')->count();
+          $nbAnnales = App\Files::where('poster', session('username'))->where('type','annales')->count();
+          $nbMemoires = App\Files::where('poster', session('username'))->where('type','memoires')->count();
+          echo '</br>{{ $username }} a posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).';
+        @endphp
       @endif
       </p>
     </div>
