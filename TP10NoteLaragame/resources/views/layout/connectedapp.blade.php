@@ -102,5 +102,6 @@
     @include('scripts.dateScript')
     @include('scripts.confirmDeleteScript')
     @include('scripts.hidePannelsScript')
+    @include('scripts.radioButtonsUsersScript')
   </body>
 </html>
