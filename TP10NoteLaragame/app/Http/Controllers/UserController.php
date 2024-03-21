@@ -283,7 +283,7 @@ class UserController extends Controller
     if(session('role') === 'admin' && $user !== null) {
       return view('profil')
           ->with('username', $username)
-          ->with('userrole', $user->$role);
+          ->with('userrole', $user->role);
     } else
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cette page !"); 
   }
@@ -549,7 +549,7 @@ class UserController extends Controller
           return redirect('admin/profil/'.$name)->with('message',"Erreur : ".$name." ne peut pas être récupéré pour mise à jour !");
       }
 
-      if($utilisateur->$role === $roleOfUser) {
+      if($utilisateur->role === $roleOfUser) {
         $message="Veuillez sélectionner un statut différent de celui qu'il possède déjà !";
       } else {
         //Mise à jour dans la BDD
@@ -564,7 +564,7 @@ class UserController extends Controller
       }
       return redirect('admin/profil/'.$name)
         ->with('username', $name)
-        ->with('userrole', $utilisateur->$role)
+        ->with('userrole', $utilisateur->role)
         ->with('message', $message);
     } else {
       return redirect('admin/welcome')->with('message',"Vous n'êtes pas autorisé à effectuer cette action !");
