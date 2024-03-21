@@ -14,43 +14,6 @@
 
 @section('main-content')
   @parent
-    <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs pour lesquels vous pouvez effectuer une action sur leur rôle :</p>
-    <div class="fileinput">
-      <form action='updateUserDatabase' method='post'>
-      @csrf
-        <ul>
-          <?php
-            $users = App\UserEloquent::whereNotIn('role', ['admin'])->get();
-            foreach ($users as $user) : ?>
-              <li>
-                <?php if($user->role === 'public') : ?>
-                  <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
-                  <label for="user"> <b>'.$user->name.'</b> <select name="roles'.$user->name.'" id="role-select">
-                      <option value="" disabled selected hidden>'.$user->role.'</option>
-                      <option value="public">public</option>
-                      <option value="élève">élève</option>
-                      <option value="professeur">professeur</option>
-                      <option class="darkred" value="deleted">Supprimer l\'utilisateur</option>
-                    </select>
-                  </label></br>' ?>
-                <?php else: ?>  
-                  <?php echo '<input type="checkbox" id="user" name="users[]" value="'.$user->name.'">
-                  <label for="user"> <b>'.$user->name.'</b> <select name="roles'.$user->name.'" id="role-select">
-                      <option value="" disabled selected hidden>'.$user->role.'</option>
-                      <option value="public">public</option>
-                      <option value="élève">élève</option>
-                      <option value="professeur">professeur</option>
-                      <option class="darkred" value="deleted">Supprimer l\'utilisateur</option>
-                    </select>
-                  </label></br>' ?>
-                <?php endif; ?>
-              </li>
-          <?php endforeach; ?>
-        </ul>
-        <p><i>* Cocher au moins un utilisateur pour pouvoir mettre à jour la base de données.</i></p>
-        <input class="formcontact" value="Mettre à jour" type="submit">
-      </form>
-    </div>
     @include('shared.message')
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
     <div class="typeusers">

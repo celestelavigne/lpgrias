@@ -13,18 +13,18 @@
 
 @section('main-content')
   @parent
-    <div>
-      <p><b>Statut : {{ $userrole }}</b>
-      @if ($userrole == 'admin' || $userrole == 'professeur')
-        @php
-          $nbCours = App\Files::where('poster', $username)->where('type','cours')->count();
-          $nbAnnales = App\Files::where('poster', $username)->where('type','annales')->count();
-          $nbMemoires = App\Files::where('poster', $username)->where('type','memoires')->count();
-          echo '</br>'.$username.' a posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).';
-        @endphp
-      @endif
-      </p>
-    </div>
+    @if ($userrole == 'admin' || $userrole == 'professeur')
+      @php
+        $nbCours = App\Files::where('poster', $username)->where('type','cours')->count();
+        $nbAnnales = App\Files::where('poster', $username)->where('type','annales')->count();
+        $nbMemoires = App\Files::where('poster', $username)->where('type','memoires')->count();
+        echo '<div>
+            <p><b>Statut : '.$userrole.'</b></br>
+              '.$username.' a posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).
+            </p>
+          </div>';
+      @endphp
+    @endif
     @if($userrole != 'admin')
       <div>
         <h4>Modifier son statut</h4>
