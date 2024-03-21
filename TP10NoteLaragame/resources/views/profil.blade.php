@@ -9,13 +9,13 @@
     <?php echo "<a class='actualBreadcrum' href='profil/". session('username') ."'>Profil</a>"; ?>
 @endsection
 
-@section('title-content', $username)
+@section('title-content', {{ $username }})
 
 @section('main-content')
   @parent
     <div>
-      <h4>{{ $name }}</h4>
-      <p><b>Statut : {{ $role }}</b>
+      <h4>name</h4>
+      <p><b>Statut : role</b>
       <?php if(session('role') === 'admin' || session('role') === 'professeur') :
         $nbCours = App\Files::where('poster', session('name'))->where('type','cours')->count();
         $nbAnnales = App\Files::where('poster', session('name'))->where('type','annales')->count();
