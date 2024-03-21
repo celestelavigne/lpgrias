@@ -1,4 +1,4 @@
-@extends('layout.connectedapp')
+@extends('layout.connectedprofilapp')
 
 @section('title-page','Mon profil')
 
