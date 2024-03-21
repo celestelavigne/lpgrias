@@ -20,7 +20,7 @@
           $nbCours = App\Files::where('poster', $username)->where('type','cours')->count();
           $nbAnnales = App\Files::where('poster', $username)->where('type','annales')->count();
           $nbMemoires = App\Files::where('poster', $username)->where('type','memoires')->count();
-          echo '</br>$username a posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).';
+          echo '</br>'.$username.' a posté : '. $nbCours .' cours, '. $nbAnnales .' annale(s) et '. $nbMemoires .' mémoire(s).';
         @endphp
       @endif
       </p>
