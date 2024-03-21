@@ -4,9 +4,9 @@
 
 @section('breadcrum')
   @parent
-    <a href="welcome">Cours et annales</a> / 
-    <a href="utilisateurs">Utilisateurs</a> / 
-    <?php echo "<a class='actualBreadcrum' href='profil/". session('username') ."'>Profil</a>"; ?>
+    <a href="../welcome">Cours et annales</a> / 
+    <a href="../utilisateurs">Utilisateurs</a> / 
+    <?php echo "<a class='actualBreadcrum' href='../profil/". session('username') ."'>". session('username') ."</a>"; ?>
 @endsection
 
 @section('title-content', $username)

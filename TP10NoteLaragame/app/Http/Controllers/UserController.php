@@ -279,10 +279,11 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function profil($username){
-    if(session('role') === 'admin') 
+    $user = UserEloquent::where('name', $username)->first();
+    if(session('role') === 'admin' && $user !== null) {
       return view('profil')->with('username', $username);
-    else
-      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet utilisateur !"); 
+    } else
+      return view('welcome')->with('message', "Vous n'avez pas les droits pour accéder à cette page !"); 
   }
 
   /**
