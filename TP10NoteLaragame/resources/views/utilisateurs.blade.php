@@ -51,7 +51,7 @@
         <input class="formcontact" value="Mettre à jour" type="submit">
       </form>
     </div>
-    <!--<p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
+    <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
     <form method="post">
       <div>
         <input type="radio" name="typeusers" id="typeusers1" value="all" checked>
@@ -113,5 +113,5 @@
             echo "<a href='ue1' class='".$class."'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
           endforeach; ?>
       </div>
-    </form>-->
+    </form>
 @endsection
