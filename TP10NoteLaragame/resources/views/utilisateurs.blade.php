@@ -53,65 +53,59 @@
     </div>
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
     <div>
-      <form method="post" id="formTypeUsers" action="refreshusers">
-        @csrf
-        <input type="radio" name="typeusers" class="radio" id="typeusers1" value="all" checked>
-        <label for="typeusers1">Tous</label>
-        
-        <input type="radio" name="typeusers" class="radio" id="typeusers1" value="admins">
-        <label for="typeusers1">Administrateurs</label>
-        
-        <input type="radio" name="typeusers" class="radio" id="typeusers2" value="profs">
-        <label for="typeusers2">Professeurs</label>
-        
-        <input type="radio" name="typeusers" class="radio" id="typeusers3" value="eleves">
-        <label for="typeusers3">Élèves</label>
-        
-        <input type="radio" name="typeusers" class="radio" id="typeusers4" value="public">
-        <label for="typeusers4">Public</label>
-      </form>
+      <label for="typeusers1"><input type="radio" class="typeusers" id="typeusers1" value="divAllUsers" checked>Tous</label>
+      <label for="typeusers1"><input type="radio" class="typeusers" id="typeusers1" value="divAdminsUsers">Administrateurs</label>
+      <label for="typeusers2"><input type="radio" class="typeusers" id="typeusers2" value="divProfsUsers">Professeurs</label>
+      <label for="typeusers3"><input type="radio" class="typeusers" id="typeusers3" value="divElevesUsers">Élèves</label>
+      <label for="typeusers4"><input type="radio" class="typeusers" id="typeusers4" value="divPublicUsers">Public</label>
     </div>
-    <div id="resultat" class="users">
-      @if(isset($typeusers))
-        @switch($typeusers)
-          @case('all')
-            <?php $users = App\UserEloquent::get(); ?>
-            @break
-          @case ('admins')
-            <?php $users = App\UserEloquent::where('role', ['admin'])->get(); ?>
-            @break
-          @case ('profs')
-            <?php $users = App\UserEloquent::where('role', ['professeur'])->get(); ?>
-            @break
-          @case ('eleves')
-            <?php $users = App\UserEloquent::where('role', ['élève'])->get(); ?>
-            @break
-          @case ('public')
-            <?php $users = App\UserEloquent::where('role', ['public'])->get(); ?>
-            @break
-          @default
-            <?php $users = App\UserEloquent::get(); ?>
-        @endswitch
-      @else
-        <?php $users = App\UserEloquent::get(); ?>
-      @endif
-      <?php /*$users = App\UserEloquent::get();*/
-        foreach ($users as $user) :
-          switch ($user->role) {
-            case 'admin':
-                $class = 'admin';
-                break;
-            case 'professeur':
-                $class = 'prof';
-                break;
-            case 'élève':
-                $class = 'eleve';
-                break;
-            case 'public':
-                $class = 'public';
-                break;
-          }
-          echo "<a href='ue1' class='".$class."'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
-        endforeach; ?>
+    <div id="divAllUsers" class="users" style="display: block;">
+      <?php 
+      $users = App\UserEloquent::get();
+      foreach ($users as $user) :
+        switch ($user->role) {
+          case 'admin':
+              $class = 'admin';
+              break;
+          case 'professeur':
+              $class = 'prof';
+              break;
+          case 'élève':
+              $class = 'eleve';
+              break;
+          case 'public':
+              $class = 'public';
+              break;
+        }
+        echo "<a href='ue1' class='".$class."'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+      endforeach; ?>
+    </div>
+    <div id="divAdminsUsers" class="users" style="display: none;">
+      <?php 
+      $users = App\UserEloquent::where('role', ['admin'])->get();
+      foreach ($users as $user) :
+        echo "<a href='ue1' class='admin'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+      endforeach; ?>
+    </div>
+    <div id="divProfsUsers" class="users" style="display: none;">
+      <?php 
+      $users = App\UserEloquent::where('role', ['professeur'])->get();
+      foreach ($users as $user) :
+        echo "<a href='ue1' class='prof'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+      endforeach; ?>
+    </div>
+    <div id="divElevesUsers" class="users" style="display: none;">
+      <?php 
+      $users = App\UserEloquent::where('role', ['élève'])->get();
+      foreach ($users as $user) :
+        echo "<a href='ue1' class='eleve'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+      endforeach; ?>
+    </div>
+    <div id="divPublicUsers" class="users" style="display: none;">
+      <?php 
+      $users = App\UserEloquent::where('role', ['public'])->get();
+      foreach ($users as $user) :
+        echo "<a href='ue1' class='public'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+      endforeach; ?>
     </div>
 @endsection

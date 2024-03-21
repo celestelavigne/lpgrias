@@ -273,20 +273,6 @@ class UserController extends Controller
   }
 
   /**
-  * Refresh the utilisateurs page
-  *
-  * @param  \Illuminate\Http\Request  $request
-  * @return \Illuminate\Http\Response
-  */
-  public function refreshusers( Request $request ){
-    if(!$request->has('typeusers')){
-      redirect('utilisateurs')->with('message',"Aucun type de liste d'utilisateurs sélectionné");
-    }
-    $typeusers = $request->input('typeusers');
-    return view('utilisateurs', compact('typeusers'));
-  }
-
-  /**
   * Show the signout page
   *
   * @param  \Illuminate\Http\Request  $request

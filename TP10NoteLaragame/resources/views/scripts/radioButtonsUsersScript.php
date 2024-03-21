@@ -1,35 +1,22 @@
 <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function() {
-        // Écouteur d'événements pour les changements de sélection des boutons radio
-        var radios = document.querySelectorAll('.radio');
-        radios.forEach(function(radio) {
-            radio.addEventListener('change', function() {
-                var formData = new FormData(document.getElementById('formTypeUsers'));
-                envoyerRequete(formData);
+    // Récupérez tous les radio boutons
+    var radios = document.querySelectorAll('input[type=radio].typeusers');
+
+    // Ajoutez un écouteur d'événement à chaque radio bouton
+    radios.forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            // Récupérez la valeur du radio bouton sélectionné
+            var selectedValue = this.value;
+            
+            // Affichez le div correspondant à la valeur sélectionnée et masquez les autres divs
+            var divs = document.querySelectorAll('div.users');
+            divs.forEach(function(div) {
+                if (div.id === selectedValue) {
+                    div.style.display = 'block';
+                } else {
+                    div.style.display = 'none';
+                }
             });
         });
-
-        // Fonction pour envoyer une requête AJAX
-        function envoyerRequete(formData) {
-            fetch('refreshusers', {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                }
-            })
-            .then(function(response) {
-                if (!response.ok) {
-                    throw new Error('Erreur HTTP, statut ' + response.status);
-                }
-                return response.text();
-            })
-            .then(function(data) {
-                document.getElementById("resultat").innerHTML = data;
-            })
-            .catch(function(error) {
-                console.error('Une erreur est survenue :', error);
-            });
-        }
     });
 </script>

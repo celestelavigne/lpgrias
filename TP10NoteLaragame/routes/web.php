@@ -35,7 +35,6 @@
    Route::post('deletefile','FileController@deletefile');
    Route::post('deletefiles','FileController@deletefiles');
    Route::get('utilisateurs','UserController@utilisateurs');
-   Route::post('refreshusers','UserController@refreshusers');
    Route::post('updateUserDatabase','UserController@updateUserDatabase');
    Route::post('signout','UserController@signout');
   });
