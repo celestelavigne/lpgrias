@@ -54,10 +54,10 @@
     <p style="text-align: center;">Vous trouverez ci-dessous la liste des utilisateurs triés par :</p>
     <div>
       <label for="typeusers1"><input type="radio" class="typeusers" id="typeusers1" value="divAllUsers" checked>Tous</label>
-      <label for="typeusers1"><input type="radio" class="typeusers" id="typeusers1" value="divAdminsUsers">Administrateurs</label>
-      <label for="typeusers2"><input type="radio" class="typeusers" id="typeusers2" value="divProfsUsers">Professeurs</label>
-      <label for="typeusers3"><input type="radio" class="typeusers" id="typeusers3" value="divElevesUsers">Élèves</label>
-      <label for="typeusers4"><input type="radio" class="typeusers" id="typeusers4" value="divPublicUsers">Public</label>
+      <label for="typeusers2"><input type="radio" class="typeusers" id="typeusers2" value="divAdminsUsers">Administrateurs</label>
+      <label for="typeusers3"><input type="radio" class="typeusers" id="typeusers3" value="divProfsUsers">Professeurs</label>
+      <label for="typeusers4"><input type="radio" class="typeusers" id="typeusers4" value="divElevesUsers">Élèves</label>
+      <label for="typeusers5"><input type="radio" class="typeusers" id="typeusers5" value="divPublicUsers">Public</label>
     </div>
     <div id="divAllUsers" class="users" style="display: flex;">
       <?php 
