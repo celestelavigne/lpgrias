@@ -5,6 +5,13 @@
     // Ajoutez un écouteur d'événement à chaque radio bouton
     radios.forEach(function(radio) {
         radio.addEventListener('change', function() {
+            // Désélectionner tous les autres radio boutons
+            radios.forEach(function(otherRadio){
+                if (otherRadio !== radio){
+                    otherRadio.checked = false;
+                }
+            });
+
             // Récupérez la valeur du radio bouton sélectionné
             var selectedValue = this.value;
             
