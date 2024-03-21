@@ -17,7 +17,7 @@
   Route::prefix('admin')->middleware('myuser.auth')->group( function(){
    Route::post('changepseudo','UserController@changepseudo');
    Route::post('changepassword','UserController@changepassword');
-   Route::get('deleteuser','UserController@deleteuser');
+   Route::post('deleteuser','UserController@deleteuser');
    Route::get('monprofil','UserController@monprofil');
    Route::get('welcome','UserController@welcome');
    Route::post('addcoursannalememoire','FileController@addcoursannalememoire');
@@ -37,8 +37,8 @@
    Route::get('utilisateurs','UserController@utilisateurs');
    Route::get('profil/{username}', 'UserController@profil');
    Route::get('profil', 'UserController@profilonly');
-   Route::post('updateUserDatabase','UserController@updateUserDatabase');
-   Route::get('deleteanuser','UserController@deleteanuser');
+   Route::post('profil/updateUserDatabase','UserController@updateUserDatabase');
+   Route::post('profil/deleteanuser','UserController@deleteanuser');
    Route::post('signout','UserController@signout');
   });
 
