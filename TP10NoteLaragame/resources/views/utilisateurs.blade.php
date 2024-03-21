@@ -70,7 +70,7 @@
         <label for="typeusers4">Public</label>
       </div>
       <button type="submit">Charger</button>
-      <div class="users">
+      <div id="resultat" class="users">
         <?php
           if(isset($_POST['typeusers'])) {
             $typeusers = $_POST['typeusers'];
