@@ -9,7 +9,7 @@
     <?php echo "<a class='actualBreadcrum' href='profil/". session('username') ."'>Profil</a>"; ?>
 @endsection
 
-@section('title-content', {{ session('username') }})
+@section('title-content', $username)
 
 @section('main-content')
   @parent
