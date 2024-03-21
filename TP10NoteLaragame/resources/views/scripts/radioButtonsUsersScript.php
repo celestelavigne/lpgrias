@@ -12,7 +12,7 @@
             var divs = document.querySelectorAll('div.users');
             divs.forEach(function(div) {
                 if (div.id === selectedValue) {
-                    div.style.display = 'block';
+                    div.style.display = 'flex';
                 } else {
                     div.style.display = 'none';
                 }

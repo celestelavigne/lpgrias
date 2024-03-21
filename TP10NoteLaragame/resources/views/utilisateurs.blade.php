@@ -59,7 +59,7 @@
       <label for="typeusers3"><input type="radio" class="typeusers" id="typeusers3" value="divElevesUsers">Élèves</label>
       <label for="typeusers4"><input type="radio" class="typeusers" id="typeusers4" value="divPublicUsers">Public</label>
     </div>
-    <div id="divAllUsers" class="users" style="display: block;">
+    <div id="divAllUsers" class="users" style="display: flex;">
       <?php 
       $users = App\UserEloquent::get();
       foreach ($users as $user) :
