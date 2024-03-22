@@ -563,6 +563,7 @@ class UserController extends Controller
         $message="Statut mis à jour correctement.";
       }
       session(['message' => $message]);
+      console.log($message);
       return redirect('admin/profil/'.$name)
         ->with('username', $name)
         ->with('userrole', $utilisateur->role);
