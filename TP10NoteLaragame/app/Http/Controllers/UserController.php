@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\UserEloquent;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -563,7 +564,7 @@ class UserController extends Controller
         $message="Statut mis à jour correctement.";
       }
       session(['message' => $message]);
-      console.log($message);
+      Log::info($message);
       return redirect('admin/profil/'.$name)
         ->with('username', $name)
         ->with('userrole', $utilisateur->role);
