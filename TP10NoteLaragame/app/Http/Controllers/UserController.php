@@ -529,7 +529,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function updateUserDatabase( Request $request ){
-    if(session('role') !== 'admin') {
+    if(session('role') === 'admin') {
       if (!$request->has(['username', 'roles'])) {
         session(['message' => "Impossible de mettre à jour le rôle de l'utilisateur."]);
         return redirect('admin/utilisateurs');
@@ -551,7 +551,10 @@ class UserController extends Controller
       }
 
       if($utilisateur->role === $roleOfUser) {
-        $message="Veuillez sélectionner un statut différent de celui qu'il possède déjà !";
+        return redirect('admin/profil/'.$name)
+          ->with('message', "Veuillez sélectionner un statut différent de celui qu'il possède déjà !")
+          ->with('username', $name)
+          ->with('userrole', $utilisateur->role);
       } else {
         //Mise à jour dans la BDD
         try{
@@ -559,15 +562,17 @@ class UserController extends Controller
           $utilisateur->save();
         }
         catch (\Illuminate\Database\QueryException $e) {
-            $message="Erreur : ".$name." ne peut pas changer de statut !";
+            return redirect('admin/profil/'.$name)
+              ->with('message', "Erreur : ".$name." ne peut pas changer de statut !")
+              ->with('username', $name)
+              ->with('userrole', $utilisateur->role);
         }
-        $message="Statut mis à jour correctement.";
+        /*Log::info('Message : '.$message);*/
+        return redirect('admin/profil/'.$name)
+          ->with('message', "Statut mis à jour correctement.")
+          ->with('username', $name)
+          ->with('userrole', $utilisateur->role);
       }
-      /*Log::info('Message : '.$message);*/
-      return redirect('admin/profil/'.$name)
-        ->with('username', $name)
-        ->with('userrole', $utilisateur->role)
-        ->with('message', $message);
     } else {
       return redirect('admin/welcome')->with('message',"Vous n'êtes pas autorisé à effectuer cette action !");
     }
