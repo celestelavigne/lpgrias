@@ -565,9 +565,9 @@ class UserController extends Controller
       }
       session(['message' => $message]);
       Log::info('Message : '.$message);
-      /*return redirect('admin/profil/'.$name)
+      return redirect('admin/profil/'.$name)
         ->with('username', $name)
-        ->with('userrole', $utilisateur->role);*/
+        ->with('userrole', $utilisateur->role);
     } else {
       return redirect('admin/welcome')->with('message',"Vous n'êtes pas autorisé à effectuer cette action !");
     }

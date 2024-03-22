@@ -95,6 +95,13 @@ return [
             'driver' => 'monolog',
             'handler' => NullHandler::class,
         ],
+
+        'single' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/laravel.log'),
+            'level' => 'info', // Niveau de journalisation info
+            'permission' => 0664,
+        ],
     ],
 
 ];
