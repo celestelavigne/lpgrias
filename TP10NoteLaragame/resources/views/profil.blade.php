@@ -25,9 +25,6 @@
           </div>';
       @endphp
     @endif
-    @isset($message)
-      <p class="warninginfo">{{ $message }}</p>
-    @endisset
     @if($userrole != 'admin')
       <div>
         <h4>Modifier son statut</h4>

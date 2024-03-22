@@ -268,7 +268,7 @@ class UserController extends Controller
   */
   public function utilisateurs( Request $request ){
     if(session('role') === 'admin') 
-      return view('utilisateurs');
+      return view('utilisateurs')->with('message', session('message'));
     else
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à la liste des utilisateurs !");  
   }
@@ -283,6 +283,7 @@ class UserController extends Controller
     $user = UserEloquent::where('name', $username)->first();
     if(session('role') === 'admin' && $user !== null) {
       return view('profil')
+          ->with('message', session('message'))
           ->with('username', $username)
           ->with('userrole', $user->role);
     } else
