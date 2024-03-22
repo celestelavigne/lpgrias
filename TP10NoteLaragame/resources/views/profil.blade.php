@@ -34,13 +34,13 @@
             @csrf
             <input id="username" name="username" value="{{ $username }}" type="hidden">
             <p>Sélectionner un nouveau statut : </p>
-            <select name="roles" id="role-select" style='margin-start: 5px;'>
+            <select name="roles" id="role-select" style='margin-left: 7px;'>
               <option value="{{ $userrole }}" disabled selected hidden>{{ $userrole }}</option>
               <option value="public">public</option>
               <option value="élève">élève</option>
               <option value="professeur">professeur</option>
             </select>
-            <button type='submit' class='button-pannel' style='margin-start: 5px;'>
+            <button type='submit' class='button-pannel' style='margin-left: 7px;'>
               <img src='../../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
               Mettre à jour
             </button>
@@ -52,7 +52,7 @@
             @csrf
             <input id="username" name="username" value="{{ $username }}" type="hidden">
             <p>Si vous souhaitez supprimer {{ $username }}, <b><i style="color: #ff0000;">cette action est irréversible</i></b>, cliquez-ici : </p>
-            <button type='submit' class='button-pannel' style='margin-start: 5px;'>
+            <button type='submit' class='button-pannel' style='margin-left: 7px;'>
               <img src='../../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
               Supprimer
             </button>
