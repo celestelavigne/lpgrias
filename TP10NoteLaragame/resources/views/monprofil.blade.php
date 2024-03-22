@@ -60,5 +60,16 @@
           </button>
         </form>
       </div>  
+      <h4>Supprimer mon compte</h4>
+      <div class="pannelUe myprofil" style="display: block;">
+        <form class="pannelAdd" enctype="multipart/form-data" action="deleteuser" method="post">
+          @csrf
+          <p>Si vous souhaitez supprimer votre compte, <b><i style="color: #ff0000;">cette action est irréversible</i></b>, cliquez-ici : </p>
+          <button type='submit' class='button-pannel' style='margin-left: 7px;'>
+            <img src='../../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
+            Supprimer
+          </button>
+        </form>
+      </div> 
     </div>
 @endsection
