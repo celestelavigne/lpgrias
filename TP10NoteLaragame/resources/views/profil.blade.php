@@ -30,17 +30,17 @@
         <h4>Modifier son statut</h4>
         @include('shared.message')
         <div class="pannelUe myprofil" style="display: block;">
-          <form class="formcontact" enctype="multipart/form-data" action="updateUserDatabase" method="post">
+          <form class="pannelAdd" enctype="multipart/form-data" action="updateUserDatabase" method="post">
             @csrf
             <input id="username" name="username" value="{{ $username }}" type="hidden">
             <p>Sélectionner un nouveau statut : </p>
-            <select name="roles" id="role-select">
+            <select name="roles" id="role-select" style='margin-start: 5px;'>
               <option value="{{ $userrole }}" disabled selected hidden>{{ $userrole }}</option>
               <option value="public">public</option>
               <option value="élève">élève</option>
               <option value="professeur">professeur</option>
             </select>
-            <button type='submit' class='button-pannel'>
+            <button type='submit' class='button-pannel' style='margin-start: 5px;'>
               <img src='../../image/ic_validate.png' alt='Icone' class='button-pannel-icon'>
               Mettre à jour
             </button>
@@ -48,11 +48,11 @@
         </div> 
         <h4>Supprimer l'utilisateur</h4>
         <div class="pannelUe myprofil" style="display: block;">
-          <form class="formcontact" enctype="multipart/form-data" action="deleteanuser" method="post">
+          <form class="pannelAdd" enctype="multipart/form-data" action="deleteanuser" method="post">
             @csrf
             <input id="username" name="username" value="{{ $username }}" type="hidden">
-            <p>Si vous souhaitez supprimer {{ $username }}, <i style="color: #ff0000;">cette action est irréversible</i>, cliquez-ici : </p>
-            <button type='submit' class='button-pannel'>
+            <p>Si vous souhaitez supprimer {{ $username }}, <b><i style="color: #ff0000;">cette action est irréversible</i></b>, cliquez-ici : </p>
+            <button type='submit' class='button-pannel' style='margin-start: 5px;'>
               <img src='../../image/ic_trash.png' alt='Icone' class='button-pannel-icon'>
               Supprimer
             </button>
