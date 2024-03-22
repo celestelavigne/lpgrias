@@ -46,10 +46,10 @@
             <button class="dropbtn button-pannel" style="border-radius: 0px;">
               <img src='../../image/ic_settings.png' alt='Icone' class="button-pannel-icon">Paramètres</button>
             <div class="dropdown-content">
-              <a href="monprofil" class="button-pannel" style="border-radius: 0px;">
+              <a href="../monprofil" class="button-pannel" style="border-radius: 0px;">
                 <img src="../../image/ic_profile.png" alt="Icone" class="button-pannel-icon">Mon profil</a>
               <?php if(session('role') === 'admin') : ?>
-              <a href="utilisateurs" class="button-pannel" style="border-radius: 0px;">
+              <a href="../utilisateurs" class="button-pannel" style="border-radius: 0px;">
                 <img src="../../image/icoUtilisateurs.png" alt="Icone" class="button-pannel-icon">Utilisateurs</a>
               <?php endif; ?>
               <form action="signout" method="post">
