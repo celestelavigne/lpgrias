@@ -52,7 +52,7 @@
               <a href="../utilisateurs" class="button-pannel" style="border-radius: 0px;">
                 <img src="../../image/icoUtilisateurs.png" alt="Icone" class="button-pannel-icon">Utilisateurs</a>
               <?php endif; ?>
-              <form action="signout" method="post">
+              <form action="../signout" method="post">
                 @csrf             
                   <button type='submit' class='button-pannel' style="border-radius: 0px; width: 100%; padding: 12px 16px;">
                     <img src='../../image/ic_logout.png' alt='Icone' class='button-pannel-icon'>Déconnexion</button>           
