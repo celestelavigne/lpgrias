@@ -529,7 +529,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function updateUserDatabase( Request $request ){
-    if(session('role') === 'admin') {
+    if(session('role') !== 'admin') {
       if (!$request->has(['username', 'roles'])) {
         session(['message' => "Impossible de mettre à jour le rôle de l'utilisateur."]);
         return redirect('admin/utilisateurs');
