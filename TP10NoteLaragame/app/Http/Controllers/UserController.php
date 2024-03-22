@@ -563,11 +563,11 @@ class UserController extends Controller
         }
         $message="Statut mis à jour correctement.";
       }
-      session(['message' => $message]);
-      Log::info('Message : '.$message);
+      /*Log::info('Message : '.$message);*/
       return redirect('admin/profil/'.$name)
         ->with('username', $name)
-        ->with('userrole', $utilisateur->role);
+        ->with('userrole', $utilisateur->role)
+        ->with('message', $message);
     } else {
       return redirect('admin/welcome')->with('message',"Vous n'êtes pas autorisé à effectuer cette action !");
     }

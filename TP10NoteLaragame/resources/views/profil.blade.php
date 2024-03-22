@@ -25,6 +25,7 @@
           </div>';
       @endphp
     @endif
+    @include('shared.message')
     @if($userrole != 'admin')
       <div>
         <h4>Modifier son statut</h4>
