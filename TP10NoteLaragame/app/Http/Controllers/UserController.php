@@ -137,7 +137,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue1( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue1')->with('message', session('message') ?? null);
@@ -150,7 +150,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue2( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue2')->with('message', session('message') ?? null);
@@ -163,7 +163,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue3( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue3')->with('message', session('message') ?? null);
@@ -189,7 +189,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue5( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue5')->with('message', session('message') ?? null);
@@ -202,7 +202,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue6( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue6')->with('message', session('message') ?? null);
@@ -215,7 +215,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue7( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue7')->with('message', session('message') ?? null);
@@ -228,7 +228,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue8( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue8')->with('message', session('message') ?? null);
@@ -241,7 +241,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function ue9( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder à cet UE !");
     else
       return view('ue9')->with('message', session('message') ?? null);
@@ -254,7 +254,7 @@ class UserController extends Controller
   * @return \Illuminate\Http\Response
   */
   public function memoires( Request $request ){
-    if(session('role') === 'public')
+    if(session('role') === 'public' || session('role') === 'stagiaire')
       return redirect('admin/welcome')->with('message', "Vous n'avez pas les droits pour accéder aux mémoires !");
     else
       return view('memoires')->with('message', session('message') ?? null);

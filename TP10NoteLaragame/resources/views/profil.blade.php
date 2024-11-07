@@ -37,6 +37,7 @@
             <select name="roles" id="role-select" style='margin-left: 7px;'>
               <option value="{{ $userrole }}" disabled selected hidden>{{ $userrole }}</option>
               <option value="public">public</option>
+              <option value="stagiaire">stagiaire</option>
               <option value="élève">élève</option>
               <option value="professeur">professeur</option>
             </select>

@@ -15,6 +15,14 @@
   @parent
   <?php if(session('role') === 'public') : ?>
     @include('shared.message')
+  <?php elseif(session('role') === 'stagiaire') : ?>
+    <p style="text-align: center;">Vous trouverez ci-dessous les liens d'accès aux différents cours, annales et mémoires de la licence pro. GRIAS :</p>  
+    <div class="coursEtAnnales">
+      <a href="ue4">
+        <div style="background-color: #395991"></div>
+        <p><b>UE 4 :</b> Prévention des infections associées aux soins</p>
+      </a>
+    </div>
   <?php else: ?>
     <p style="text-align: center;">Vous trouverez ci-dessous les liens d'accès aux différents cours, annales et mémoires de la licence pro. GRIAS :</p>  
     <div class="coursEtAnnales">
