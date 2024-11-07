@@ -848,6 +848,10 @@ div.typeusers {
   color: #2769c0;
   background-image: linear-gradient(to top, #2769c0 50%, transparent 50%);
 }
+.users > a.stagiaire {
+  color: #ff33ef;
+  background-image: linear-gradient(to top, #ff33ef 50%, transparent 50%);
+}
 .users > a.public {
   color: #c52424;
   background-image: linear-gradient(to top, #c52424 50%, transparent 50%);

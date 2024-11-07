@@ -21,7 +21,8 @@
       <label for="typeusers2"><input type="radio" class="typeusers" id="typeusers2" value="divAdminsUsers">Administrateurs</label>
       <label for="typeusers3"><input type="radio" class="typeusers" id="typeusers3" value="divProfsUsers">Professeurs</label>
       <label for="typeusers4"><input type="radio" class="typeusers" id="typeusers4" value="divElevesUsers">Élèves</label>
-      <label for="typeusers5"><input type="radio" class="typeusers" id="typeusers5" value="divPublicUsers">Public</label>
+      <label for="typeusers5"><input type="radio" class="typeusers" id="typeusers5" value="divStagiairesUsers">Stagiaires</label>
+      <label for="typeusers6"><input type="radio" class="typeusers" id="typeusers6" value="divPublicUsers">Public</label>
     </div>
     <div id="divAllUsers" class="users" style="display: flex;">
       <?php 
@@ -36,6 +37,9 @@
               break;
           case 'élève':
               $class = 'eleve';
+              break;
+          case 'stagiaire':
+              $class = 'stagiaire';
               break;
           case 'public':
               $class = 'public';
@@ -63,6 +67,13 @@
       $users = App\UserEloquent::where('role', ['élève'])->get();
       foreach ($users as $user) :
         echo "<a href='profil/".$user->name."' class='eleve'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
+      endforeach; ?>
+    </div>
+    <div id="divStagiairesUsers" class="users" style="display: none;">
+      <?php 
+      $users = App\UserEloquent::where('role', ['stagiaire'])->get();
+      foreach ($users as $user) :
+        echo "<a href='profil/".$user->name."' class='stagiaire'><p><b>".$user->name."</b></br>".$user->role."</p></a>";
       endforeach; ?>
     </div>
     <div id="divPublicUsers" class="users" style="display: none;">
